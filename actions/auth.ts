@@ -1,0 +1,291 @@
+"use server";
+
+import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
+
+
+
+// ============================
+// REGISTER STUDENT
+// ============================
+
+export async function registerStudent(
+  formData: FormData
+) {
+  try {
+    const full_name = formData.get(
+      "full_name"
+    ) as string;
+
+    const age = Number(
+      formData.get("age")
+    );
+
+    const class_name = formData.get(
+      "class_name"
+    ) as string;
+
+    const country = formData.get(
+      "country"
+    ) as string;
+
+    const address = formData.get(
+      "address"
+    ) as string;
+
+    const phone = formData.get(
+      "phone"
+    ) as string;
+
+    const email = formData.get(
+      "email"
+    ) as string;
+
+    const password = formData.get(
+      "password"
+    ) as string;
+
+
+
+    // CHECK EMAIL EXISTS
+    const {
+      data: existingEmail,
+    } = await supabase
+      .from("profiles")
+      .select("email")
+      .eq("email", email)
+      .maybeSingle();
+
+    if (existingEmail) {
+      return {
+        error:
+          "Email already registered",
+      };
+    }
+
+
+
+    // CHECK PHONE EXISTS
+    const {
+      data: existingPhone,
+    } = await supabase
+      .from("profiles")
+      .select("phone")
+      .eq("phone", phone)
+      .maybeSingle();
+
+    if (existingPhone) {
+      return {
+        error:
+          "Phone already registered",
+      };
+    }
+
+
+
+    // CREATE AUTH USER
+    const {
+      data: authData,
+      error: authError,
+    } = await supabase.auth.signUp({
+      email,
+      password,
+    });
+
+    if (authError) {
+      return {
+        error: authError.message,
+      };
+    }
+
+    const user = authData.user;
+
+    if (!user) {
+      return {
+        error:
+          "Failed to create user",
+      };
+    }
+
+
+
+    // CHECK PROFILE EXISTS
+    const { data: existingProfile } =
+      await supabase
+        .from("profiles")
+        .select("id")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (existingProfile) {
+      return {
+        success: true,
+      };
+    }
+
+
+
+    // INSERT PROFILE
+    const {
+      error: profileError,
+    } = await supabase
+      .from("profiles")
+      .insert({
+        id: user.id,
+        full_name,
+        age,
+        class_name,
+        country,
+        address,
+        phone,
+        email,
+        role: "student",
+      });
+
+    if (profileError) {
+      return {
+        error:
+          profileError.message,
+      };
+    }
+
+    return {
+      success: true,
+    };
+  } catch (error) {
+    return {
+      error:
+        "Something went wrong",
+    };
+  }
+}
+
+
+
+// ============================
+// LOGIN STUDENT
+// ============================
+
+export async function loginStudent(
+  formData: FormData
+) {
+  const email = formData.get(
+    "email"
+  ) as string;
+
+  const password = formData.get(
+    "password"
+  ) as string;
+
+  const { error } =
+    await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+  if (error) {
+    return {
+      error:
+        "Incorrect email or password",
+    };
+  }
+
+  return {
+    success: true,
+  };
+}
+
+
+
+// ============================
+// CREATE TEACHER
+// ============================
+
+export async function createTeacher(
+  formData: FormData
+) {
+  const full_name = formData.get(
+    "full_name"
+  ) as string;
+
+  const email = formData.get(
+    "email"
+  ) as string;
+
+  const password = formData.get(
+    "password"
+  ) as string;
+
+  const {
+    data: teacherExists,
+  } = await supabase
+    .from("teachers")
+    .select("*")
+    .eq("email", email)
+    .maybeSingle();
+
+  if (teacherExists) {
+    return {
+      error:
+        "Teacher already exists",
+    };
+  }
+
+  const { error } = await supabase
+    .from("teachers")
+    .insert({
+      full_name,
+      email,
+      password,
+    });
+
+  if (error) {
+    return {
+      error: error.message,
+    };
+  }
+
+  return {
+    success: true,
+  };
+}
+
+
+
+// ============================
+// LOGIN TEACHER
+// ============================
+
+export async function loginTeacher(
+  formData: FormData
+) {
+  const email = formData.get(
+    "email"
+  ) as string;
+
+  const password = formData.get(
+    "password"
+  ) as string;
+
+  const { data } = await supabase
+    .from("teachers")
+    .select("*")
+    .eq("email", email)
+    .eq("password", password)
+    .maybeSingle();
+
+  if (!data) {
+    return {
+      error:
+        "Teacher not found",
+    };
+  }
+
+  return {
+    success: true,
+  };
+}
