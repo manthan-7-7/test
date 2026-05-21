@@ -94,6 +94,12 @@ export async function registerStudent(
     } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        data: {
+          role: "student",
+          full_name,
+        },
+      },
     });
 
     if (authError) {
@@ -113,28 +119,12 @@ export async function registerStudent(
 
 
 
-    // CHECK PROFILE EXISTS
-    const { data: existingProfile } =
-      await supabase
-        .from("profiles")
-        .select("id")
-        .eq("id", user.id)
-        .maybeSingle();
-
-    if (existingProfile) {
-      return {
-        success: true,
-      };
-    }
-
-
-
-    // INSERT PROFILE
+    // UPSERT PROFILE (handles both direct insert and updating pre-created profiles from auth triggers)
     const {
       error: profileError,
     } = await supabase
       .from("profiles")
-      .insert({
+      .upsert({
         id: user.id,
         full_name,
         age,
