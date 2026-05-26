@@ -1,54 +1,128 @@
+"use client";
+
+import Link from "next/link";
 import Image from "next/image";
-import { LayoutDashboard, Users, BookOpen, LogOut } from "lucide-react";
+import { useRouter, usePathname } from "next/navigation";
+
+import {
+  LayoutDashboard,
+  BookOpen,
+  Trophy,
+  Video,
+  LogOut,
+  HelpCircle,
+} from "lucide-react";
 
 export default function Sidebar() {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    router.push("/login");
+  };
+
+  const navItems = [
+    {
+      name: "Dashboard",
+      icon: LayoutDashboard,
+      href: "/student/dashboard",
+    },
+    {
+      name: "My Subjects",
+      icon: BookOpen,
+      href: "/student/subjects",
+    },
+    {
+      name: "Live Classes",
+      icon: Video,
+      href: "/student/live-classes",
+    },
+    {
+      name: "Gamification",
+      icon: Trophy,
+      href: "/student/gamification",
+    },
+  ];
+
   return (
-    <aside className="w-64 bg-white border-r border-slate-100 min-h-screen p-6 flex flex-col justify-between shadow-sm z-20">
+    <aside className="w-64 bg-white border-r border-slate-200 min-h-screen flex flex-col justify-between shadow-sm">
+
+      {/* TOP */}
       <div>
-        {/* Sidebar Header with Logo */}
-        <div className="mb-10 flex items-center gap-3">
-          <div className="p-1 bg-white rounded-xl shadow border border-slate-100 flex items-center justify-center">
-            <Image
-              src="/logo.jpg"
-              alt="Vedaleo Logo"
-              width={32}
-              height={32}
-              className="object-contain rounded-md"
-            />
+
+        {/* LOGO */}
+        <div className="px-6 py-6 border-b border-slate-100 flex items-center gap-3">
+          <Image
+            src="/logo.jpg"
+            alt="Vedaleo"
+            width={42}
+            height={42}
+            className="rounded-xl"
+          />
+
+          <div>
+            <h1 className="text-2xl font-bold text-blue-700">
+              Vedaleo
+            </h1>
+
+            <p className="text-xs text-slate-500">
+              Academic Assistant
+            </p>
           </div>
-          <span className="text-xl font-bold tracking-tight text-slate-800">
-            Vedaleo
-          </span>
         </div>
 
-        {/* Sidebar Navigation */}
-        <nav className="space-y-1.5">
-          <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-blue-light text-brand-blue font-semibold cursor-pointer transition-all">
-            <LayoutDashboard size={20} className="stroke-[2.5]" />
-            <span>Dashboard</span>
-          </div>
+        {/* NAVIGATION */}
+        <nav className="p-4 space-y-2">
 
-          <div className="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-brand-blue-light hover:text-brand-blue font-medium cursor-pointer transition-all duration-200 group">
-            <Users size={20} className="group-hover:stroke-[2.5] transition-all" />
-            <span>Students</span>
-          </div>
+          {navItems.map((item) => {
+            const Icon = item.icon;
 
-          <div className="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-brand-blue-light hover:text-brand-blue font-medium cursor-pointer transition-all duration-200 group">
-            <BookOpen size={20} className="group-hover:stroke-[2.5] transition-all" />
-            <span>Classes</span>
-          </div>
+            const active = pathname === item.href;
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 font-medium
+                  
+                  ${
+                    active
+                      ? "bg-blue-600 text-white shadow-md"
+                      : "text-slate-600 hover:bg-slate-100"
+                  }
+                `}
+              >
+                <Icon size={20} />
+
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
         </nav>
       </div>
 
-      {/* Sidebar Footer with Log Out */}
-      <div>
-        <a
-          href="/login"
-          className="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 hover:font-semibold cursor-pointer transition-all duration-200 group"
+      {/* BOTTOM */}
+      <div className="p-4 space-y-2 border-t border-slate-100">
+
+        {/* HELP */}
+        <button
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 transition-all"
         >
-          <LogOut size={20} className="group-hover:translate-x-[-2px] transition-transform" />
-          <span>Log Out</span>
-        </a>
+          <HelpCircle size={20} />
+
+          <span>Help</span>
+        </button>
+
+        {/* LOGOUT */}
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-red-500 hover:bg-red-50 transition-all"
+        >
+          <LogOut size={20} />
+
+          <span>Logout</span>
+        </button>
       </div>
     </aside>
   );
