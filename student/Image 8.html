@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vedaleo | Gamified Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e1e0ff;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c0c1ff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary-container": "#6063ee",
+                "on-tertiary": "#ffffff",
+                "background": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed": "#07006c",
+                "on-secondary-fixed": "#000767",
+                "primary-fixed-dim": "#c0c1ff",
+                "error-container": "#ffdad6",
+                "error": "#ba1a1a",
+                "on-tertiary-fixed": "#0d1a3c",
+                "on-background": "#111c2d",
+                "surface-variant": "#d8e3fb",
+                "outline": "#767586",
+                "surface-container-high": "#dee8ff",
+                "primary": "#4648d4",
+                "surface": "#ffffff",
+                "tertiary": "#505b80",
+                "on-primary-container": "#fffbff",
+                "on-surface-variant": "#464554",
+                "surface-container-highest": "#d8e3fb",
+                "surface-tint": "#494bd6",
+                "secondary-container": "#8792fe",
+                "tertiary-fixed": "#dbe1ff",
+                "on-secondary-container": "#17228f",
+                "surface-dim": "#cfdaf2",
+                "on-tertiary-container": "#fefcff",
+                "inverse-primary": "#c0c1ff",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "outline-variant": "#c7c4d7",
+                "inverse-surface": "#263143",
+                "on-surface": "#111c2d",
+                "secondary-fixed-dim": "#bdc2ff",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#ffffff",
+                "on-primary": "#ffffff",
+                "primary-fixed": "#e1e0ff",
+                "secondary": "#4953bc",
+                "surface-container-low": "#f0f3ff",
+                "inverse-on-surface": "#ecf1ff",
+                "on-tertiary-fixed-variant": "#3a456a",
+                "on-error": "#ffffff",
+                "surface-container": "#e7eeff",
+                "tertiary-fixed-dim": "#bac5f0",
+                "tertiary-container": "#68739a",
+                "on-secondary-fixed-variant": "#2f3aa3",
+                "on-error-container": "#93000a",
+                "secondary-fixed": "#e0e0ff"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.375rem",
+                "lg": "0.75rem",
+                "xl": "1rem",
+                "2xl": "1.5rem",
+                "3xl": "2.5rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "grid-gutter": "32px",
+                "layout-margin-desktop": "100px",
+                "section-margin": "8rem",
+                "container-padding": "3rem",
+                "element-gap": "2rem",
+                "layout-margin-mobile": "24px"
+              },
+              "fontFamily": {
+                "label-sm": ["Plus Jakarta Sans"],
+                "label-md": ["Plus Jakarta Sans"],
+                "headline-lg-mobile": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "headline-xl": ["Plus Jakarta Sans"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "headline-xl": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                "headline-lg": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-80 flex flex-col fixed left-0 top-0 bg-white border-r border-primary/5 shadow-sm z-50 hidden md:flex">
+<div class="flex flex-col h-full py-10 px-8 gap-y-10">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center text-white font-bold text-headline-md">V</div>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Vedaleo</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Premium Learning</p>
+</div>
+</div>
+<nav class="flex flex-col gap-3">
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-2xl text-on-surface-variant hover:bg-surface-container-low hover:translate-x-1 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-2xl text-on-surface-variant hover:bg-surface-container-low hover:translate-x-1 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-2xl text-on-surface-variant hover:bg-surface-container-low hover:translate-x-1 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="video_camera_front">video_camera_front</span>
+<span class="font-label-md text-label-md">Live Classes</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-primary/5 text-primary border-r-4 border-primary transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-2xl text-on-surface-variant hover:bg-surface-container-low hover:translate-x-1 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-md text-label-md">Library</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-6">
+<div class="bg-primary/5 rounded-2xl p-6 border border-primary/10">
+<p class="font-label-md text-label-md text-primary font-bold mb-2">Upgrade to Pro</p>
+<p class="text-[12px] text-on-surface-variant mb-4 leading-relaxed">Unlock advanced challenges and exclusive puzzles.</p>
+<button class="w-full py-2.5 bg-primary text-white rounded-xl font-label-md text-label-md hover:shadow-lg hover:shadow-primary/20 transition-all">Get Started</button>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-5 py-2.5 text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+                        Help Center
+                    </a>
+<a class="flex items-center gap-4 px-5 py-2.5 text-on-surface-variant font-label-md text-label-md hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+                        Logout
+                    </a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="md:ml-80 min-h-screen flex flex-col">
+<!-- TopNavBar Anchor -->
+<header class="bg-white/80 backdrop-blur-xl sticky top-0 z-40 w-full border-b border-primary/5">
+<div class="flex justify-between items-center px-10 md:px-16 py-6 w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-8">
+<div class="relative flex items-center md:hidden">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</div>
+<div class="relative flex items-center bg-surface-container-low px-6 py-2.5 rounded-full border border-primary/5 w-64 md:w-[480px]">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none focus:ring-0 text-label-md font-label-md px-3 w-full" placeholder="Search challenges, skills, topics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex items-center gap-3 px-4 py-1.5 bg-primary/5 rounded-full border border-primary/10">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-md text-label-md text-primary font-bold">12 Day Streak</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-12 h-12 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-12 h-12 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-primary/10 overflow-hidden cursor-pointer hover:ring-4 hover:ring-primary/10 transition-all">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIxbQH72lLlRUdYWfSjJR3OrskuSUJmfxmp7xVIkJE_-sr85ewdIBQsxSSvR23Gsxcc8MsTytOoqWMVyf2tyKrqtoWzryH0GiP5XOcbs_YTxrwysS9p3A_E6syZTYlgzfBjayzDE1kZ5uv3WIVMuIjiP3HsrbaZfSjArVWCzF6h9VkO22-rNBkB53Lhbu6xps4k-CdxVBuTNZu01Nl1_AlpfL6ZG3V9470a9iyB_eoIY0zGYkYnlPbzN5HQ8x47jdQIHCBZMCZUe4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="px-10 md:px-16 py-12 md:py-16 max-w-[1600px] mx-auto w-full flex flex-col gap-20">
+<!-- Hero Stats Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+<div class="lg:col-span-2 flex flex-col gap-6">
+<h1 class="font-headline-xl text-headline-xl text-on-background">Welcome back, Alex!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">You're on a roll. Complete today's logic puzzle to maintain your streak and reach <span class="text-primary font-bold">Level 18</span>.</p>
+<!-- XP Progress Bento -->
+<div class="mt-10 glass-card border border-primary/10 rounded-3xl p-10 shadow-[0_40px_80px_rgba(99,102,241,0.06)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-32 -mt-32 group-hover:scale-110 transition-transform duration-1000"></div>
+<div class="relative z-10 flex flex-col gap-8">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-2">Current Mastery Level</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">Mastery Level 17</h3>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-background">12,450 <span class="text-label-md text-outline">/ 15,000 XP</span></p>
+</div>
+</div>
+<div class="w-full h-5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full shadow-[0_0_25px_rgba(96,99,238,0.4)] transition-all duration-1000 ease-out" style="width: 83%;"></div>
+</div>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-3 px-5 py-3 bg-surface-container-low rounded-2xl border border-primary/5">
+<span class="material-symbols-outlined text-primary" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-label-md">2,550 XP to Next Rank</span>
+</div>
+<div class="flex items-center gap-3 px-5 py-3 bg-surface-container-low rounded-2xl border border-primary/5">
+<span class="material-symbols-outlined text-primary" data-icon="military_tech" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label-md text-label-md">Top 5% Globally</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Daily Streak Badge -->
+<div class="glass-card border border-primary/10 rounded-3xl p-10 shadow-[0_40px_80px_rgba(99,102,241,0.06)] flex flex-col items-center text-center gap-8 h-full justify-center">
+<div class="w-32 h-32 rounded-full bg-primary-fixed flex items-center justify-center relative">
+<span class="material-symbols-outlined text-[64px] text-primary" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<div class="absolute -bottom-3 bg-primary text-white font-bold px-5 py-1.5 rounded-full text-label-sm border-4 border-white shadow-lg">12</div>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-background mb-3">Elite Streak</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[240px]">You've logged in for 12 days straight. Don't let the fire go out!</p>
+</div>
+<div class="flex justify-center gap-3 mt-4 w-full">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-white text-[12px] font-bold">M</div>
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-white text-[12px] font-bold">T</div>
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-white text-[12px] font-bold">W</div>
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-white text-[12px] font-bold">T</div>
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white text-[12px] font-bold animate-pulse ring-4 ring-primary/20">F</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant text-[12px] font-bold">S</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant text-[12px] font-bold">S</div>
+</div>
+</div>
+</section>
+<!-- Games & Puzzles Grid -->
+<section class="flex flex-col gap-10">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Active Challenges</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Sharpen your mind with today's curated games.</p>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-2 hover:gap-4 transition-all duration-300 py-2">
+                        View All Games <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+<!-- Game Card 1 -->
+<div class="group relative bg-white rounded-3xl border border-primary/10 overflow-hidden shadow-[0_10px_30px_rgba(99,102,241,0.02)] hover:shadow-[0_40px_80px_rgba(99,102,241,0.08)] hover:-translate-y-3 transition-all duration-500">
+<div class="h-48 bg-surface-container overflow-hidden">
+<img alt="Game cover" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI7H4Rh8T7dYqTrKBDH-C4CeEB46cJKBYyTaYnfY6Owxq2nQ-ZIi5Ujl3GJHvY5UzomRn2ElzarTv3rgfXs5jZqyIJkx94Xr-AapIOA-auvcr8JKBzoXrGRBkp6JBc66lxgjpHb62v5uIj8btHNhTtSGj-SUwblq55cLdSM6SiYrgHTrtf7WvKpE9droJ39EAGFqZzuLMq31D7t6b9R3SrnrBcizUWWbw_NBEFICqSAUsCQJXEi6SLL8OndUkTyYZrv4aSiZI7Lrk"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-center mb-4">
+<span class="px-3 py-1 bg-secondary-container/10 text-secondary text-[11px] font-bold rounded-lg uppercase tracking-widest">Logic</span>
+<div class="flex items-center text-primary text-[13px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1.5" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                    +500 XP
+                                </div>
+</div>
+<h5 class="font-headline-md text-[22px] text-on-background mb-3">Quantum Sudoku</h5>
+<p class="text-on-surface-variant text-label-md font-medium mb-8 leading-relaxed">Solve complex spatial puzzles with temporal shifts.</p>
+<button class="w-full py-3.5 bg-primary text-white rounded-2xl font-label-md text-label-md hover:bg-primary/90 transition-all">Play Now</button>
+</div>
+</div>
+<!-- Game Card 2 -->
+<div class="group relative bg-white rounded-3xl border border-primary/10 overflow-hidden shadow-[0_10px_30px_rgba(99,102,241,0.02)] hover:shadow-[0_40px_80px_rgba(99,102,241,0.08)] hover:-translate-y-3 transition-all duration-500">
+<div class="h-48 bg-surface-container overflow-hidden">
+<img alt="Game cover" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz29f9fTaZg3XEnL-ol5gnnpyC1hvv0n38XKMdVZZBo6wbd3L9lykXHZJxWfry9DiWSYQyTevTPSPJji6TzXRdDcm6yatSujBk8-8h6k9SLBVkFEa1kh-E0B7JrD6gt2dV7d3e_Z5FZIsl9hysfDtTs0FRUtp_L0RM3b8p2ekyL3HYTnTG6mM5b2XXWhRSyr4PjlRJr_yzzUhdOu3PnVjLUeIlgVp2zkeTLdM-M0wnsU9I-ch0cQPGQmqYKB0PGGMGH5AqXco13ds"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-center mb-4">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[11px] font-bold rounded-lg uppercase tracking-widest">Memory</span>
+<div class="flex items-center text-primary text-[13px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1.5" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                    +350 XP
+                                </div>
+</div>
+<h5 class="font-headline-md text-[22px] text-on-background mb-3">Echo Patterns</h5>
+<p class="text-on-surface-variant text-label-md font-medium mb-8 leading-relaxed">Recall sequence of sonic and visual pulses.</p>
+<button class="w-full py-3.5 bg-primary text-white rounded-2xl font-label-md text-label-md hover:bg-primary/90 transition-all">Play Now</button>
+</div>
+</div>
+<!-- Game Card 3 -->
+<div class="group relative bg-white rounded-3xl border border-primary/10 overflow-hidden shadow-[0_10px_30px_rgba(99,102,241,0.02)] hover:shadow-[0_40px_80px_rgba(99,102,241,0.08)] hover:-translate-y-3 transition-all duration-500">
+<div class="h-48 bg-surface-container overflow-hidden">
+<img alt="Game cover" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAngBWfoXTwBjlB_rJ5m_R8ZftDrFI41FzmedNu-Pqn9dOZkDTM15FpJ-_oYCj23EblsBWXA-FFpHMPwE2KTKnsf0NvnA3IT9IIDYpVdeHwd5Hm87gSGAogDo5Us5sPAnJVkvyOqHVpMPpU2KfNb2DHgIRE2562Ry9H0_GcLH8usazQyj4qrKj1RxQ7xbv6BRXpVVjG7Q238WyFkD1Ny011xy1ZyJweW42S8BYxFa_SQzylHTsaopmaixtQwmc-EEG6wRi07OiDINA"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-center mb-4">
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary text-[11px] font-bold rounded-lg uppercase tracking-widest">Focus</span>
+<div class="flex items-center text-primary text-[13px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1.5" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                    +450 XP
+                                </div>
+</div>
+<h5 class="font-headline-md text-[22px] text-on-background mb-3">Stream Logic</h5>
+<p class="text-on-surface-variant text-label-md font-medium mb-8 leading-relaxed">Optimize data flow through intricate circuits.</p>
+<button class="w-full py-3.5 bg-primary text-white rounded-2xl font-label-md text-label-md hover:bg-primary/90 transition-all">Play Now</button>
+</div>
+</div>
+<!-- Game Card 4 -->
+<div class="group relative bg-white rounded-3xl border border-primary/10 overflow-hidden shadow-[0_10px_30px_rgba(99,102,241,0.02)] hover:shadow-[0_40px_80px_rgba(99,102,241,0.08)] hover:-translate-y-3 transition-all duration-500">
+<div class="h-48 bg-surface-container overflow-hidden">
+<img alt="Game cover" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6kbBfwE5WqToPM6az24jMfY1LMWFSY8bc9Ii8i3xofg156b7uq4cJQlMVL0xRi0jHmy-YMsELjoSuO3vNVBTvdmyj5kDlrn4YDOY3xnoed008C3RkxZdQOP3isRINz_YPepPIbZA2-y3HDTwfndHYxcDPBSh_0ZmrYULg6BGCGvRznJUfxE_t0gnCnSBEVaCdcB3itmjbYyBStM7ct2BdyeDvRy4b73OAXP5gE2pIgQ4CcOeMxqNbLC3Q23_0oz1ASx7gE6FHddY"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-center mb-4">
+<span class="px-3 py-1 bg-error/10 text-error text-[11px] font-bold rounded-lg uppercase tracking-widest">Hard</span>
+<div class="flex items-center text-primary text-[13px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1.5" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                    +800 XP
+                                </div>
+</div>
+<h5 class="font-headline-md text-[22px] text-on-background mb-3">Neural Bridge</h5>
+<p class="text-on-surface-variant text-label-md font-medium mb-8 leading-relaxed">Connect abstract concepts across 4D planes.</p>
+<button class="w-full py-3.5 bg-primary text-white rounded-2xl font-label-md text-label-md hover:bg-primary/90 transition-all">Play Now</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Leaderboard & Recent Achievements Asymmetric Layout -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+<!-- Global Leaderboard -->
+<div class="lg:col-span-3 glass-card border border-primary/10 rounded-3xl p-10 shadow-[0_40px_80px_rgba(99,102,241,0.06)]">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-background mb-1">Leaderboard</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Global Weekly Ranking</p>
+</div>
+<div class="flex bg-surface-container-low rounded-xl p-1.5">
+<button class="px-6 py-2 bg-white shadow-md rounded-lg font-label-md text-label-md text-primary">Global</button>
+<button class="px-6 py-2 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Friends</button>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Top 1 -->
+<div class="flex items-center justify-between p-6 rounded-2xl bg-primary/5 border border-primary/10 group hover:bg-primary/10 transition-all duration-300">
+<div class="flex items-center gap-6">
+<div class="w-10 font-bold text-primary text-headline-md">01</div>
+<div class="w-14 h-14 rounded-full border-2 border-primary overflow-hidden shadow-sm">
+<img alt="Leader 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGUXxK9RS5XYJ-u-AfRQ0N7ziqD0So3XoV56Gs9CVWHcBw5XN8z_Hi4ojI9YXNgMMn1GhOGoDVYNu7u154MPEhTe6oPqB70snUAqIJJCmKTvJ8RW8nHcv-RdyBIN2Ucw4Dgtb9yfya9KHZlqQ_hcj2Tpsm6ZChOV8rCWBny2OCmRw8vjMlczkyt8aV5N7_nfMtE053MuTXGP--Z_9BitqqzYdiUmy64iBdO_s3AwVo5HAfQs7pLFNcWTAIC2xyD3nnd9AqQrpTPIY"/>
+</div>
+<div>
+<p class="font-label-md text-body-md text-on-background font-bold">Milo R.</p>
+<p class="text-[13px] text-on-surface-variant">Mastery Rank 24</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-headline-md text-[20px] text-primary">24,890</p>
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="trophy" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+</div>
+<!-- Top 2 -->
+<div class="flex items-center justify-between p-6 rounded-2xl hover:bg-surface-container-low transition-all duration-300 group">
+<div class="flex items-center gap-6">
+<div class="w-10 font-bold text-outline text-headline-md opacity-50">02</div>
+<div class="w-14 h-14 rounded-full border border-primary/10 overflow-hidden">
+<img alt="Leader 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSG1-Pu1dErGBl8XagtxtgIEdZNi8i_PotCqH3fHLEykGYiVmSeYwsnHXkUHrYiD5tZ9df4dO3cf8K732eYSDPrZGK7cCtC9n1QFGmd5kbhnDkwZxE5_ta0sHs08rkibSYKw3JIqwkpiUebY6J344djL57rFmedeYY0t4gj15vbW56TkMklB5Z3Ppnw52RG_OmsrxkSIf_T38-iTrfurslOgqZEauVsH_Aku1IeEJf4BM2Dc2KmUbr1-LF96_baQ5IAuKJI0DbKdc"/>
+</div>
+<div>
+<p class="font-label-md text-body-md text-on-background font-bold">Sarah Jenkins</p>
+<p class="text-[13px] text-on-surface-variant">Mastery Rank 22</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-headline-md text-[20px] text-on-background">21,450</p>
+</div>
+</div>
+<!-- User (Rank 14) -->
+<div class="flex items-center justify-between p-6 rounded-2xl bg-primary-container text-white shadow-xl shadow-primary/30 scale-[1.03] my-2">
+<div class="flex items-center gap-6">
+<div class="w-10 font-bold text-white text-headline-md">14</div>
+<div class="w-14 h-14 rounded-full border-2 border-white/50 overflow-hidden shadow-inner">
+<img alt="Felix" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-CsiUqb-G8p6gouMr9vgiuVc-vpDjhPsihFcddrjw3p9PwhXBJxCEKk0lnPwlT_nqzEGJxKm5FF8o6q2C5RAQBNEq10_OlGHIcRt3uDrbytWNWLNxVEv_emYAQLRONzFb5iEObmh3phK0tEXsCIhUpP02W2aUf9Pvtek0b1HRB2LFLX94hnhnvX9Ln7LDorRIERg47QRawlCgybV-uL1-j7zsqiDVick27ej82psqhh3Ei4C45y4I4QwJWBlrkl4U9chGbCbH4Xg"/>
+</div>
+<div>
+<p class="font-label-md text-body-md text-white font-bold">Alex (You)</p>
+<p class="text-[13px] text-white/80">Mastery Rank 17</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-headline-md text-[20px] text-white">12,450</p>
+</div>
+</div>
+<!-- Top 15 -->
+<div class="flex items-center justify-between p-6 rounded-2xl hover:bg-surface-container-low transition-all duration-300 group">
+<div class="flex items-center gap-6">
+<div class="w-10 font-bold text-outline text-headline-md opacity-50">15</div>
+<div class="w-14 h-14 rounded-full border border-primary/10 overflow-hidden">
+<img alt="Leader 15" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADsUTdWXoPAIv4SKcbw5faFEPHK1lMRqR3DkSCAmAeyMzDpioj1jDBcWBdXKPeGhu3zWP8f-GSMmUeC46uniYCprRgSDjSHnrJJmwjXtQ4Qfn9yZHweafPD1rIjYeGk_s_3U_gnp4uDZqMF2O_vZMkLbWjgwLYebCz-nLD3FUgvPWGISFQM4L3n3kw6GYBD4FnxAWq9STnhLGR5tWTLbYmP_6-5Zwzf0USqRuOnUruQO3f1-ppcCMIp0mhOIGGyvNtl9PE-9KqQFo"/>
+</div>
+<div>
+<p class="font-label-md text-body-md text-on-background font-bold">Ken Wu</p>
+<p class="text-[13px] text-on-surface-variant">Mastery Rank 16</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-headline-md text-[20px] text-on-background">12,100</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Badges & Achievements -->
+<div class="lg:col-span-2 flex flex-col gap-8">
+<div class="glass-card border border-primary/10 rounded-3xl p-10 shadow-[0_40px_80px_rgba(99,102,241,0.06)] h-full flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-background mb-10">Recent Badges</h3>
+<div class="grid grid-cols-2 gap-6 flex-grow">
+<div class="flex flex-col items-center p-6 bg-surface-container-low rounded-2xl border border-primary/5 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[40px]" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<p class="font-label-md text-label-md text-center text-on-background font-bold">Puzzle Wizard</p>
+<p class="text-[11px] text-on-surface-variant mt-2">10 Perfect Solves</p>
+</div>
+<div class="flex flex-col items-center p-6 bg-surface-container-low rounded-2xl border border-primary/5 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-20 h-20 rounded-full bg-secondary-container/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-[40px]" data-icon="history_edu" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+</div>
+<p class="font-label-md text-label-md text-center text-on-background font-bold">Lore Keeper</p>
+<p class="text-[11px] text-on-surface-variant mt-2">Read 50 Library Books</p>
+</div>
+<div class="flex flex-col items-center p-6 bg-surface-container-low rounded-2xl border border-primary/5 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-20 h-20 rounded-full bg-tertiary-fixed flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-[40px]" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<p class="font-label-md text-label-md text-center text-on-background font-bold">Social Strategist</p>
+<p class="text-[11px] text-on-surface-variant mt-2">Won 5 PvP Matches</p>
+</div>
+<div class="flex flex-col items-center p-6 bg-primary/5 rounded-2xl border border-primary/20 relative group cursor-pointer overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent"></div>
+<div class="w-20 h-20 rounded-full bg-surface-container-low flex items-center justify-center mb-5 grayscale group-hover:grayscale-0 transition-all duration-500">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-[40px]" data-icon="lock">lock</span>
+</div>
+<p class="font-label-md text-label-md text-center text-outline group-hover:text-primary font-bold">Unknown Badge</p>
+<p class="text-[11px] text-outline/60 mt-2">??? XP to Unlock</p>
+</div>
+</div>
+<button class="w-full mt-12 py-4 border-2 border-primary/10 rounded-2xl text-primary font-bold text-label-md hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">
+                            View Showcase
+                        </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-20 px-10 md:px-16 py-16 bg-white border-t border-primary/5">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold">V</div>
+<span class="font-headline-md text-headline-md text-primary font-bold">Vedaleo</span>
+</div>
+<div class="flex flex-wrap justify-center gap-12">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+<p class="font-label-md text-label-md text-outline">© 2024 Vedaleo Interactive Learning. All rights reserved.</p>
+</div>
+</footer>
+</main>
+<!-- FAB -->
+<div class="fixed bottom-12 right-12 z-50">
+<button class="w-16 h-16 bg-primary text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 hover:-rotate-3 active:scale-95 transition-all group overflow-hidden">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<span class="material-symbols-outlined relative z-10 text-[32px]" data-icon="rocket_launch">rocket_launch</span>
+</button>
+</div>
+<!-- Micro-interaction JS -->
+<script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let rect = e.target.getBoundingClientRect();
+                let x = e.clientX - rect.left;
+                let y = e.clientY - rect.top;
+                let ripple = document.createElement('span');
+                ripple.className = "absolute bg-white/30 rounded-full animate-ping pointer-events-none";
+                ripple.style.width = ripple.style.height = "100px";
+                ripple.style.left = `${x - 50}px`;
+                ripple.style.top = `${y - 50}px`;
+                this.classList.add('relative', 'overflow-hidden');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Refined parallax for glass cards
+        window.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = (e.clientX / window.innerWidth - 0.5) * 6;
+            const y = (e.clientY / window.innerHeight - 0.5) * 6;
+            
+            cards.forEach(card => {
+                card.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            });
+        });
+    </script>
+</body></html>

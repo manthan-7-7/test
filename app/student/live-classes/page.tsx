@@ -1,55 +1,48 @@
 import Sidebar from "@/components/Sidebar";
-
 import Topbar from "@/components/Topbar";
-
 import Vedabot from "@/components/Vedabot";
 
 export default function LiveClassesPage() {
   return (
-    <div className="flex bg-slate-50 min-h-screen">
-
+    <div className="flex min-h-screen bg-[#f8f9ff]">
       <Sidebar />
 
       <main className="flex-1 p-8">
-
-        {/* TOPBAR */}
         <Topbar />
 
-        <h1 className="text-4xl font-bold mb-8">
+        <h1 className="text-5xl font-bold mb-8">
           Live Classes
         </h1>
 
-        <div className="bg-black rounded-[32px] overflow-hidden relative h-[650px]">
+        <div className="bg-white rounded-3xl overflow-hidden shadow-sm">
 
-          <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-            className="absolute inset-0 w-full h-full object-cover opacity-70"
-          />
+          <div className="h-[500px] bg-slate-900 flex items-center justify-center text-white text-3xl font-bold">
+            Live Classroom
+          </div>
 
-          <div className="absolute inset-0 p-10 flex flex-col justify-end text-white">
+          <div className="p-8">
 
-            <span className="bg-green-500 px-5 py-2 rounded-xl w-fit font-semibold">
+            <span className="bg-green-100 text-green-700 px-4 py-2 rounded-full">
               LIVE NOW
             </span>
 
-            <h2 className="text-5xl font-bold mt-6">
-              Advanced Quantum Mechanics
+            <h2 className="text-3xl font-bold mt-5">
+              Advanced Cyber Security
             </h2>
 
-            <p className="text-lg text-slate-200 mt-4 max-w-2xl">
-              Explore quantum theory and particle behavior with interactive live sessions.
+            <p className="text-slate-500 mt-3">
+              Learn ethical hacking and penetration testing.
             </p>
 
-            <button className="mt-8 bg-blue-600 px-8 py-4 rounded-2xl text-xl font-semibold w-fit">
-              Join Session
+            <button className="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-2xl">
+              Join Class
             </button>
+
           </div>
         </div>
+
+        <Vedabot />
       </main>
-
-      {/* FLOATING AI */}
-      <Vedabot />
-
     </div>
   );
 }

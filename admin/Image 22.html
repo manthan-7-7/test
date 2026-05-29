@@ -1,0 +1,440 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Admin Profile | Vedaleo LMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#4d44e3",
+                    "primary-container": "#4f46e5",
+                    "on-primary-fixed": "#0f0069",
+                    "on-surface-variant": "#464555",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#a44100",
+                    "tertiary-fixed": "#ffdbcc",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#57dffe",
+                    "secondary-fixed": "#acedff",
+                    "on-secondary-container": "#006172",
+                    "outline-variant": "#c7c4d8",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-secondary-fixed": "#001f26",
+                    "outline": "#777587",
+                    "on-surface": "#191c1e",
+                    "tertiary": "#7e3000",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "on-primary-container": "#dad7ff",
+                    "primary": "#3525cd",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "surface": "#f7f9fb",
+                    "surface-container": "#eceef0",
+                    "secondary": "#00687a",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "inverse-primary": "#c3c0ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-fixed": "#e2dfff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-variant": "#e0e3e5",
+                    "surface-dim": "#d8dadc",
+                    "on-background": "#191c1e",
+                    "background": "#f7f9fb",
+                    "tertiary-fixed-dim": "#ffb695"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "24px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "container-padding": "32px",
+                    "section-gap": "48px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-xl": ["Sora"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at 0% 0%, rgba(77, 68, 227, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 100% 100%, rgba(77, 68, 227, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 40px 60px -15px rgba(53, 37, 205, 0.04);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 40px rgba(77, 68, 227, 0.08);
+            transform: translateY(-2px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nav-active {
+            background: rgba(53, 37, 205, 0.1);
+            border-left: 4px solid #3525cd;
+            color: #3525cd;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md" style="background-position: -5.28px 2.73px;">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen flex flex-col z-40 bg-white/70 backdrop-blur-lg border-r border-white/40 w-72 hidden md:flex shadow-xl shadow-primary/4">
+<div class="p-8 flex flex-col gap-2">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vedaleo LMS</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Admin Console</p>
+</div>
+<div class="flex-1 mt-4">
+<a class="flex items-center gap-4 py-3 px-6 text-on-surface-variant hover:bg-primary/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Teachers</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-6 text-on-surface-variant hover:bg-primary/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-6 text-on-surface-variant hover:bg-primary/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-6 transition-all duration-300 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+<div class="p-6 border-t border-white/40">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-label-md shadow-lg shadow-primary/20 hover:scale-95 transition-transform">
+                Generate Report
+            </button>
+</div>
+<div class="mb-6">
+<a class="flex items-center gap-4 py-3 px-6 hover:bg-primary/5 transition-all duration-300 nav-active" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: &quot;FILL&quot; 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-6 text-on-surface-variant hover:bg-primary/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Log Out</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-gutter h-20 z-50 sticky top-0 bg-white/70 backdrop-blur-lg border-b border-white/40 shadow-sm shadow-primary/5 md:pl-[312px]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined md:hidden" data-icon="menu">menu</span>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20 w-64" placeholder="Search system..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined p-2 hover:bg-primary/5 rounded-full transition-all cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined p-2 hover:bg-primary/5 rounded-full transition-all cursor-pointer" data-icon="settings">settings</span>
+<span class="material-symbols-outlined p-2 hover:bg-primary/5 rounded-full transition-all cursor-pointer" data-icon="help">help</span>
+</div>
+<img alt="Admin profile avatar" class="w-10 h-10 rounded-full border-2 border-primary/20 object-cover" data-alt="A professional studio portrait of a confident male system architect in his late 30s. He has a clean-shaven face and short, well-groomed hair, wearing a high-quality dark turtleneck. The lighting is soft and directional, typical of high-end corporate photography, against a bright, airy background with hints of architectural glass and indigo accents. The mood is authoritative yet approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR-pU4JDZpG9bQb4hGkXIfIlc1bNkFvAFaeip61CyFXbwMwYdiiKo3CPN7aXb5zZQ8siMq1bVYnmlLgugpHfrtdml3y6fN_v7BgDFt_F-FFFYgkTFxYQn-9bei64MLiu9hbF3DBYxQvOhtKdcoC7ZkhD9Y2qWXpPhAXlF6Q3JvmsuUq-gRA_MavmIgdWgKM_heNXZbOWzIjkjdgSdEDtW42r1okqNzMGsVgYJe2VDJlaliemi0HsCRPyasZ4euus5qpe5La_DO48bh">
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="md:pl-72 min-h-screen">
+<div class="max-w-7xl mx-auto p-gutter sm:p-container-padding space-y-8">
+<!-- Hero Profile Section -->
+<section class="glass-card p-card-padding flex flex-col md:flex-row items-center md:items-start gap-8 relative overflow-hidden">
+<!-- Atmospheric background glow -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="relative">
+<div class="relative group w-32 h-32 md:w-40 md:h-40 rounded-[32px] overflow-hidden border-4 border-white shadow-xl cursor-pointer">
+  <img alt="Large avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwjKZr0Rfawug5MiMRv7-ybgwz-hNqMfeM4gU2Mr9xsUUg-7O8WNwajULOwH-fr_f3w2urx4-qZ2MC7wbqh9kxbJG4qrAIV1S872sTL4MuO8r6Ke1zPfo6DNNrRqB70lbelBGQWVgO3IV9gd-a6Cojj3v0oBmp995LN_d7mG08Rs8AIujRHWBRHts3hL7Jb2C0G-ei8CouqyLZKHA3M9pejBtZkYR1j6XHG-8KwFKknnTM8g2KgUwhXRkdCvFD5cdHUfvIZv9HXu1A">
+  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2" onclick="alert('Opening Photo Uploader...')">
+    <span class="material-symbols-outlined text-white text-3xl" data-icon="photo_camera">photo_camera</span>
+    <span class="text-white text-xs font-bold uppercase tracking-wider">Change Photo</span>
+  </div>
+</div>
+
+</div>
+<div class="flex-1 space-y-4 text-center md:text-left">
+<div class="space-y-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Admin User</h2>
+<p class="font-body-lg text-body-lg text-primary font-semibold">System Architect</p>
+</div>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+<span class="font-body-md text-body-md">admin@vedaleo.edu</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Headquarters, SF</span>
+</div>
+</div>
+<div class="flex gap-3 pt-2 justify-center md:justify-start">
+<span class="px-4 py-1 bg-primary/10 text-primary rounded-full font-label-sm text-label-sm">Super Admin</span>
+<span class="px-4 py-1 bg-secondary/10 text-secondary rounded-full font-label-sm text-label-sm">Security Lead</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-xl font-label-md shadow-md hover:shadow-primary/20 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+                        Share Profile
+                    </button>
+<button class="px-6 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-xl font-label-md hover:bg-surface-container-low transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        Export Data
+                    </button>
+</div>
+</section>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Account Settings -->
+<div class="lg:col-span-8 space-y-gutter">
+<div class="glass-card p-card-padding">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline-md text-headline-md">Account Settings</h3>
+<button class="text-primary font-label-md hover:underline">Edit All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block">Full Name</label>
+<input class="w-full p-3 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="text" value="Admin User">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block">Email Address</label>
+<input class="w-full p-3 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="email" value="admin@vedaleo.edu">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block">Language</label>
+<select class="w-full p-3 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+<option>English (US)</option>
+<option>English (UK)</option>
+<option>Spanish</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block">Timezone</label>
+<select class="w-full p-3 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+<option>Pacific Time (PT)</option>
+<option>Eastern Time (ET)</option>
+<option>UTC</option>
+</select>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-white/40">
+<h4 class="font-label-md text-label-md text-on-surface mb-4">Security Credentials</h4>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="flex items-center gap-3 px-5 py-3 border border-outline-variant rounded-xl hover:bg-primary/5 transition-all flex-1">
+<span class="material-symbols-outlined text-primary" data-icon="lock">lock</span>
+<span class="font-label-md text-label-md">Change Password</span>
+</button>
+<button class="flex items-center gap-3 px-5 py-3 border border-outline-variant rounded-xl hover:bg-primary/5 transition-all flex-1">
+<span class="material-symbols-outlined text-primary" data-icon="key">key</span>
+<span class="font-label-md text-label-md">Manage API Keys</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notification Preferences -->
+<div class="glass-card p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-8">Notification Preferences</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md">Security Alerts</p>
+<p class="text-body-sm text-on-surface-variant">Get notified of new login attempts or password changes.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md">System Updates</p>
+<p class="text-body-sm text-on-surface-variant">Important maintenance announcements and feature updates.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md">Report Summaries</p>
+<p class="text-body-sm text-on-surface-variant">Receive weekly financial and enrollment summaries.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Content -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Security / 2FA -->
+<div class="glass-card p-card-padding border-l-4 border-secondary shadow-lg shadow-secondary/5">
+<div class="flex items-start justify-between mb-4">
+<div class="p-3 bg-secondary/10 rounded-2xl text-secondary">
+<span class="material-symbols-outlined text-[28px]" data-icon="verified_user">verified_user</span>
+</div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-label-sm font-semibold">Enabled</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Two-Factor Auth</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Your account is protected by multi-factor authentication using the Google Authenticator app.</p>
+<button class="w-full py-3 bg-white border border-outline-variant rounded-xl font-label-md text-on-surface hover:bg-surface-container-low transition-all">
+                            Revoke All Sessions
+                        </button>
+</div>
+<!-- Recent Activity Log -->
+<div class="glass-card p-card-padding">
+<h3 class="font-label-md text-label-md text-on-surface mb-6">Recent Login Activity</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="desktop_windows">desktop_windows</span>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-label-sm">Chrome on MacOS</p>
+<p class="text-xs text-on-surface-variant">San Francisco, USA • Active now</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-10 h-10 bg-surface-container-highest rounded-xl flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="smartphone">smartphone</span>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-label-sm">Safari on iPhone 15</p>
+<p class="text-xs text-on-surface-variant">San Francisco, USA • 2 hours ago</p>
+</div>
+</div>
+<div class="flex gap-4 opacity-70">
+<div class="flex-shrink-0 w-10 h-10 bg-surface-container-highest rounded-xl flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="laptop">laptop</span>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-label-sm">Firefox on Windows</p>
+<p class="text-xs text-on-surface-variant">Seattle, USA • 3 days ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-primary font-label-md hover:bg-primary/5 rounded-lg transition-all">
+                            View Full History
+                        </button>
+</div>
+<!-- Data & Storage -->
+<div class="glass-card p-card-padding bg-gradient-to-br from-primary/5 to-secondary/5">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_done">cloud_done</span>
+<h3 class="font-label-md text-label-md">Cloud Sync</h3>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-label-sm">
+<span class="text-on-surface-variant">Storage Used</span>
+<span class="text-primary font-bold">1.2 GB / 5 GB</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-[24%] rounded-full"></div>
+</div>
+<p class="text-xs text-on-surface-variant">Last synced 5 minutes ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full glass-panel flex justify-around items-center h-16 z-50 px-6 shadow-2xl shadow-primary/20">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: &quot;FILL&quot; 1;">account_circle</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for inputs
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'transform 0.2s ease-in-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Atmospheric parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.body.style.backgroundPosition = `${moveX}px ${moveY}px`;
+        });
+    </script>
+
+
+</body></html>

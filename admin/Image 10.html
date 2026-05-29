@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vedaleo LMS - Payment Management</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0f0069",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-container-high": "#e6e8ea",
+                    "background": "#f7f9fb",
+                    "tertiary-container": "#a44100",
+                    "surface-dim": "#d8dadc",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#c3c0ff",
+                    "tertiary": "#7e3000",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-primary-container": "#dad7ff",
+                    "on-background": "#191c1e",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary-fixed": "#001f26",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "surface-tint": "#4d44e3",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#4f46e5",
+                    "secondary": "#00687a",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary-container": "#006172",
+                    "primary": "#3525cd",
+                    "outline-variant": "#c7c4d8",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "on-error-container": "#93000a",
+                    "outline": "#777587",
+                    "secondary-fixed": "#acedff",
+                    "surface-bright": "#f7f9fb",
+                    "on-surface-variant": "#464555",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-surface": "#191c1e",
+                    "surface": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#57dffe",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-fixed-dim": "#ffb695"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-padding": "32px",
+                    "card-padding": "24px",
+                    "unit": "8px",
+                    "section-gap": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Sora"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "headline-xl": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 24px;
+        box-shadow: 0 40px 40px rgba(77, 68, 227, 0.04);
+      }
+      .glass-sidebar {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #e2dfff;
+        border-radius: 10px;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden font-body-md">
+<!-- Desktop SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-8 border-r border-white/40 dark:border-white/10 shadow-[40px_0_40px_rgba(77,68,227,0.04)] bg-white/70 dark:bg-black/30 backdrop-blur-xl z-50 hidden md:flex">
+<div class="px-6 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Vedaleo LMS</h1>
+<p class="text-label-sm text-on-surface-variant">Admin Console</p>
+</div>
+<nav class="flex-1 px-4 space-y-2 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="person_celebrate">person_celebrate</span>
+<span class="font-label-md text-label-md">Teacher Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Student Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Teacher Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="rate_review">rate_review</span>
+<span class="font-label-md text-label-md">Feedback</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary border-l-4 border-primary bg-primary/5 font-bold transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+</nav>
+<div class="px-4 mt-auto border-t border-surface-container pt-6 space-y-2">
+<button class="w-full py-3 bg-primary text-white rounded-xl font-label-md flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Report
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas Area -->
+<main class="md:ml-64 transition-all duration-300">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-40 bg-white/70 backdrop-blur-xl h-20 flex justify-between items-center px-gutter transition-all duration-300">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-2 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 font-body-md text-body-md transition-all" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-highest/50 rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest/50 rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden">
+<img alt="Administrator" class="h-full w-full object-cover" data-alt="A professional headshot of a mature corporate executive wearing a tailored charcoal suit against a clean, minimal office backdrop with soft natural lighting. The image conveys authority, experience, and trust, matching the premium educational platform's aesthetic. High-key lighting creates a bright and airy atmosphere with subtle shadows for depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZuASobvv5JPuLJgVntlUdzdE6p2RkW9HkWjsGbF7UGY-qcXFKbLgu1EQSOClkZeSN-CH_bRFrgyt0NTFvaMx4s9hwAYF8R9anLWLCl1H_hBOxGULeTKa-8nh8e7sXh_Xx9TynIyvqNyVaNe8-hIHCMrwjlwVj5k7xWZjgoEYlzWSP7D05lWruwpi_w_Q2UKhDqda6TByl8pANttEzoRbL3HBAMyOJ8Mv0n9hRaCXjXzRtQgDQqdes9tdHRV0fsu7ae4rxRB4sY1bu"/>
+</div>
+</div>
+</header>
+<!-- Content Page -->
+<div class="pt-24 px-gutter pb-gutter space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Financial Overview</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Real-time revenue monitoring and transaction management.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-full border border-primary/20 font-label-md text-primary flex items-center gap-2 hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        Export Data
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-primary text-white font-label-md flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+                        Period: Last 30 Days
+                    </button>
+</div>
+</div>
+<!-- Bento Grid - Top Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Hero Revenue Chart -->
+<div class="lg:col-span-8 glass-card p-card-padding">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Revenue Growth</h3>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Gross Income Projection</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-bold text-secondary">$142,850.00</span>
+<div class="flex items-center gap-1 justify-end text-green-600 font-label-md">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                                +12.4%
+                            </div>
+</div>
+</div>
+<!-- Visual Mock for Chart -->
+<div class="h-64 w-full relative flex items-end justify-between px-2 gap-4">
+<div class="w-full bg-primary/10 rounded-t-lg h-[40%] hover:bg-primary/30 transition-all duration-500 group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$12k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[55%] hover:bg-primary/30 transition-all duration-500 group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$18k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[45%] hover:bg-primary/30 transition-all duration-500 group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$14k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[75%] hover:bg-primary/30 transition-all duration-500 group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$24k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[65%] hover:bg-primary/30 transition-all duration-500 group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$20k</div>
+</div>
+<div class="w-full bg-primary h-[90%] rounded-t-lg hover:bg-primary-container transition-all duration-500 group relative shadow-lg shadow-primary/30">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$32k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[70%] hover:bg-primary/30 transition-all duration-500 group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$22k</div>
+</div>
+</div>
+<div class="mt-6 flex justify-between text-label-sm text-outline px-2">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span class="font-bold text-primary">Jun</span><span>Jul</span>
+</div>
+</div>
+<!-- Summary Metrics (Right Side) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="glass-card p-card-padding flex-1 bg-gradient-to-br from-white/70 to-secondary-fixed/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="h-12 w-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="subscriptions">subscriptions</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant font-bold">Active Subscriptions</p>
+<h4 class="font-headline-md text-headline-md">2,482</h4>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-label-sm">
+<span class="text-on-surface-variant">Growth Target</span>
+<span class="font-bold">82%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-1000" style="width: 82%"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant italic">+145 new enrollments this week</p>
+</div>
+</div>
+<div class="glass-card p-card-padding flex-1">
+<div class="flex items-center gap-4 mb-4">
+<div class="h-12 w-12 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" data-icon="error_outline">error_outline</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant font-bold">Pending Payouts</p>
+<h4 class="font-headline-md text-headline-md">$14,205</h4>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-tight">Total amount currently held in escrow for external instructors.</p>
+<button class="mt-4 text-primary font-label-md flex items-center gap-1 hover:underline">
+                            Release Funds
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Transactions and Categories -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<!-- Recent Transactions -->
+<div class="xl:col-span-2 glass-card overflow-hidden">
+<div class="p-card-padding flex items-center justify-between border-b border-surface-container">
+<h3 class="font-headline-md text-headline-md">Recent Transactions</h3>
+<button class="text-primary font-label-md hover:bg-primary/5 px-4 py-2 rounded-lg transition-all">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-sm uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4 font-semibold">Student / Course</th>
+<th class="px-6 py-4 font-semibold">Date</th>
+<th class="px-6 py-4 font-semibold">Amount</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4 font-semibold"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Transaction 1 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/5 flex items-center justify-center font-bold text-primary">JD</div>
+<div>
+<div class="font-label-md text-on-surface">Julianne Deaton</div>
+<div class="text-body-sm text-on-surface-variant">Advanced React Patterns</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm">Oct 24, 2023</td>
+<td class="px-6 py-4 font-bold">$199.00</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-green-100 text-green-700">Paid</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Transaction 2 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-secondary/5 flex items-center justify-center font-bold text-secondary">MR</div>
+<div>
+<div class="font-label-md text-on-surface">Marcus Raine</div>
+<div class="text-body-sm text-on-surface-variant">Cloud Architecture v3</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm">Oct 23, 2023</td>
+<td class="px-6 py-4 font-bold">$450.00</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-100 text-amber-700">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Transaction 3 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-error/5 flex items-center justify-center font-bold text-error">LA</div>
+<div>
+<div class="font-label-md text-on-surface">Lena Adams</div>
+<div class="text-body-sm text-on-surface-variant">UX Masterclass Pro</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm">Oct 21, 2023</td>
+<td class="px-6 py-4 font-bold">$120.00</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-error-container text-on-error-container">Overdue</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Revenue by Category -->
+<div class="glass-card p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-6">Course Category Revenue</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-on-surface">Data Science</span>
+<span class="text-body-sm font-bold">$42.5k</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 75%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-on-surface">Web Development</span>
+<span class="text-body-sm font-bold">$31.2k</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 55%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-on-surface">Cybersecurity</span>
+<span class="text-body-sm font-bold">$28.9k</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-surface-tint" style="width: 48%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-on-surface">Graphic Design</span>
+<span class="text-body-sm font-bold">$12.4k</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 rounded-2xl bg-primary/5 border border-primary/10 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">Data Science courses see a 15% higher retention rate this month. Consider expanding this category.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/70 backdrop-blur-xl border-t border-surface-container flex justify-around py-3 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-bold">Students</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-[10px] font-bold">Payments</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</a>
+</nav>
+<!-- Interactive script for some flair -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Minimal entry animation for cards
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = `opacity 0.6s ease-out ${index * 0.1}s, transform 0.6s ease-out ${index * 0.1}s`;
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

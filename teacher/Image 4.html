@@ -1,0 +1,472 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vedaleo LMS - Study Materials</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Geist:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .aura-glow {
+            box-shadow: 0 0 20px rgba(129, 39, 207, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(73, 75, 214, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-primary-fixed": "#07006c",
+                        "tertiary": "#904900",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "surface-tint": "#494bd6",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b55d00",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed": "#2c0051",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#fffbff",
+                        "outline": "#767586",
+                        "on-background": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#8127cf",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#f0dbff",
+                        "secondary-container": "#9c48ea",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#464554",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "outline-variant": "#c7c4d7",
+                        "inverse-primary": "#c0c1ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "primary": "#4648d4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen w-full">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white/70 backdrop-blur-xl border-r border-white/50 shadow-sm flex flex-col py-stack-lg px-stack-md z-50">
+<div class="mb-10 px-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vedaleo LMS</h1>
+<p class="font-label-sm text-on-surface-variant/70 tracking-widest uppercase">Luminous Intelligence</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 rounded-xl hover:bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_15}}">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 rounded-xl hover:bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_9}}">
+<span class="material-symbols-outlined" data-icon="live_tv">live_tv</span>
+<span class="font-body-md">Live Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 rounded-xl hover:bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_11}}">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-body-md">Whiteboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 relative text-primary font-bold before:content-[''] before:absolute before:left-0 before:w-1 before:h-6 before:bg-primary before:rounded-full before:shadow-[0_0_8px_rgba(73,75,214,0.6)] bg-primary-container/10 rounded-xl" href="{{DATA:SCREEN:SCREEN_18}}">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-body-md">Materials</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 rounded-xl hover:bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-body-md">Assignments</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 rounded-xl hover:bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md">Students</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 rounded-xl hover:bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_6}}">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+<span class="font-body-md">Recorded Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-300 rounded-xl hover:bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_16}}">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-body-md">Vedabot</span>
+</a>
+</nav>
+<button class="w-full mt-stack-lg bg-primary text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[0.98] active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            Start New Class
+        </button>
+<div class="mt-auto space-y-1 pt-6 border-t border-white/50">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all rounded-xl" href="{{DATA:SCREEN:SCREEN_19}}">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all rounded-xl" href="{{DATA:SCREEN:SCREEN_7}}">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-20 bg-surface/80 backdrop-blur-md border-b border-white/50 flex justify-between items-center px-margin-desktop z-40">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2.5 pl-12 pr-4 font-body-md focus:ring-2 focus:ring-primary/30 transition-all placeholder:text-on-surface-variant/50" placeholder="Search materials, notes, or videos..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+</button>
+</div>
+<button class="bg-primary/10 text-primary px-6 py-2 rounded-full font-label-md hover:bg-primary hover:text-white transition-all">Go Live</button>
+<a href="{{DATA:SCREEN:SCREEN_2}}" class="h-10 w-10 rounded-full overflow-hidden border-2 border-white/80 shadow-sm cursor-pointer block"><img alt="Teacher Profile Avatar" data-alt="A professional headshot of a female educator with a warm smile, set against a clean, minimalist studio background. The lighting is soft and high-key, reflecting a modern, luminous intelligence aesthetic. She is wearing elegant, contemporary business attire in soft neutral tones, embodying the sophisticated LMS brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAg7dG_J7fPQdIwwszhds5n8f0jzDq1cI-16o9FtuutDywQ1olRDBMtNSOpCZd3OcCsjwl0tkpZHy_Q6fU5WSKTX--Z3tv5bgNt-2u-izQAnNyIgDu7CywhO6vxXzWr0szqUjNjOLyCjJZzRK8CQkjaG3K3gQF3QQYkB39dRhboVBVCJx4zcvU-S-KUVg-N8HKZDSVupknVg9PqBPzlHxtgd7Keri_BuXs7vzGK091C-P0VV-ImR_UlkyN4ezO5I-qoHOMt3JsWi4"></a>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] mt-20 p-margin-desktop h-[calc(100vh-80px)] overflow-y-auto custom-scrollbar">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Study Materials</h2>
+<p class="text-on-surface-variant mt-1">Organize and manage your teaching resources effortlessly.</p>
+</div>
+<div class="flex gap-3">
+<div class="flex bg-surface-container-low p-1 rounded-xl">
+<button class="p-2 rounded-lg bg-white shadow-sm text-primary" id="grid-view-btn">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant hover:bg-white/50 transition-colors" id="list-view-btn">
+<span class="material-symbols-outlined" data-icon="view_list">view_list</span>
+</button>
+</div>
+<button class="flex items-center gap-2 bg-secondary text-white px-6 py-2.5 rounded-xl font-label-md shadow-lg shadow-secondary/20 hover:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="create_new_folder">create_new_folder</span>
+                    New Folder
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Upload Area (Featured Card) -->
+<div class="col-span-12 lg:col-span-4 h-full">
+<div class="glass-panel rounded-3xl p-8 h-full flex flex-col items-center justify-center border-dashed border-2 border-primary/30 group hover:border-primary transition-all duration-500 cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-[32px]" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Upload Material</h3>
+<p class="text-on-surface-variant text-center text-sm px-4">Drag and drop your files here or click to browse. Support for PDF, MP4, PNG, and ZIP.</p>
+<div class="mt-8 w-full">
+<div class="h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-0 h-full bg-primary transition-all duration-300" id="upload-progress"></div>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-2 text-center hidden" id="upload-status">Uploading...</p>
+</div>
+</div>
+</div>
+<!-- Main Storage Explorer -->
+<div class="col-span-12 lg:col-span-8">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 mb-6 text-on-surface-variant font-label-md">
+<span class="hover:text-primary cursor-pointer transition-colors">All Files</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-bold">Physics Honors 2024</span>
+</div>
+<!-- Folders & Files Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-stack-md" id="file-grid">
+<!-- Folder Card -->
+<div class="glass-panel p-4 rounded-2xl hover:shadow-lg transition-all group cursor-pointer border border-white/50">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="folder" data-weight="fill" style="font-variation-settings: 'FILL' 1;">folder</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Quantum Mechanics</h4>
+<p class="text-label-sm text-on-surface-variant mt-1">12 files • 1.4 GB</p>
+</div>
+<!-- PDF Card -->
+<div class="glass-panel p-4 rounded-2xl hover:shadow-lg transition-all group cursor-pointer border border-white/50">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-error/10 rounded-xl flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Lecture_Notes_01.pdf</h4>
+<p class="text-label-sm text-on-surface-variant mt-1">Modified 2h ago • 2.4 MB</p>
+</div>
+<!-- Video Card -->
+<div class="glass-panel p-4 rounded-2xl hover:shadow-lg transition-all group cursor-pointer border border-white/50">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="video_file">video_file</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Lab_Simulation.mp4</h4>
+<p class="text-label-sm text-on-surface-variant mt-1">Modified 1d ago • 45 MB</p>
+</div>
+<!-- Image Card -->
+<div class="glass-panel p-4 rounded-2xl hover:shadow-lg transition-all group cursor-pointer border border-white/50">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Structure_Diagram.png</h4>
+<p class="text-label-sm text-on-surface-variant mt-1">Modified 3d ago • 850 KB</p>
+</div>
+<!-- Zip Card -->
+<div class="glass-panel p-4 rounded-2xl hover:shadow-lg transition-all group cursor-pointer border border-white/50">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-on-surface-variant/10 rounded-xl flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="folder_zip">folder_zip</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-body-md font-bold text-on-surface truncate">Assignment_Set_B.zip</h4>
+<p class="text-label-sm text-on-surface-variant mt-1">Modified 5d ago • 12.8 MB</p>
+</div>
+<!-- New Button -->
+<div class="border-2 border-dashed border-primary/20 p-4 rounded-2xl hover:border-primary/50 transition-all group cursor-pointer flex flex-col items-center justify-center gap-2 bg-primary/5">
+<span class="material-symbols-outlined text-primary/50 group-hover:text-primary transition-colors" data-icon="add_circle">add_circle</span>
+<span class="text-label-sm font-bold text-primary/60 group-hover:text-primary transition-colors">Add Item</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table (High-End Ghost Table) -->
+<div class="mt-stack-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Recent Activity</h3>
+<div class="glass-panel rounded-3xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Name</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Access</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Date Modified</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Size</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/20">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="font-body-md font-medium">Midterm_Syllabus.pdf</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex -space-x-2">
+<img alt="Student Avatar" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Close-up portrait of a young male student with glasses, smiling softly. The lighting is natural and bright, in a clean academic setting. The aesthetic is modern and fits the LMS interface beautifully." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDomkrwOBsbm5pQTiVtrzBzSUsl5VVpMMfMO6rlNnMfuMFk0ZJopQKe_KakPABkx3xfMtBFCY_tRzCOl-E32esMGrys_3zpIx2GSdmD5VawUDyoRKvgtzf4qVlMCSN0sDn1TfVQG7tRd7hOlU7ehHiMHwCcB13_DrYw8XLQl_m_qZxFZZG02t8v1bhmaMmPFvbuUmODCH-wROs9a_kcc56uZMprzz1Ax0EL4UWEmQ3prcN9cKqUM1kIQQPonD0ze5M6p3ALUIYbUAg">
+<img alt="Student Avatar" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Professional portrait of a diverse female student with braided hair, set against a blurred light-blue background that complements the luminous UI. High-quality lighting and focused serenity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi4Kmvrm56P6ohb-17kIXsIULGzlTNGUILzWHADALOcnkUV5rr3MKCLNx3Ag_GOZ2xd-TKwZwFI9tIbrVvgUJMyyRcJOajQhJpd9bpUPzBn7ATydzcWBNxiaUM5LnRVynq64t9zTedwUpfJFuCD1JHOcgZz8juzHS2VxDv0go7pOKxZGsnX3YkbFT7QlJ1Al4q4-k4_GTa-tq4s3ZBBwOLfzMLoqGt6Gt57Xz2SiA295uGMirMbkHwBrxwm93Lq-UPESuIhrPLasM">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container flex items-center justify-center text-[10px] font-bold">+14</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Today, 10:45 AM</td>
+<td class="px-6 py-5 text-on-surface-variant">1.2 MB</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">download</span>
+</button>
+</td>
+</tr>
+<tr class="bg-primary/2 hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="video_file">video_file</span>
+<span class="font-body-md font-medium">Kinematics_Webinar.mp4</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-label-sm">Private</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Yesterday, 4:20 PM</td>
+<td class="px-6 py-5 text-on-surface-variant">256 MB</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">share</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Vedabot Floating Assistant -->
+<div class="fixed bottom-8 right-8 w-14 h-14 bg-primary rounded-full aura-glow flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-all z-[60] group" id="vedabot-trigger">
+<span class="material-symbols-outlined text-[28px] animate-pulse" data-icon="auto_awesome">auto_awesome</span>
+<div class="absolute bottom-full right-0 mb-4 scale-0 group-hover:scale-100 origin-bottom-right transition-all">
+<div class="glass-panel p-4 rounded-2xl w-64 shadow-xl border-primary/20">
+<p class="font-label-sm text-primary mb-1">Vedabot AI</p>
+<p class="text-sm text-on-surface">"Need help organizing your files or generating a summary?"</p>
+</div>
+</div>
+</div>
+<!-- AI Thinking Panel (Hidden by default) -->
+<div class="fixed bottom-24 right-8 w-96 max-h-[500px] glass-panel rounded-3xl shadow-2xl z-50 translate-y-10 opacity-0 pointer-events-none transition-all duration-500 overflow-hidden flex flex-col" id="vedabot-panel">
+<div class="p-6 border-b border-white/50 flex justify-between items-center bg-primary/5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h4 class="font-body-md font-bold">Luminous Assistant</h4>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors" id="close-vedabot">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 p-6 overflow-y-auto custom-scrollbar bg-black/5 font-mono text-sm space-y-4">
+<div class="text-primary-fixed-dim">&gt; Analyzing storage patterns...</div>
+<div class="text-on-surface-variant">&gt; Suggested: Move 'Lecture_Notes_01.pdf' to 'Quantum Mechanics' folder based on semantic content.</div>
+<div class="text-on-surface-variant">&gt; AI Summary: 'Kinematics_Webinar' covers constant acceleration and projectile motion (Duration: 45:12).</div>
+<div class="animate-pulse text-secondary">&gt; Awaiting instruction_</div>
+</div>
+<div class="p-4 bg-white/50">
+<input class="w-full bg-white border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 font-body-md text-sm" placeholder="Ask Vedabot..." type="text">
+</div>
+</div>
+<script>
+        // Micro-interactions and effects
+        const vedabotTrigger = document.getElementById('vedabot-trigger');
+        const vedabotPanel = document.getElementById('vedabot-panel');
+        const closeVedabot = document.getElementById('close-vedabot');
+        const uploadProgress = document.getElementById('upload-progress');
+        const uploadStatus = document.getElementById('upload-status');
+
+        vedabotTrigger.addEventListener('click', () => {
+            vedabotPanel.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+            vedabotPanel.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        });
+
+        closeVedabot.addEventListener('click', () => {
+            vedabotPanel.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+            vedabotPanel.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        });
+
+        // Simulate Upload
+        const uploadArea = document.querySelector('.lg\\:col-span-4 .glass-panel');
+        uploadArea.addEventListener('click', () => {
+            uploadStatus.classList.remove('hidden');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    uploadStatus.innerText = "Upload Complete!";
+                    setTimeout(() => {
+                        uploadStatus.classList.add('hidden');
+                        uploadProgress.style.width = '0%';
+                        uploadStatus.innerText = "Uploading...";
+                    }, 2000);
+                } else {
+                    width += 5;
+                    uploadProgress.style.width = width + '%';
+                }
+            }, 100);
+        });
+
+        // View Switching Logic (UI Only)
+        document.getElementById('list-view-btn').addEventListener('click', function() {
+            this.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            document.getElementById('grid-view-btn').classList.remove('bg-white', 'shadow-sm', 'text-primary');
+        });
+
+        document.getElementById('grid-view-btn').addEventListener('click', function() {
+            this.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            document.getElementById('list-view-btn').classList.remove('bg-white', 'shadow-sm', 'text-primary');
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .whiteboard-grid {
+            background-size: 48px 48px;
+            background-image: radial-gradient(circle, #4648d408 1px, transparent 1px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for a cleaner look */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#6063ee",
+                        "on-tertiary": "#ffffff",
+                        "background": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#07006c",
+                        "on-secondary-fixed": "#000767",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#0d1a3c",
+                        "on-background": "#111c2d",
+                        "surface-variant": "#d8e3fb",
+                        "outline": "#767586",
+                        "surface-container-high": "#dee8ff",
+                        "primary": "#4648d4",
+                        "surface": "#ffffff",
+                        "tertiary": "#505b80",
+                        "on-primary-container": "#fffbff",
+                        "on-surface-variant": "#464554",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-tint": "#494bd6",
+                        "secondary-container": "#8792fe",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#17228f",
+                        "surface-dim": "#cfdaf2",
+                        "on-tertiary-container": "#fefcff",
+                        "inverse-primary": "#c0c1ff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "outline-variant": "#c7c4d7",
+                        "inverse-surface": "#263143",
+                        "on-surface": "#111c2d",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e1e0ff",
+                        "secondary": "#4953bc",
+                        "surface-container-low": "#f8faff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "on-tertiary-fixed-variant": "#3a456a",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f0f4ff",
+                        "tertiary-fixed-dim": "#bac5f0",
+                        "tertiary-container": "#68739a",
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e0e0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-gutter": "32px",
+                        "layout-margin-desktop": "40px",
+                        "section-margin": "6rem",
+                        "container-padding": "3rem",
+                        "element-gap": "2rem",
+                        "layout-margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="overflow-hidden bg-white">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-80 flex flex-col fixed left-0 top-0 bg-white border-r border-primary/5 shadow-[20px_0_40px_rgba(0,0,0,0.01)] z-50 py-10 px-8 gap-y-10">
+<div class="flex flex-col gap-2 mb-4 px-2">
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Vedaleo</h1>
+<p class="font-label-md text-label-sm text-on-surface-variant/60 uppercase tracking-widest">Premium Learning</p>
+</div>
+<nav class="flex-1 space-y-3">
+<a class="flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-low group" href="#">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 bg-primary/5 text-primary shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-low group" href="#">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors" data-icon="video_camera_front">video_camera_front</span>
+<span class="font-label-md text-label-md">Live Classes</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-low group" href="#">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors" data-icon="insights">insights</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-low group" href="#">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-md text-label-md">Library</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 space-y-3 border-t border-primary/5">
+<button class="w-full bg-primary text-on-primary py-4 px-6 rounded-2xl font-label-md text-label-md hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-0.5 transition-all active:scale-95">
+            Upgrade to Pro
+        </button>
+<a class="flex items-center gap-4 px-5 py-4 rounded-2xl text-on-surface-variant hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined opacity-50" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-4 rounded-2xl text-on-surface-variant hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined opacity-50" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-80 flex flex-col h-screen bg-white">
+<!-- Top Navigation -->
+<header class="bg-white/80 backdrop-blur-xl border-b border-primary/5 flex justify-between items-center px-12 py-6 w-full z-40 sticky top-0">
+<div class="flex items-center gap-10">
+<div class="flex items-center gap-4 bg-primary/5 px-5 py-2.5 rounded-full border border-primary/10">
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+<span class="font-bold text-primary tracking-tight">LIVE: Advanced Quantum Physics</span>
+</div>
+<div class="flex items-center gap-8 text-on-surface-variant/70">
+<span class="flex items-center gap-2 font-label-md"><span class="material-symbols-outlined text-lg" data-icon="timer">timer</span> 45:12</span>
+<span class="flex items-center gap-2 font-label-md"><span class="material-symbols-outlined text-lg" data-icon="group">group</span> 124 students</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="p-3 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant/60 hover:text-primary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-3 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant/60 hover:text-primary">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-10 w-px bg-primary/10 mx-2"></div>
+<img alt="User Avatar" class="w-11 h-11 rounded-full border-2 border-primary/10 hover:border-primary/40 transition-all cursor-pointer shadow-sm" data-alt="A professional portrait of a young male educator..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD99BTImWCCNqp3XMYltDAeRY0qcwY63-m3Rny627j2XdmKS7KnNxdQnIFaJ2TefSdMe0zp1WMRLo8sd9kfMAwMP33zE63ygJnwQnSPLw7kCIr3WlQVonYGYSfz6Gq9IsIFB03m8XJHtw1gzb9sOCPcSAk0znXAM2iLboeCmvMoqy5eeuAYac6zRtaHauVWwUEMsW2nmHX54qI-dcmwOq4oA9XsBSGfGZbCatgHZX5Z8_YtTGGy5RdiuN8GsaQN1Fa5w4YAiKqEHDY"/>
+</div>
+</header>
+<!-- Classroom Interface -->
+<div class="flex flex-1 overflow-hidden p-10 gap-10">
+<!-- Whiteboard Area -->
+<div class="flex-1 flex flex-col gap-10">
+<!-- Main Board -->
+<div class="flex-1 bg-white rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(70,72,212,0.08)] border border-primary/5 relative overflow-hidden whiteboard-grid flex items-center justify-center">
+<div class="absolute top-8 right-8 flex flex-col gap-4">
+<button class="w-14 h-14 bg-white/90 backdrop-blur-md rounded-2xl shadow-lg border border-primary/5 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span>
+</button>
+<button class="w-14 h-14 bg-white/90 backdrop-blur-md rounded-2xl shadow-lg border border-primary/5 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="zoom_out">zoom_out</span>
+</button>
+</div>
+<!-- Whiteboard Content Illustration -->
+<div class="w-full h-full p-16 flex flex-col items-center justify-center text-center">
+<img alt="Quantum Physics Diagram" class="max-w-2xl rounded-3xl shadow-2xl border-8 border-white mb-12" data-alt="A stunning, high-definition digital visualization..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARvMqkgRXTWxe3WHuHPMnzJKAwu2pm8SZd6BkD1Ac0nQaE1ERsUdXaoEd7fGs5Kz2HVXtr7PoFCyMWD3HM6CUP5fhiD7JNzrS3Ea5i7-gxjsWzf602Gz5-yooxKXJi1xgkybatqDpdyMJQot8aZdcArQok723tgDSw_EbL_OjTLF0y_knyABKaat2OjHsESHMdezYKYYQqGUBvPK_FQ7Hc3MVgzbnSAL_Tsbw8cEgL56-uc5wzIujnlhf8bMakwNbBkKoq7L2-5Hc"/>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Wave-Particle Duality Analysis</h2>
+<p class="font-body-md text-body-lg text-on-surface-variant/70 max-w-xl mx-auto leading-relaxed">Explore the fundamental nature of light and matter through real-time mathematical modeling.</p>
+</div>
+</div>
+<!-- Drawing Toolbar -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-xl px-8 py-4 rounded-[2rem] shadow-[0_30px_60px_-12px_rgba(0,0,0,0.1)] border border-primary/10 flex items-center gap-10">
+<div class="flex items-center gap-3 border-r border-primary/10 pr-10">
+<button class="p-3 rounded-xl bg-primary text-white shadow-lg shadow-primary/20"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined" data-icon="ink_eraser">ink_eraser</span></button>
+<button class="p-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined" data-icon="polyline">polyline</span></button>
+<button class="p-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined" data-icon="text_fields">text_fields</span></button>
+</div>
+<div class="flex items-center gap-4 border-r border-primary/10 pr-10">
+<div class="w-7 h-7 rounded-full bg-primary border-4 border-white ring-1 ring-primary/20 cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="w-7 h-7 rounded-full bg-error border-4 border-white ring-1 ring-error/10 cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="w-7 h-7 rounded-full bg-tertiary border-4 border-white ring-1 ring-tertiary/10 cursor-pointer hover:scale-110 transition-transform"></div>
+</div>
+<button class="flex items-center gap-3 px-6 py-3 bg-primary/10 text-primary rounded-2xl font-label-md text-label-md hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="present_to_all">present_to_all</span> Share Board
+                    </button>
+</div>
+</div>
+<!-- Media/Video Grid -->
+<div class="h-56 flex gap-6 overflow-x-auto pb-4 scrollbar-hide">
+<div class="min-w-[320px] h-full rounded-3xl overflow-hidden relative group border border-primary/5 shadow-md hover:shadow-xl transition-all">
+<img alt="Instructor Video" class="w-full h-full object-cover" data-alt="A close-up high-quality webcam view..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcDfYQUtZ54v26lz386xt7O8-sAcGwQ4lwaUDjnHlCBGg14TGTK8-qJCTb9u2KWcbp34Df2rQ_UnIEFD_tB7IBk9jFWM0BijD-0-xMsi_6Vtz7dDwxdgT4yB3FlRPkFd-vzeE0bqfaS1fPcJucYtdt_qVgZq7V0AOegMe1jS1fhOhraw1937Ke9avRdPB3_JumXEDLVrSN16bM4-SlsqvSHKFHKsJe7y1s_MBevDwIN9tSVedtLaAnKzeM4gj8HEaACL-k7S4qwUw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70"></div>
+<div class="absolute bottom-5 left-5 flex items-center gap-3">
+<span class="w-2.5 h-2.5 bg-primary rounded-full ring-4 ring-primary/20"></span>
+<span class="text-white font-label-md text-label-md tracking-wide">Prof. Julian Vance</span>
+</div>
+</div>
+<div class="min-w-[240px] h-full rounded-3xl bg-surface-container-low flex flex-col items-center justify-center border border-primary/5 hover:bg-surface-container transition-colors group">
+<img alt="Student 1" class="w-20 h-20 rounded-full mb-4 border-4 border-white shadow-sm group-hover:scale-105 transition-transform" data-alt="A high-quality avatar portrait..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUShxlJzkmqT59M73w01hcUwcg1eQ1JkiQ70H-mPDKlN_rQlJLOTqsBD6m-Cbf4bNxGmEmt0E35SqZGyb96o_5adsjBMeG1wB26J1g9EOQJrS06dtmyw5mgw-795NtN6me6955v66coSNO9gBP7E0ZgkBD0HeLJrJ2sr_y5TzPYG9ni8XKqCL6O4vN4R8jGt0QbuB7lF3hrK4zpACingM_HAMCjpxCLU7c64aa-y9Iyqo9B-rzKoPeicihA6hb1sXIFhaojr3CGow"/>
+<span class="font-label-md text-label-md text-on-surface-variant">Sarah Jenkins</span>
+</div>
+<div class="min-w-[240px] h-full rounded-3xl bg-surface-container-low flex flex-col items-center justify-center border border-primary/5 hover:bg-surface-container transition-colors group">
+<img alt="Student 2" class="w-20 h-20 rounded-full mb-4 border-4 border-white shadow-sm group-hover:scale-105 transition-transform" data-alt="A professional avatar portrait..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRuPD3YT1iE5ZdEd-ATWmp7pKhLfiVVit9TRJ5EWylMQigXESKu7LLQDcrb9LB7PHKm8WTKkwgSOKJ4yDsCKhA4WcFzsW4diOfdW1aZkgvh32kRO93RR3dv-Su7hANzwrTldaHQK3iYA54RC7onflzhazIVFI8w6Plmebig0t0tJbmF9TdTluzo9gzwrGXrwyCEqCd9t5v-tz5cSbDpOh298j4rvyPYrx5sD_AO87UgEeLBaZqWmeCrMtM7x7XB9F_4pz8sgVCEFM"/>
+<span class="font-label-md text-label-md text-on-surface-variant">David Chen</span>
+</div>
+<div class="min-w-[240px] h-full rounded-3xl bg-white border-2 border-dashed border-primary/20 flex flex-col items-center justify-center hover:border-primary/40 hover:bg-primary/5 transition-all cursor-pointer group">
+<div class="w-14 h-14 rounded-full bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all mb-4">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Invite Peers</span>
+</div>
+</div>
+</div>
+<!-- Chat & Interaction Panel -->
+<aside class="w-[420px] flex flex-col gap-10">
+<!-- Chat Panel -->
+<div class="flex-1 bg-white rounded-[2.5rem] border border-primary/5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.03)] flex flex-col overflow-hidden">
+<div class="p-8 border-b border-primary/5 flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Class Chat</h3>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/60">12 Active Participants</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-8 scrollbar-hide">
+<!-- Chat Message -->
+<div class="flex gap-4">
+<img alt="Avatar" class="w-10 h-10 rounded-full shadow-sm mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1e_TRWWidcWqbNn2o0svfbPTgd6YS0aCQKo1xvIpIIEHSXwqE97pdn6_-9S-lplkHMCtpNWpOeSR0iPEIuzoC6yEuJuQEGmMvKDV1TGYGtzOBmwyrHw-5jXGBZ6SHIzAgfR43Jts7nE7_HQ10C9SN4kXhHXW9PGq5NNJ2filNnnNB_68tWe3N35SdzKYsfuxmXsD3NQJWz0gS82is5oLLO96Pa2aGGky-vsvbQY_Yr79b69rfhSRaz746ICe-o2nxoORB2Gt9sOk"/>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface">Alex Rivera</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant/40">10:42 AM</span>
+</div>
+<div class="bg-surface-container-low px-5 py-4 rounded-3xl rounded-tl-none font-body-md text-body-md text-on-surface leading-relaxed">
+                                Could you please re-explain the concept of photon entanglement?
+                            </div>
+</div>
+</div>
+<!-- Chat Message -->
+<div class="flex gap-4">
+<img alt="Avatar" class="w-10 h-10 rounded-full shadow-sm mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYQQFlCr6oS6bDslUM7YwVpL4chaq6rQj-yzqJ_cnCtuzg4vJ_3dpCQQ8mt-zs0XL-dT5szsFDQV-TofqZWHXmd7T29jE6k5bIctKgchN4k2rcodmSHan8nxRf6FoNQpypxTmSwauXC0QfCD4WMKuTPjjbx6IHE-7UVHL-j2JmoKWBD8vqG1yUFo5KkF6yAcFmv9PlH1Dsxd2qOD1mpcZYJeKakfbT7_HdQr_nNf0O_25434q9zntvplBnpjj8jTQQexJhF3a7g6w"/>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface">Emily Watts</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant/40">10:44 AM</span>
+</div>
+<div class="bg-surface-container-low px-5 py-4 rounded-3xl rounded-tl-none font-body-md text-body-md text-on-surface leading-relaxed">
+                                I think it's related to the Bell's theorem we covered last week!
+                            </div>
+</div>
+</div>
+<!-- Teacher Response -->
+<div class="flex gap-4 flex-row-reverse">
+<div class="flex flex-col flex-1 items-end">
+<div class="flex items-center justify-between mb-2 w-full">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant/40">10:45 AM</span>
+<span class="font-label-md text-label-md text-primary">Professor Vance</span>
+</div>
+<div class="bg-primary text-on-primary px-6 py-4 rounded-3xl rounded-tr-none font-body-md text-body-md shadow-xl shadow-primary/20 leading-relaxed">
+                                Exactly, Emily! I'll pull up the comparative diagram on the whiteboard now.
+                            </div>
+</div>
+</div>
+</div>
+<div class="p-8 bg-white border-t border-primary/5">
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-2xl py-5 pl-7 pr-16 text-on-surface focus:ring-2 focus:ring-primary/10 transition-all font-body-md text-body-md placeholder:text-on-surface-variant/40 shadow-inner" placeholder="Type a message..." type="text"/>
+<button class="absolute right-5 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary text-on-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-xl" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Controls -->
+<div class="bg-white rounded-[2rem] border border-primary/5 p-8 flex items-center justify-between shadow-[0_20px_60px_-15px_rgba(0,0,0,0.03)]">
+<button class="p-5 rounded-2xl bg-surface-container-low text-on-surface-variant/70 hover:bg-error/10 hover:text-error transition-all group">
+<span class="material-symbols-outlined group-hover:fill-1" data-icon="mic">mic</span>
+</button>
+<button class="p-5 rounded-2xl bg-surface-container-low text-on-surface-variant/70 hover:bg-error/10 hover:text-error transition-all group">
+<span class="material-symbols-outlined group-hover:fill-1" data-icon="videocam">videocam</span>
+</button>
+<button class="p-5 rounded-2xl bg-surface-container-low text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="screen_share">screen_share</span>
+</button>
+<button class="px-8 py-5 rounded-2xl bg-error text-white hover:bg-error/90 hover:shadow-xl hover:shadow-error/30 hover:-translate-y-0.5 active:translate-y-0 transition-all">
+<span class="material-symbols-outlined" data-icon="call_end">call_end</span>
+</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Floating Action Button for Support/Questions -->
+<button class="fixed bottom-12 right-12 w-20 h-20 bg-primary text-on-primary rounded-full shadow-[0_25px_50px_-12px_rgba(70,72,212,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl" data-icon="quiz">quiz</span>
+<span class="absolute right-full mr-6 bg-white px-6 py-3 rounded-2xl text-primary font-bold text-label-md shadow-2xl border border-primary/5 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 pointer-events-none transition-all whitespace-nowrap">Raise Hand</span>
+</button>
+<script>
+    // Micro-interaction for drawing tool selection
+    const tools = document.querySelectorAll('.drawing-tool');
+    tools.forEach(tool => {
+        tool.addEventListener('click', () => {
+            tools.forEach(t => t.classList.remove('bg-primary', 'text-white'));
+            tool.classList.add('bg-primary', 'text-white');
+        });
+    });
+
+    // Simple animation for the live pulse
+    setInterval(() => {
+        const pulse = document.querySelector('.animate-pulse');
+        if(pulse) {
+            pulse.style.opacity = pulse.style.opacity === '0.4' ? '1' : '0.4';
+        }
+    }, 1500);
+</script>
+</body></html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Teacher Performance Review | Vedaleo LMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#57dffe",
+                    "primary-fixed": "#e2dfff",
+                    "inverse-on-surface": "#eff1f3",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "primary": "#3525cd",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-container": "#dad7ff",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "on-tertiary-container": "#ffd2be",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface": "#f7f9fb",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "surface-dim": "#d8dadc",
+                    "secondary": "#00687a",
+                    "outline": "#777587",
+                    "on-surface": "#191c1e",
+                    "on-background": "#191c1e",
+                    "inverse-primary": "#c3c0ff",
+                    "outline-variant": "#c7c4d8",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary-fixed": "#acedff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "tertiary-container": "#a44100",
+                    "primary-container": "#4f46e5",
+                    "surface-variant": "#e0e3e5",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#464555",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-secondary-container": "#006172",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary": "#7e3000",
+                    "inverse-surface": "#2d3133",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "on-primary-fixed": "#0f0069",
+                    "on-secondary-fixed": "#001f26",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#4d44e3",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-fixed": "#351000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "24px",
+                    "container-padding": "32px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "section-gap": "48px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.05), transparent),
+                        radial-gradient(circle at bottom right, rgba(87, 223, 254, 0.05), transparent),
+                        #f7f9fb;
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 40px 40px -20px rgba(79, 70, 229, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-white/70 backdrop-blur-xl border-r border-white/40 shadow-[40px_0_40px_-20px_rgba(79,70,229,0.04)] py-8 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-md text-headline-md text-primary font-semibold">Vedaleo LMS</h1>
+<p class="text-on-surface-variant font-label-sm">Admin Portal</p>
+</div>
+<nav class="flex-grow">
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 text-on-surface-variant px-6 py-3 hover:bg-surface-container-low transition-colors active:translate-x-1" href="#"><span class="material-symbols-outlined">dashboard</span>Dashboard</a></li>
+<li><a class="flex items-center gap-3 bg-primary/10 text-primary border-l-4 border-primary px-6 py-3 font-semibold transition-colors" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>Teacher Management</a></li>
+<li><a class="flex items-center gap-3 text-on-surface-variant px-6 py-3 hover:bg-surface-container-low transition-colors active:translate-x-1" href="#"><span class="material-symbols-outlined">group</span>Student Data</a></li>
+<li><a class="flex items-center gap-3 text-on-surface-variant px-6 py-3 hover:bg-surface-container-low transition-colors active:translate-x-1" href="#"><span class="material-symbols-outlined">payments</span>Financial Statements</a></li>
+<li><a class="flex items-center gap-3 text-on-surface-variant px-6 py-3 hover:bg-surface-container-low transition-colors active:translate-x-1" href="#"><span class="material-symbols-outlined">settings</span>Settings</a></li>
+</ul>
+</nav>
+<div class="px-6 space-y-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                New Report
+            </button>
+<hr class="border-white/40"/>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 text-on-surface-variant px-2 py-2 hover:bg-surface-container-low rounded-lg transition-colors" href="#"><span class="material-symbols-outlined">help</span>Help Center</a></li>
+<li><a class="flex items-center gap-3 text-error px-2 py-2 hover:bg-error/5 rounded-lg transition-colors" href="#"><span class="material-symbols-outlined">logout</span>Logout</a></li>
+</ul>
+</div>
+</aside>
+<!-- Top Navigation -->
+<header class="sticky top-0 z-40 md:pl-64 w-full bg-surface/70 backdrop-blur-md border-b border-white/40 flex justify-between items-center px-container-padding py-4">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 hover:bg-white/20 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-white/50 border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all w-64" placeholder="Search data..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-on-surface-variant hover:bg-white/20 rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/20 rounded-full transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-white/40 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="font-label-md leading-tight">Admin User</p>
+<p class="font-label-sm text-on-surface-variant">System Architect</p>
+</div>
+<img alt="Administrator profile" class="w-10 h-10 rounded-full border-2 border-primary/20 shadow-sm" data-alt="A professional portrait of a senior system administrator in a high-tech office environment. The person has a focused expression, wearing modern glasses and professional attire. The background is softly blurred with hints of advanced server monitors and cool blue architectural lighting, reflecting a premium enterprise tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCGmM7FVj5oqfvMGXB13mzDgHqyoDG9hy5rr6SeiH6JBNJ9b8CuCUqR2OlCBLg4LdOXnw1Fg9exn0hEVPvYFbfsSDiupJ7dUTBDI0hA-Nnhbpcqi-FwbqOGSJAlXfYP2mpFnhInnPh6xgbei-Zg0XbhWH-RhMKhIUMo3wRfTZ7G721ijXF081GXVhAPCp0Qr6RxPdkudmlUQsDi3ETTZLw-_OQlHknoFxpwVLUjFwz5IV_LXwkkPVLM8o1HUmnNPPco98v7d-Esd6X"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:pl-64 pt-8 pb-16 px-container-padding max-w-[1600px] mx-auto">
+<!-- Teacher Profile Header -->
+<section class="glass-panel p-card-padding rounded-[24px] mb-gutter flex flex-col md:flex-row gap-8 items-center md:items-start">
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary-container rounded-full blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<img alt="Dr. Sarah Jenkins Avatar" class="relative w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-white shadow-xl" data-alt="Close-up professional portrait of Dr. Sarah Jenkins, a female academic in her early 40s. She is smiling confidently, wearing elegant professional spectacles and a tailored navy blazer. The background is a brightly lit, modern university atrium with clean glass lines and subtle green plants, evoking a sense of intelligence and warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlCpHrP-BhTtEeas3BZTdGPmxE69VaR97uMkZZxzEkBeTIF9JQo43KhUO4h96qua1XH5Pr8JcDEGgfYI0EBW2h2qPHFgJFqIfZO6JOewkR1O2Qgf229g6SZZ9PGbNvezXr0zYTuPXUKS1twAjxoy1B1MRk8wOad1BKTLe2AJo4o4Olo2YcqgYsgh67S2Go61NY7WexqLKVzK8uAWOcOSRJpLUZsJjAsPtTD3iInvkw9gqykHz8u0WxAqRtg-0U04X_680kuV0nGOXV"/>
+</div>
+<div class="flex-grow text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Dr. Sarah Jenkins</h2>
+<div class="flex flex-wrap gap-3 mt-2 justify-center md:justify-start">
+<span class="px-3 py-1 bg-primary/10 text-primary text-label-sm rounded-full font-semibold">Mathematics Department</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container text-label-sm rounded-full font-semibold">Tenure: 5 Years</span>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-label-sm rounded-full font-semibold">Senior Faculty</span>
+</div>
+</div>
+<div class="flex gap-3 justify-center">
+<button class="p-3 border border-outline-variant rounded-xl text-on-surface-variant hover:bg-white/50 transition-all active:scale-95">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-3 border border-outline-variant rounded-xl text-on-surface-variant hover:bg-white/50 transition-all active:scale-95">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<button class="px-6 py-3 bg-primary text-on-primary rounded-xl font-label-md hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">
+                            Update Permissions
+                        </button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md max-w-3xl">
+                    Specializing in Advanced Calculus and Abstract Algebra. Dr. Jenkins consistently demonstrates exceptional pedagogical skills and has pioneered the "Visual Mathematics" initiative within the Vedaleo platform, leading to a 15% increase in student engagement.
+                </p>
+</div>
+</section>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-gutter">
+<!-- Metric 1 -->
+<div class="glass-panel p-card-padding rounded-[24px] group hover:scale-[1.02] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 text-primary rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-secondary font-label-sm flex items-center gap-1">+0.2 <span class="material-symbols-outlined text-[16px]">trending_up</span></span>
+</div>
+<p class="text-on-surface-variant font-label-md">Avg. Student Rating</p>
+<h3 class="font-headline-md text-headline-md mt-1">4.8<span class="text-body-sm text-on-surface-variant font-normal"> / 5.0</span></h3>
+</div>
+<!-- Metric 2 -->
+<div class="glass-panel p-card-padding rounded-[24px] group hover:scale-[1.02] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container/20 text-on-secondary-container rounded-xl">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<span class="text-secondary font-label-sm flex items-center gap-1">+5% <span class="material-symbols-outlined text-[16px]">trending_up</span></span>
+</div>
+<p class="text-on-surface-variant font-label-md">Course Completion</p>
+<h3 class="font-headline-md text-headline-md mt-1">92%</h3>
+</div>
+<!-- Metric 3 -->
+<div class="glass-panel p-card-padding rounded-[24px] group hover:scale-[1.02] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary-fixed text-on-tertiary-fixed rounded-xl">
+<span class="material-symbols-outlined">diversity_3</span>
+</div>
+<span class="text-on-surface-variant font-label-sm">Stable</span>
+</div>
+<p class="text-on-surface-variant font-label-md">Peer Review Score</p>
+<h3 class="font-headline-md text-headline-md mt-1">4.5<span class="text-body-sm text-on-surface-variant font-normal"> / 5.0</span></h3>
+</div>
+<!-- Metric 4 -->
+<div class="glass-panel p-card-padding rounded-[24px] group hover:scale-[1.02] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-container text-on-primary-container rounded-xl">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<span class="text-secondary font-label-sm flex items-center gap-1">Top 5%</span>
+</div>
+<p class="text-on-surface-variant font-label-md">Research Contribution</p>
+<h3 class="font-headline-md text-headline-md mt-1">High</h3>
+</div>
+</div>
+<!-- Bento Layout for Analytics -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Performance Trend Chart -->
+<div class="lg:col-span-8 glass-panel p-card-padding rounded-[24px] flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Performance Trend</h4>
+<p class="text-on-surface-variant font-body-sm">Rating progression over 4 semesters</p>
+</div>
+<div class="flex gap-2">
+<span class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-primary"></span> Rating
+                        </span>
+</div>
+</div>
+<div class="flex-grow flex items-end justify-between gap-4 h-64 mt-4 px-4 relative">
+<!-- Chart Grid Lines -->
+<div class="absolute inset-x-0 bottom-0 top-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-outline"></div>
+<div class="border-t border-outline"></div>
+<div class="border-t border-outline"></div>
+<div class="border-t border-outline"></div>
+<div class="border-b border-outline"></div>
+</div>
+<!-- Semester Bars -->
+<div class="flex flex-col items-center flex-1 gap-2 group z-10">
+<div class="w-full max-w-[60px] bg-primary/20 rounded-t-xl relative overflow-hidden h-[75%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-xl chart-bar group-hover:brightness-110" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-on-surface-variant">Fall 2022</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group z-10">
+<div class="w-full max-w-[60px] bg-primary/20 rounded-t-xl relative overflow-hidden h-[85%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-xl chart-bar group-hover:brightness-110" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-on-surface-variant">Spring 2023</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group z-10">
+<div class="w-full max-w-[60px] bg-primary/20 rounded-t-xl relative overflow-hidden h-[80%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-xl chart-bar group-hover:brightness-110" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-on-surface-variant">Fall 2023</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group z-10">
+<div class="w-full max-w-[60px] bg-primary/20 rounded-t-xl relative overflow-hidden h-[95%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-xl chart-bar group-hover:brightness-110" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-on-surface-variant">Spring 2024</span>
+</div>
+</div>
+</div>
+<!-- Sentiment Analysis -->
+<div class="lg:col-span-4 glass-panel p-card-padding rounded-[24px]">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Student Sentiment</h4>
+<p class="text-on-surface-variant font-body-sm mb-6">Real-time NLP breakdown</p>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-secondary">Positive</span>
+<span class="font-label-md">84%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[84%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-on-surface-variant">Neutral</span>
+<span class="font-label-md">12%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-on-surface-variant/40 w-[12%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-error">Negative</span>
+<span class="font-label-md">4%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-[4%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-white/40">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider mb-4">Key Keywords</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-white/40 border border-white rounded-lg text-label-sm">"Clear explanations"</span>
+<span class="px-2 py-1 bg-white/40 border border-white rounded-lg text-label-sm">"Engaging"</span>
+<span class="px-2 py-1 bg-white/40 border border-white rounded-lg text-label-sm">"Rigorous"</span>
+<span class="px-2 py-1 bg-white/40 border border-white rounded-lg text-label-sm">"Accessible"</span>
+</div>
+</div>
+</div>
+<!-- Student Feedback Comments -->
+<div class="lg:col-span-7 glass-panel p-card-padding rounded-[24px]">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md text-on-surface">Student Feedback</h4>
+<button class="text-primary font-label-md hover:underline">View All 124 Comments</button>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-white/40 rounded-2xl border border-white/60">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Student 1" class="w-8 h-8 rounded-full border border-primary/20" data-alt="Candid street portrait of a diverse male student in his early 20s, with soft natural light hitting his face. He is wearing a casual minimalist hoodie. The aesthetic is clean, bright, and authentic, set in a modern university courtyard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByCOQOu8Fh2zZVXQfLYfdmMWMQkd26i9161M9VU6fa-kr0McVmq8hRe7u9f_SYERAsyBrs_wvWloVL6TOZ7KOrkdmMGlqau_Zd2KJTxYYkBEtaG7VJTPlN1OAWaU8GFoXux5kYw9ZwtGczOnq5I52Ge_AyQs2l84Rj9ISBftVBUskZ4FGcTWWz-mwjTWlkQDuGl32XWA1qfnbYFjyC5q6mTBKlS8OnE_sqtz5uBkmiqhXK6bp0c6QpvdCfV36WtD-W0oheTfl8vFPu"/>
+<span class="font-label-md">Jordan M.</span>
+<span class="text-label-sm text-on-surface-variant ml-auto">2 days ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant italic">"Dr. Jenkins makes complex calculus feel like a puzzle rather than a chore. Her visual aids are a game changer for visual learners like me."</p>
+</div>
+<div class="p-4 bg-white/40 rounded-2xl border border-white/60">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Student 2" class="w-8 h-8 rounded-full border border-primary/20" data-alt="Professional and bright portrait of a female university student with a warm smile. She is wearing a modern light-colored knit sweater. The lighting is airy and high-key, with a clean architectural background that feels premium and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCftxkqUBACYtgCEpt2BN9W80NVXsRoN-3UAhoGJU14yVe_NiWdRpB3joLMjqdsEcvkdQVj6SVhW6lxJHBZ28ul7jIPp4163OifrMnWJJJFf0On3U4XnjK6NYn-1FtL1YXW5vEHYbfg2KlurJbEZy2uxQJuyi2hw0vt4QxqgGSjKpUlvkPYVwh5nuqm9Yo04LAcHOPP4zrT1HPszPMTicABLxvqrtLqx7V-2Ub0xwrFv1IeQwUPu_xXPJdd6c-0xSRLPERKxsQHfWQf"/>
+<span class="font-label-md">Elena R.</span>
+<span class="text-label-sm text-on-surface-variant ml-auto">1 week ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant italic">"Very strict with deadlines, but always fair. I've learned more in one semester with her than in my entire first year. High quality teaching."</p>
+</div>
+</div>
+</div>
+<!-- Professional Development -->
+<div class="lg:col-span-5 glass-panel p-card-padding rounded-[24px]">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6">Professional Development</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<p class="font-label-md">AI in Modern Pedagogy</p>
+<p class="text-label-sm text-on-surface-variant">Completed Dec 2023 • Advanced</p>
+</div>
+<span class="material-symbols-outlined text-secondary ml-auto" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined">diversity_1</span>
+</div>
+<div>
+<p class="font-label-md">Inclusive Classroom Design</p>
+<p class="text-label-sm text-on-surface-variant">Completed Aug 2023 • Intermediate</p>
+</div>
+<span class="material-symbols-outlined text-secondary ml-auto" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center gap-4 group opacity-60">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<p class="font-label-md">Big Data for Educators</p>
+<p class="text-label-sm text-on-surface-variant">In Progress (82%)</p>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse ml-auto"></span>
+</div>
+</div>
+<button class="w-full mt-8 py-3 border border-dashed border-primary/40 text-primary font-label-md rounded-xl hover:bg-primary/5 transition-all">
+                    Assign New Course
+                </button>
+</div>
+<!-- Quick Actions Footer -->
+<div class="lg:col-span-12 glass-panel p-card-padding rounded-[24px] flex flex-wrap justify-between items-center gap-6">
+<div class="flex items-center gap-4">
+<div class="p-4 bg-primary/10 text-primary rounded-full">
+<span class="material-symbols-outlined">history_edu</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md leading-none mb-1">Finalize Review</p>
+<p class="text-on-surface-variant font-body-sm">Last updated: May 12, 2024</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-4">
+<button class="flex items-center gap-2 px-6 py-3 border border-outline-variant text-on-surface-variant rounded-xl font-label-md hover:bg-white/50 transition-all active:scale-95">
+<span class="material-symbols-outlined">download</span> Download Full Report
+                    </button>
+<button class="flex items-center gap-2 px-6 py-3 bg-secondary text-on-primary rounded-xl font-label-md hover:shadow-lg hover:shadow-secondary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined">calendar_month</span> Schedule Review Meeting
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-panel border-t-0 py-3 px-6 flex justify-between items-center z-50 rounded-t-[32px]">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="text-[10px] font-semibold">Teachers</span>
+</a>
+<div class="relative -top-8">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-semibold">Students</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-semibold">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple interaction for the chart bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach((bar, index) => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 200 + (index * 150));
+            });
+        });
+
+        // Toggle Sidebar for mobile (Simplified logic)
+        const menuBtn = document.querySelector('header button.md\\:hidden');
+        menuBtn?.addEventListener('click', () => {
+            alert('Navigation Menu would open here in a real implementation.');
+        });
+    </script>
+</body></html>

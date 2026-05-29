@@ -1,0 +1,536 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Student Enrollment - Vedaleo LMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .aura-glow {
+            box-shadow: 0 0 40px rgba(73, 75, 214, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-glow::before {
+            box-shadow: 0 0 8px rgba(73, 75, 214, 0.6);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(73, 75, 214, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-primary-fixed": "#07006c",
+                        "tertiary": "#904900",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "surface-tint": "#494bd6",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b55d00",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed": "#2c0051",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#fffbff",
+                        "outline": "#767586",
+                        "on-background": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#8127cf",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#f0dbff",
+                        "secondary-container": "#9c48ea",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#464554",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "outline-variant": "#c7c4d7",
+                        "inverse-primary": "#c0c1ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "primary": "#4648d4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white/70 backdrop-blur-xl border-r border-white/50 flex flex-col py-stack-lg px-stack-md z-50">
+<div class="mb-stack-lg px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vedaleo LMS</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest">Luminous Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_15}}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_9}}">
+<span class="material-symbols-outlined">live_tv</span>
+<span class="font-body-md">Live Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_11}}">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-body-md">Whiteboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_18}}">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md">Materials</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md">Assignments</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl relative text-primary font-bold before:content-[''] before:absolute before:left-0 before:w-1 before:h-6 before:bg-primary before:rounded-full active-glow bg-primary-container/10 transition-all" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-md">Students</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_6}}">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-body-md">Recorded Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_16}}">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-body-md">Vedabot</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<button class="w-full mb-6 py-3 px-4 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-98 active:scale-95 transition-all">
+                Start New Class
+            </button>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_19}}">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_7}}">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-20 bg-surface/80 backdrop-blur-md border-b border-white/50 flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full focus-within:ring-2 focus-within:ring-primary/30 rounded-xl transition-all">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-11 pl-12 pr-4 bg-surface-container-low border-none rounded-xl font-label-md text-label-md focus:ring-0" placeholder="Search students, courses, or IDs..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">chat_bubble_outline</span>
+</button>
+</div>
+<button class="h-10 px-6 bg-primary/10 text-primary font-bold rounded-xl hover:bg-primary hover:text-white transition-all duration-300">
+                Go Live
+            </button>
+<div class="h-10 w-px bg-outline-variant/30"></div>
+<a href="{{DATA:SCREEN:SCREEN_2}}" class="flex items-center gap-3 hover:opacity-80 transition-opacity"><img alt="Teacher Profile Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKEGDjFYK6lM8VWy9XDiei5VU1wJ_uzr7HXOHEVRY_-CFGu5aULyrHDeJj1c1hs-U3-wwzlxCV4s3NwAT-wmpyvasSiJfdPx1V_xRyDRsrhMmc0A4K0wWruToTtQZ4SxdNNtqFR3YdWygsUvH6ST3ZUPqZ-GI9WK6sUiLbBOvcevq-WOX-EuwLbDOQc0I4oOmlMpTk_qnz2TchDio9EFNcyBJjg1B66SUvPN8g14RJifZZIZZdyPb5PaHi8hlmN9ETsVrom0LLcpI"><div class="hidden lg:block text-left"><p class="font-label-md text-label-md font-bold text-on-surface">Dr. Elena Vance</p><p class="text-[11px] text-on-surface-variant/70 uppercase font-bold tracking-tighter">Senior Educator</p></div></a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] mt-20 p-margin-desktop max-w-[1600px] mx-auto">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Student Directory</h2>
+<p class="font-body-md text-on-surface-variant">Manage enrollments, monitor activity, and support your learners.</p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-5 h-11 border border-primary/20 text-primary font-bold rounded-xl glass-card hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="">Filter</span>
+</button>
+<button class="flex items-center gap-2 px-5 h-11 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span class="">Enroll Student</span>
+</button>
+</div>
+</div>
+<!-- Dashboard Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="glass-card p-6 rounded-2xl aura-glow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-success text-label-sm flex items-center gap-1 text-[#008545]"><span class="material-symbols-outlined text-[14px]">trending_up</span> +12%</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md mb-1">Total Students</h3>
+<p class="text-[28px] font-bold text-on-surface">1,284</p>
+</div>
+<div class="glass-card p-6 rounded-2xl aura-glow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<span class="text-success text-label-sm flex items-center gap-1 text-[#008545]"><span class="material-symbols-outlined text-[14px]">trending_up</span> +5%</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md mb-1">Active Now</h3>
+<p class="text-[28px] font-bold text-on-surface">342</p>
+</div>
+<div class="glass-card p-6 rounded-2xl aura-glow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">auto_graph</span>
+</div>
+<span class="text-error text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">trending_down</span> -2%</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md mb-1">Completion Rate</h3>
+<p class="text-[28px] font-bold text-on-surface">88.4%</p>
+</div>
+<div class="glass-card p-6 rounded-2xl aura-glow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-on-surface-variant/50 text-label-sm">Total Pending</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md mb-1">New Applications</h3>
+<p class="text-[28px] font-bold text-on-surface">47</p>
+</div>
+</div>
+<!-- Student Table Container -->
+<div class="glass-card rounded-3xl overflow-hidden aura-glow">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Student Name</th>
+<th class="px-6 py-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Student ID</th>
+<th class="px-6 py-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Enrolled Date</th>
+<th class="px-6 py-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Activity</th>
+<th class="px-6 py-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/40">
+<!-- Student Row 1 -->
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden ring-2 ring-white/50">
+<img alt="Student Avatar" class="w-full h-full object-cover" data-alt="A portrait of a young male student with a bright, focused expression. He is in a clean, brightly lit library environment with blurred bookshelves in the distance. The lighting is natural and high-key, aligning with a serene light-mode aesthetic. The color palette is minimal, focusing on whites and soft blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWqTvowN3aCaTdolef7N8E_ZbEppFbxmup40AcaEOtaWlS_D342AJexjQ1o56ToOzWotRQbgVxZiKSlOzIqJ1EYtONKYngeWCtfp2nYKRRYkwGUiEoe5MqLklPryo5sQpfK2RRGc1gOt2ZPJXrVfwNr55B0lGqaMaTSwIgJ219OEgRJq9FM4-6GagOqCZcNHa3LtWYuICfxSlEf6kW_d-3f1S55tyVUuD4Bm24f5GOc0ttQsXFC65DGjbwGNypX4_Cs8CZ9o1LCk0">
+</div>
+<div>
+<p class="font-bold text-on-surface">Julian Aris</p>
+<p class="text-label-sm text-on-surface-variant">julian.a@university.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-label-md text-on-surface-variant">#VLEO-2024-012</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-on-surface-variant">Oct 12, 2023</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E6F4EA] text-[#008545] font-label-sm text-label-sm">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="w-24 bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-full rounded-full" style="width: 85%"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant/60">85% Progress</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-9 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+<button class="px-3 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary font-bold text-label-sm hover:bg-primary hover:text-white transition-all">
+                                        View Profile
+                                    </button>
+</div>
+</td>
+</tr>
+<!-- Student Row 2 -->
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden ring-2 ring-white/50">
+<img alt="Student Avatar" class="w-full h-full object-cover" data-alt="A medium shot of a cheerful female student wearing a yellow sweater, set in a bright, contemporary study space with soft-focus plants and modern furniture. The overall vibe is intellectual yet vibrant, fitting perfectly into a light-themed, luminous UI. High-key lighting emphasizes her energetic and engaged facial expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKtmgfqQhMP0r7NfqtM3ny5pSLYcNC1YE1XM8_XRhK_Nk67ipka50cf44VchHMCdY2ceHVb8s-9BVDxDYzzs4Fyi0CBcRXMww94SvHJLx9aD7ZbO-3dV3H9xamog_zLszCGgl0ArSwCzOdFnuILPmp2wmNItl0pgqS4noT3EQb4muiBSVWrCSEZW1DXy7P2zievG-ASd_KonawCNqTHCfvtj7ByTZKlv3ZCExhFwz_S2bwyynPkjU5ftcYKUNaH6Cz9CApDReGNBs">
+</div>
+<div>
+<p class="font-bold text-on-surface">Sophia Chen</p>
+<p class="text-label-sm text-on-surface-variant">s.chen@academy.org</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-label-md text-on-surface-variant">#VLEO-2024-045</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-on-surface-variant">Nov 05, 2023</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E6F4EA] text-[#008545] font-label-sm text-label-sm">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="w-24 bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-full rounded-full" style="width: 92%"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant/60">92% Progress</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-9 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+<button class="px-3 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary font-bold text-label-sm hover:bg-primary hover:text-white transition-all">
+                                        View Profile
+                                    </button>
+</div>
+</td>
+</tr>
+<!-- Student Row 3 -->
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden ring-2 ring-white/50">
+<img alt="Student Avatar" class="w-full h-full object-cover" data-alt="A focused young man of Middle Eastern descent studying intently in a bright, modern architectural space. He is looking at a tablet, with soft afternoon sunlight streaming through large glass windows in the background. The aesthetic is clean and minimal, emphasizing intelligence and focused serenity with a luminous color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk4E1RWY0-x_H3F7n8hzCtOfJotgFGTQ6cKKdX8EVWjOA7vItW-InS-EfuBiuWNQQcCZRbpeff-Gs-Zh3JsVdvnDqx0NFSF9Oe7YWSzs4VHlkhfhLvl3i9LqGzA0jKjuvb3DP7L6ObaCI4kVaVSjoQIs1P4JPb-rnQj3dBHL3ECc_m0-YsQ4SLoSDOiDJGIZ4k189XO6QC-xNwT0_OVBN6tiCajpCRRv-SGZdmVgNHvEs9y6M77GwS4P66MQUgUbTnlXbr3qiXFuM">
+</div>
+<div>
+<p class="font-bold text-on-surface">Marcus Thorne</p>
+<p class="text-label-sm text-on-surface-variant">m.thorne@globaled.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-label-md text-on-surface-variant">#VLEO-2023-891</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-on-surface-variant">Jan 14, 2024</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">
+                                    Inactive
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="w-24 bg-surface-container rounded-full h-1.5">
+<div class="bg-primary/30 h-full rounded-full" style="width: 14%"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant/60">14% Progress</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-9 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+<button class="px-3 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary font-bold text-label-sm hover:bg-primary hover:text-white transition-all">
+                                        View Profile
+                                    </button>
+</div>
+</td>
+</tr>
+<!-- Student Row 4 -->
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden ring-2 ring-white/50">
+<img alt="Student Avatar" class="w-full h-full object-cover" data-alt="A portrait of a serene female student in a minimalist creative studio. The lighting is diffused and soft, creating a calm, high-end educational atmosphere. She has a gentle smile, appearing confident and engaged. The color scheme is dominated by airy pastels and crisp whites, reflecting the 'Luminous Intelligence' brand theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8n2kTKhCkAfRtIjiHYXD3dkLi7N0SGnmZT-TQcrLZEn4obsqR84vyao_kbQ2eC2VXS8piw5uk98fZMLQVlBNIAy-wxrywHXt9_YrCcCjC0EdZql9r9xIlLMlCxbMEKrJFpMEZqg7H0gkH7e9p3PkEKHqdr9V8rtd5EtYidToFUrXWbIKVeq_of4udh_b2QdU703O5vNGSgUhZr_-pLQNpoT9PILB3wWBUpVQYnh8DVZ7uBGrFZo0g141V5EVyYiZWm8edg2R-dA4">
+</div>
+<div>
+<p class="font-bold text-on-surface">Amara Okafor</p>
+<p class="text-label-sm text-on-surface-variant">amara.o@techinstitute.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-label-md text-on-surface-variant">#VLEO-2024-112</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-on-surface-variant">Feb 02, 2024</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E6F4EA] text-[#008545] font-label-sm text-label-sm">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="w-24 bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-full rounded-full" style="width: 48%"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant/60">48% Progress</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-9 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+<button class="px-3 h-9 flex items-center justify-center rounded-lg border border-primary/20 text-primary font-bold text-label-sm hover:bg-primary hover:text-white transition-all">
+                                        View Profile
+                                    </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer/Pagination -->
+<div class="px-6 py-4 bg-white/30 flex justify-between items-center border-t border-white/50">
+<p class="text-label-sm text-on-surface-variant">Showing 4 of 1,284 students</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-white/50 text-on-surface-variant hover:bg-white transition-all disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-white/50 bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-white/50 text-on-surface-variant hover:bg-white transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-white/50 text-on-surface-variant hover:bg-white transition-all">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-white/50 text-on-surface-variant hover:bg-white transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Vedabot Assistant -->
+<div class="fixed bottom-8 right-8 z-[60] flex flex-col items-end" id="vedabot">
+<div class="hidden mb-4 w-80 glass-card rounded-2xl overflow-hidden shadow-2xl aura-glow transition-all duration-500 scale-95 opacity-0 origin-bottom-right" id="vedabot-panel">
+<div class="p-4 bg-primary text-white flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-bold">Vedabot AI</span>
+</div>
+<button class="hover:bg-white/20 rounded-full p-1 transition-colors" onclick="toggleVedabot()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-4 h-64 overflow-y-auto font-label-sm text-on-surface-variant space-y-4" id="bot-readout">
+<div class="bg-surface-container-low p-3 rounded-xl border border-white">
+                    Hello Elena! How can I assist with student management today?
+                </div>
+<div class="flex items-center gap-2 text-[10px] text-primary">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                    AI THINKING: Analyzing engagement trends...
+                </div>
+</div>
+<div class="p-4 border-t border-white/50">
+<input class="w-full h-10 px-4 bg-surface-container-low border-none rounded-xl text-label-sm focus:ring-1 focus:ring-primary/30" placeholder="Ask Vedabot..." type="text">
+</div>
+</div>
+<button class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center shadow-xl shadow-primary/40 hover:scale-105 active:scale-95 transition-all group relative overflow-hidden" onclick="toggleVedabot()">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined relative z-10 text-[32px] group-hover:animate-pulse" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div class="absolute inset-0 aura-glow opacity-50"></div>
+</button>
+</div>
+<script>
+        function toggleVedabot() {
+            const panel = document.getElementById('vedabot-panel');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                setTimeout(() => {
+                    panel.classList.remove('scale-95', 'opacity-0');
+                    panel.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                panel.classList.add('scale-95', 'opacity-0');
+                panel.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    panel.classList.add('hidden');
+                }, 500);
+            }
+        }
+
+        // Add row hover interaction sounds/effects concept
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                // Micro-interaction logic could go here
+            });
+        });
+    </script>
+
+
+</body></html>

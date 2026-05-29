@@ -1,0 +1,469 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vedaleo LMS - Live Class Scheduler</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-primary-fixed": "#07006c",
+                    "tertiary": "#904900",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed": "#e1e0ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-variant": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "tertiary-fixed": "#ffdcc5",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "surface-tint": "#494bd6",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#b55d00",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed": "#2c0051",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#fffbff",
+                    "outline": "#767586",
+                    "on-background": "#0b1c30",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#8127cf",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#301400",
+                    "background": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#f0dbff",
+                    "secondary-container": "#9c48ea",
+                    "surface-dim": "#cbdbf5",
+                    "on-surface-variant": "#464554",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#6063ee",
+                    "outline-variant": "#c7c4d7",
+                    "inverse-primary": "#c0c1ff",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "primary": "#4648d4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "margin-desktop": "40px",
+                    "sidebar-width": "280px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Manrope"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Manrope"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "label-sm": ["Geist"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .aura-glow {
+            box-shadow: 0 0 40px rgba(73, 75, 214, 0.1);
+        }
+        .vedabot-pulse {
+            animation: pulse 3s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(129, 39, 207, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(129, 39, 207, 0.7); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white/70 dark:bg-surface-container/30 backdrop-blur-xl border-r border-white/50 shadow-sm flex flex-col py-stack-lg px-stack-md z-50">
+<div class="mb-10 px-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">Vedaleo LMS</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Luminous Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 relative text-primary dark:text-primary-fixed-dim font-bold before:content-[''] before:absolute before:left-0 before:w-1 before:h-6 before:bg-primary dark:before:bg-primary-fixed-dim before:rounded-full before:shadow-[0_0_8px_rgba(73,75,214,0.6)] bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="live_tv">live_tv</span>
+<span class="font-body-md">Live Classes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-body-md">Whiteboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-body-md">Materials</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-body-md">Assignments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md">Students</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+<span class="font-body-md">Recorded Classes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-body-md">Vedabot</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/50 space-y-1">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-3 rounded-xl font-bold mb-6 hover:opacity-90 transition-transform active:scale-95 shadow-lg shadow-primary/20" onclick="toggleModal('scheduleModal')">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                Start New Class
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-20 bg-surface/80 backdrop-blur-md border-b border-white/50 flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2.5 pl-12 pr-4 font-label-md focus:ring-2 focus:ring-primary/30 transition-all" placeholder="Search for classes or students..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary font-label-md px-6 py-2 rounded-full hover:shadow-lg transition-all active:scale-95 duration-300" onclick="const btn = this; btn.disabled = true; btn.innerHTML = '&lt;span class=&quot;material-symbols-outlined animate-spin text-sm&quot;&gt;progress_activity&lt;/span&gt; Connecting...'; btn.classList.add('transition-all', 'duration-300'); setTimeout(() =&gt; { btn.disabled = false; btn.classList.remove('bg-primary'); btn.classList.add('bg-error', 'animate-pulse'); btn.innerHTML = '&lt;span class=&quot;bg-white text-error px-1.5 rounded mr-2 text-[10px] font-bold&quot;&gt;ON AIR&lt;/span&gt; END SESSION'; }, 2000);">
+                Go Live
+            </button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<img alt="Teacher Profile Avatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed shadow-sm" data-alt="A professional high-resolution headshot of a friendly educator with a warm smile, set against a blurred academic background. The lighting is soft and natural, contributing to a serene and trustworthy atmosphere. The image is crisp and modern, reflecting the clean aesthetic of a high-end educational platform with a palette of soft blues and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVaSfxlj33aufue5ZqhrwYcLqu8THffHltplEUmK2ny4OMVf8I7epLy0RkIwXKQZgIpSvHxNeycWpt67HdpN2QRbXCdx-yhUBUdmVlxJ9TPDIux4W9KxsmCEVl_yMBcU2L41TClXPJ28yGTjlFe80ggeC0drkftdrzXFlT2oEC5LFVyzlEHpbBmP4Jc0PA06y4y-58UAtoAMc_m5Vjy6ByOLUx1Y2Xac_0iUxAD2TW3stxgqSDTnpKfeJRIrHcc7r0-RNQr3Scjyk">
+<div class="hidden lg:block text-right">
+<p class="font-label-md font-bold text-on-surface">Prof. Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Master Educator</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-20 min-h-screen p-margin-desktop">
+<div class="max-w-container-max mx-auto space-y-stack-lg">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Live Class Scheduler</h2>
+<p class="font-body-md text-on-surface-variant max-w-lg mt-2">Manage your luminous learning sessions. Schedule, track, and optimize your student's live engagement.</p>
+</div>
+<div class="flex bg-surface-container p-1 rounded-xl glass-panel">
+<button class="px-6 py-2 rounded-lg bg-white text-primary font-bold shadow-sm transition-all">List View</button>
+<button class="px-6 py-2 rounded-lg text-on-surface-variant hover:text-primary transition-all">Calendar View</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Quick Stats -->
+<div class="col-span-12 lg:col-span-3 space-y-gutter">
+<div class="glass-panel p-stack-md rounded-2xl aura-glow">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-primary-container/20 text-primary rounded-lg material-symbols-outlined" data-icon="event_upcoming">event_upcoming</span>
+<span class="font-label-sm text-primary uppercase">This Week</span>
+</div>
+<p class="font-display-lg text-display-lg text-on-surface">12</p>
+<p class="font-label-md text-on-surface-variant">Scheduled Classes</p>
+</div>
+<div class="glass-panel p-stack-md rounded-2xl">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-secondary-container/20 text-secondary rounded-lg material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-secondary uppercase">Students</span>
+</div>
+<p class="font-display-lg text-display-lg text-on-surface">342</p>
+<p class="font-label-md text-on-surface-variant">Active Enrollees</p>
+</div>
+<div class="glass-panel p-stack-md rounded-2xl">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-on-tertiary-fixed-variant/20 text-tertiary rounded-lg material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-sm text-tertiary uppercase">Total Hours</span>
+</div>
+<p class="font-display-lg text-display-lg text-on-surface">18.5</p>
+<p class="font-label-md text-on-surface-variant">Instruction Time</p>
+</div>
+</div>
+<!-- Main Schedule List -->
+<div class="col-span-12 lg:col-span-9 glass-panel rounded-3xl overflow-hidden aura-glow">
+<div class="p-stack-lg border-b border-white/50 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Upcoming Sessions</h3>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-white transition-all">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-white transition-all">
+<span class="material-symbols-outlined" data-icon="file_download">file_download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container/30">
+<tr>
+<th class="px-stack-lg py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Subject &amp; Class</th>
+<th class="px-stack-lg py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Date &amp; Time</th>
+<th class="px-stack-lg py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Duration</th>
+<th class="px-stack-lg py-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-stack-lg py-4 font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/20">
+<!-- Row 1: Active/Starting -->
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-stack-lg py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="functions">functions</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Advanced Calculus III</p>
+<p class="text-sm text-on-surface-variant">Mathematics • Batch A</p>
+</div>
+</div>
+</td>
+<td class="px-stack-lg py-6">
+<p class="font-label-md text-on-surface">Today, Oct 24</p>
+<p class="text-sm text-primary font-bold">14:00 PM (In 15m)</p>
+</td>
+<td class="px-stack-lg py-6 text-on-surface-variant">90 Mins</td>
+<td class="px-stack-lg py-6">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full uppercase tracking-tighter">Ready</span>
+</td>
+<td class="px-stack-lg py-6 text-right">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-sm shadow-md hover:shadow-primary/30 transition-all">Start Now</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-stack-lg py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Quantum Mechanics 101</p>
+<p class="text-sm text-on-surface-variant">Physics • Global Elective</p>
+</div>
+</div>
+</td>
+<td class="px-stack-lg py-6">
+<p class="font-label-md text-on-surface">Tomorrow, Oct 25</p>
+<p class="text-sm text-on-surface-variant">10:00 AM</p>
+</td>
+<td class="px-stack-lg py-6 text-on-surface-variant">60 Mins</td>
+<td class="px-stack-lg py-6">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-xs font-bold rounded-full uppercase tracking-tighter">Scheduled</span>
+</td>
+<td class="px-stack-lg py-6 text-right"><button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-sm shadow-md hover:shadow-primary/30 transition-all">Prepare</button></td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-stack-lg py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">AI &amp; Cognitive Ethics</p>
+<p class="text-sm text-on-surface-variant">Computer Science • Seminar</p>
+</div>
+</div>
+</td>
+<td class="px-stack-lg py-6">
+<p class="font-label-md text-on-surface">Mon, Oct 27</p>
+<p class="text-sm text-on-surface-variant">16:30 PM</p>
+</td>
+<td class="px-stack-lg py-6 text-on-surface-variant">120 Mins</td>
+<td class="px-stack-lg py-6">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-xs font-bold rounded-full uppercase tracking-tighter">Scheduled</span>
+</td>
+<td class="px-stack-lg py-6 text-right"><button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-sm shadow-md hover:shadow-primary/30 transition-all">Prepare</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Vedabot Floating Presence -->
+<div class="fixed bottom-10 right-10 z-50" id="vedabot">
+<button class="w-16 h-16 bg-gradient-to-tr from-secondary to-primary rounded-full flex items-center justify-center text-white shadow-2xl vedabot-pulse active:scale-90 transition-transform cursor-pointer overflow-hidden relative group">
+<span class="material-symbols-outlined text-3xl z-10" data-icon="auto_awesome" style="font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span>
+<div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</div>
+<!-- Schedule Form Modal -->
+<div class="fixed inset-0 bg-on-background/20 backdrop-blur-sm z-[100] hidden items-center justify-center p-margin-mobile" id="scheduleModal">
+<div class="glass-panel w-full max-w-xl rounded-3xl p-stack-lg shadow-2xl aura-glow scale-95 transition-all duration-300" id="modalContainer">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Schedule New Class</h2>
+<p class="text-on-surface-variant text-sm">Fill in the details to create a luminous session.</p>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full" onclick="toggleModal('scheduleModal')">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<form class="space-y-stack-md" onsubmit="event.preventDefault(); toggleModal('scheduleModal');">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant ml-1">Class Subject &amp; Title</label>
+<input class="w-full bg-white/50 border-white/50 rounded-2xl py-3 px-4 focus:ring-primary focus:border-primary focus:bg-white transition-all shadow-sm" placeholder="e.g., Organic Chemistry Workshop" type="text">
+</div>
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant ml-1">Date</label>
+<div class="relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant pointer-events-none" data-icon="calendar_today">calendar_today</span>
+<input class="w-full bg-white/50 border-white/50 rounded-2xl py-3 px-4 focus:ring-primary focus:bg-white transition-all shadow-sm appearance-none" type="date">
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant ml-1">Time</label>
+<div class="relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant pointer-events-none" data-icon="schedule">schedule</span>
+<input class="w-full bg-white/50 border-white/50 rounded-2xl py-3 px-4 focus:ring-primary focus:bg-white transition-all shadow-sm appearance-none" type="time">
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant ml-1">Duration (Minutes)</label>
+<select class="w-full bg-white/50 border-white/50 rounded-2xl py-3 px-4 focus:ring-primary focus:bg-white transition-all shadow-sm">
+<option>30 Mins</option>
+<option selected="">60 Mins</option>
+<option>90 Mins</option>
+<option>120 Mins</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant ml-1">Batch / Group</label>
+<select class="w-full bg-white/50 border-white/50 rounded-2xl py-3 px-4 focus:ring-primary focus:bg-white transition-all shadow-sm">
+<option>Advanced Honors</option>
+<option>Batch 2024-A</option>
+<option>Public Open Class</option>
+</select>
+</div>
+</div>
+<div class="pt-6 flex gap-4">
+<button class="flex-1 py-3 rounded-2xl font-bold border border-outline-variant hover:bg-surface-container-low transition-all" onclick="toggleModal('scheduleModal')" type="button">Cancel</button>
+<button class="flex-1 py-3 rounded-2xl font-bold bg-primary text-on-primary shadow-lg shadow-primary/20 hover:opacity-90 transition-transform active:scale-95" type="submit">Schedule Class</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            const container = document.getElementById('modalContainer');
+            
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    container.classList.remove('scale-95', 'opacity-0');
+                    container.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                container.classList.add('scale-95', 'opacity-0');
+                container.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            }
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('scheduleModal').addEventListener('click', (e) => {
+            if (e.target.id === 'scheduleModal') toggleModal('scheduleModal');
+        });
+
+        // Micro-interaction for Vedabot
+        const vedabot = document.getElementById('vedabot');
+        vedabot.addEventListener('mouseenter', () => {
+            // Subtle hover effect
+        });
+
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                // Simple navigation simulation
+            });
+        });
+    </script>
+
+
+</body></html>

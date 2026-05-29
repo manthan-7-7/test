@@ -1,0 +1,535 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vedaleo LMS - Assignments &amp; Quizzes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .aura-glow {
+            box-shadow: 0 0 40px rgba(73, 75, 214, 0.1);
+        }
+        .active-nav-indicator::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 24px;
+            background: #4648d4;
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 8px rgba(73, 75, 214, 0.6);
+        }
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-primary-fixed": "#07006c",
+                        "tertiary": "#904900",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "surface-tint": "#494bd6",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b55d00",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed": "#2c0051",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#fffbff",
+                        "outline": "#767586",
+                        "on-background": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#8127cf",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#f0dbff",
+                        "secondary-container": "#9c48ea",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#464554",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "outline-variant": "#c7c4d7",
+                        "inverse-primary": "#c0c1ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "primary": "#4648d4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Geist"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white/70 dark:bg-surface-container/30 backdrop-blur-xl border-r border-white/50 shadow-sm flex flex-col py-stack-lg px-stack-md z-50">
+<div class="mb-10 px-4">
+<div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_15}}'">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vedaleo LMS</h1>
+<p class="text-xs text-on-surface-variant tracking-widest uppercase font-label-sm">Luminous Intelligence</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_15}}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_9}}">
+<span class="material-symbols-outlined">live_tv</span>
+<span class="">Live Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_11}}">
+<span class="material-symbols-outlined">architecture</span>
+<span class="">Whiteboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_18}}">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="">Materials</span>
+</a>
+<!-- Active State -->
+<a class="relative flex items-center gap-4 px-4 py-3 rounded-lg text-primary font-bold before:content-[''] before:absolute before:left-0 before:w-1 before:h-6 before:bg-primary before:rounded-full before:shadow-[0_0_8px_rgba(73,75,214,0.6)] bg-primary-container/5 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="">Assignments</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined">group</span>
+<span class="">Students</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_6}}">
+<span class="material-symbols-outlined">video_library</span>
+<span class="">Recorded Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_16}}">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="">Vedabot</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/30 pt-6 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all" href="{{DATA:SCREEN:SCREEN_19}}">
+<span class="material-symbols-outlined">settings</span>
+<span class="">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container/10 transition-all" href="{{DATA:SCREEN:SCREEN_7}}">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-20 bg-surface/80 backdrop-blur-md border-b border-white/50 flex justify-between items-center px-margin-desktop z-40">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2.5 pl-12 pr-4 focus:ring-2 focus:ring-primary/30 transition-all font-body-md text-sm" placeholder="Search assignments, quizzes, or students..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+</button>
+</div>
+<button class="bg-primary text-white px-6 py-2 rounded-full font-label-md flex items-center gap-2 hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-sm">sensors</span>
+<span class="">Go Live</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="font-label-md text-on-surface leading-none">Prof. Elena Vance</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Physics Dept.</p>
+</div>
+<a href="{{DATA:SCREEN:SCREEN_2}}"><img alt="Teacher Profile Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20" data-alt="A professional and friendly portrait of a female professor in her 40s with a warm smile, set against a softly blurred university library background. The lighting is natural and airy, reflecting a high-end academic atmosphere. She is wearing a modern, minimalist navy blue professional outfit. The overall aesthetic is clean, bright, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWBSRAxGgvsdiIVl1yKJfzgB98Pe8c6ycJsNawiVhgZMs700v1s9nOvp-aYBvJiJ9oZkmUfIkde98CB5O7JkHJ3tQW_NDDtBE8sVVIEq9Kif_M_ggGR941SYlsSmIHbxQsTo9C681lMzt0EU3OUwyCWx0BNJgrFZY_TRKw7peG-f4b7Zli90ZLOD1mGTdkLtfNWkJtNYHdUfMrhUT0q-7iFlEfiOuOF73y628j7D8eyty2FaKo4j7LRnF4myDC38zqzbkhRKxVpio"></a>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-20 min-h-screen px-margin-desktop py-stack-lg">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-stack-lg">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-xs font-label-sm uppercase tracking-widest">Education</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-xs font-label-sm uppercase tracking-widest text-primary font-bold">Assignments</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-on-surface">Curriculum &amp; Tasks</h2>
+<p class="text-on-surface-variant max-w-2xl mt-2 font-body-md">Manage academic deliverables and knowledge assessments. Review student submissions and set up new AI-assisted evaluations.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white border border-outline-variant/50 text-on-surface-variant px-6 py-3 rounded-xl font-label-md flex items-center gap-2 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">file_upload</span>
+                    Bulk Import
+                </button>
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-label-md flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+                    Create Quiz
+                </button>
+</div>
+</div>
+<!-- Filter & Stats Row -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="lg:col-span-3 flex flex-wrap items-center gap-3">
+<span class="text-sm font-label-md text-on-surface-variant mr-2">Filter by Subject:</span>
+<button class="px-5 py-2 rounded-full bg-primary text-white text-sm font-label-md">All Subjects</button>
+<button class="px-5 py-2 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-sm font-label-md hover:bg-primary-container/10 transition-colors">Quantum Mechanics</button>
+<button class="px-5 py-2 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-sm font-label-md hover:bg-primary-container/10 transition-colors">Astrophysics</button>
+<button class="px-5 py-2 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-sm font-label-md hover:bg-primary-container/10 transition-colors">Thermodynamics</button>
+<button class="px-5 py-2 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-sm font-label-md hover:bg-primary-container/10 transition-colors">Optics</button>
+</div>
+<div class="glass-card rounded-2xl p-4 flex items-center justify-between border-primary/20">
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest leading-none">Global Submission Rate</p>
+<p class="text-2xl font-display-lg text-primary mt-1">84.2%</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+</div>
+</div>
+<!-- Assignments Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col hover:border-primary transition-all duration-500 group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">functions</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-widest">Active</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Calculus III: Vector Fields</h3>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Comprehensive problem set covering gradient fields, curl, and divergence with practical applications.</p>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between text-xs font-label-sm">
+<span class="text-on-surface-variant">Completion Rate</span>
+<span class="font-bold text-on-surface">68%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 68%;"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/20">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Portrait of a young diverse male student in a bright studio. High-end modern photography style, focus on clarity and clean aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwP5Efwz-0w0j8J1cveO2g0itzC88fVeP29YgkIaiP5cA7LiZwuizOcDbHuUdrGtbprrJTcvv8ZNbqk-83JSBTT5_zU8INwdgIArAMkYFY9n1nzHL5IBbsmKzE78p5H5P4-ip9h4tIs390tnYstbHZXjoSlmgoYKbuXfZs-_0-Qq4cPgWLUDMDZY9K0IpcFICfEpC5g7btdQoWOW9MsCRYatzsNDRnQo4gQsPMZ4_iMXDq-nLPw_KBvkTFDSnnWQwN3Uq77xmgcPs">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Portrait of a young diverse female student with glasses in a library. Bright, airy lighting, modern educational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb1udAiDKWNq3kw35bfwgs0Kw3_FCgAHKJ_04bF44X7sQAvQY2YUl2j0vCNkX3Yz8prsLyGe7WWB2SPzcIR-fWXZRqrEggYzqi32vdNh3luuyWKe8wSz5-THWmDqKKf8JEsOzm1e4-gLnzdaq7Oh9HR0uJfbBLC4gLOemYjVvmpuj1sG3GOQtq98v7QBuTUjCJwPJK1yqcFSefAKBythdIIa23u7z6NFiCmRjh8PECledMh-HOZTu0wgOX-NDvCxwU-LRDXSAjnV8">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold border-2 border-white">+12</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Review <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col hover:border-primary transition-all duration-500 group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">quiz</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary text-[10px] font-bold uppercase tracking-widest">Upcoming Quiz</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Midterm: Particle Physics</h3>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Timed assessment covering the Standard Model, leptons, and quarks. AI-proctored environment.</p>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between text-xs font-label-sm">
+<span class="text-on-surface-variant">Scheduled for</span>
+<span class="font-bold text-on-surface">Oct 24, 10:00 AM</span>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-label-md">2 Days Remaining</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/20">
+<div class="text-xs text-on-surface-variant">
+<strong>45</strong> Questions • <strong>90</strong> Min
+                    </div>
+<button class="bg-surface-container-low text-on-surface-variant px-4 py-2 rounded-lg font-label-md hover:bg-surface-container transition-all">
+                        Edit Draft
+                    </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col hover:border-primary transition-all duration-500 group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">science</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-red-100 text-red-600 text-[10px] font-bold uppercase tracking-widest">Due Today</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Lab Report: Superconductivity</h3>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Detailed report on Meissner effect experiment and critical temperature measurements.</p>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between text-xs font-label-sm">
+<span class="text-on-surface-variant">Completion Rate</span>
+<span class="font-bold text-on-surface">92%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 92%;"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-1 text-on-error-container bg-error-container/50 px-2 py-1 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                        8 OVERDUE
+                    </div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Remind All <span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</div>
+<!-- Card 4 (Asymmetric Large) -->
+<div class="glass-card rounded-3xl p-8 md:col-span-2 flex flex-col md:flex-row gap-8 hover:border-primary transition-all duration-500 group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-5">
+<span class="material-symbols-outlined text-[120px]">auto_awesome</span>
+</div>
+<div class="md:w-1/3">
+<div class="w-16 h-16 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">AI-Generated Assessment</h3>
+<p class="text-on-surface-variant font-body-md text-sm">Let Vedabot analyze your course materials to generate a balanced quiz with varying difficulty levels.</p>
+<button class="mt-6 bg-primary text-white px-6 py-3 rounded-xl font-label-md w-full flex items-center justify-center gap-2">
+                        Start Generation
+                    </button>
+</div>
+<div class="md:w-2/3 bg-white/40 rounded-2xl p-6 border border-white/50">
+<h4 class="font-label-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">history</span>
+                        Recently Generated
+                    </h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-white/60 rounded-xl hover:bg-white transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<span class="text-sm font-label-md">Intro to Dark Matter</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">24 QUESTIONS</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/60 rounded-xl hover:bg-white transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<span class="text-sm font-label-md">Nebula Classifications</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">12 QUESTIONS</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/60 rounded-xl hover:bg-white transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<span class="text-sm font-label-md">Einstein's Relativity</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">18 QUESTIONS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col hover:border-primary transition-all duration-500 group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Archived</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Final Thesis Proposal</h3>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Archived submissions from Semester 1. Access for historical grading reference only.</p>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/20">
+<span class="text-xs text-on-surface-variant">142 Submissions</span>
+<button class="text-on-surface-variant font-label-md flex items-center gap-1">
+                        View Archive <span class="material-symbols-outlined text-sm">inventory_2</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Table View Section -->
+<div class="mt-stack-lg">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Submission Queue</h3>
+<button class="text-primary font-label-md flex items-center gap-2">
+                    View All Activity <span class="material-symbols-outlined">open_in_new</span>
+</button>
+</div>
+<div class="glass-card rounded-3xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary/5">
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Student Name</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Assignment</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Submitted At</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Status</th>
+<th class="px-6 py-4 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="Portrait of a male student with a sharp gaze and intellectual expression. Studio lighting, minimalist light gray background, part of a high-end educational user profile interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3iwdiVEqvBEC-xjeqUmDWac0TuvjAJcniRHMsUCbpCo5fK1AnC8hajT0Kl0wJaflE5FgrsxDF170oFyjjHBx8do5yHDqeUfl2Jld2TgMhfW0mGhwp4hXwGbHQxW23itvc5pBLzckII3c0zozJj8bgcCvLGqPS74ezQGj_B_hWMtW4M2q5RH91BkXp2tqDdsaxX8NW39zZ9vmSt3ugF1XjeIxRGngQO3LiRyPMrHakBeVJmc4TBsC-xxDcmo1YDUY5q0B4P8C7rSM">
+<span class="font-label-md">Marcus Holloway</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Calculus III: Vector Fields</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Today, 2:15 PM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-md bg-yellow-100 text-yellow-700 text-[10px] font-bold uppercase tracking-wider">Pending</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary font-bold text-xs hover:underline">Grade Now</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="Portrait of a young female student with a curious expression. Clean, high-key lighting, modern aesthetic, soft white and blue color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA13fNnWx7VoiSl4AsoLsrVa3S8ngPcUidu0mnDgEiBckrgvDZc6Kq8ILNrC_Q4Ice3xYDNmxbkWoVPypY-OESUJsdALqMaQBP9VV2RiPpvuWodr8T4Do9VkyMHL5Zds__rosq7mO6mEGFMM-4mNFFLrMIeJmIDWG1HNmJAmnbw9zFPFlt31Shy2gOLGRuESMONHa_z0lFyWZU8ri2OddZmxheT0M8tALQLjzf5HHV6JtZ5UOZ7l066tfh02ST8kGO3aJmdaULT71k">
+<span class="font-label-md">Sarah Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Lab Report: Superconductivity</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Yesterday, 5:40 PM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-md bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wider">Graded</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-on-surface-variant font-bold text-xs hover:underline">View Result</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="Portrait of a male student in a modern educational setting. Soft morning sunlight, warm and airy atmosphere, high-end commercial style photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARZS2MDiH5GU60O6L1DU6owuvpAuUlvhrGYk3LD7syHEG8nIR-a39ncMzg7nvIQdFIEszfjKvfyYOC8ZUTgUmrzckCiu8VSdjnTX_b8sNCT6kecYioTXEZWOWSXB5ZetY3Aad-cKSRhCSrmihaWSqCHxEFdeYc9volb1F_7u5EVTey4lNj3YyXgBK3h4IwRQ31_614BOSiwxGATiQep7SMLJv_va3_dEfRgi8MXn0dTnmnC7Er3wBQM9J7sGsXhVzyBJR0bRiOGGA">
+<span class="font-label-md">Julian Thorne</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Calculus III: Vector Fields</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Oct 20, 11:10 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-md bg-yellow-100 text-yellow-700 text-[10px] font-bold uppercase tracking-wider">Pending</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary font-bold text-xs hover:underline">Grade Now</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Vedabot Floating UI -->
+<div class="fixed bottom-8 right-8 z-[60] flex flex-col items-end gap-4">
+<div class="hidden glass-card aura-glow p-4 rounded-2xl w-72 mb-2 animate-in fade-in slide-in-from-bottom-4 duration-500" id="bot-status">
+<div class="flex items-center gap-2 mb-3">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">Vedabot Active</span>
+</div>
+<p class="text-xs font-label-sm text-on-surface italic">"I've analyzed the latest submissions for 'Vector Fields'. 15% of students are struggling with Green's Theorem. Should I generate a supplemental quiz?"</p>
+<div class="flex gap-2 mt-4">
+<button class="bg-primary text-white px-3 py-1.5 rounded-lg text-[10px] font-bold flex-1">Yes, Create</button>
+<button class="bg-surface-container text-on-surface-variant px-3 py-1.5 rounded-lg text-[10px] font-bold flex-1">Dismiss</button>
+</div>
+</div>
+<button class="w-16 h-16 rounded-full bg-primary text-white shadow-2xl shadow-primary/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-all aura-glow border-4 border-white/20" onclick="toggleBot()">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+</div>
+<script>
+        function toggleBot() {
+            const status = document.getElementById('bot-status');
+            status.classList.toggle('hidden');
+        }
+
+        // Initialize progress bars with a small delay for animation effect
+        window.addEventListener('load', () => {
+            const progressBars = document.querySelectorAll('.h-full.bg-primary, .h-full.bg-error');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

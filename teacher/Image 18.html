@@ -1,0 +1,377 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-primary-fixed": "#07006c",
+                    "tertiary": "#904900",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed": "#e1e0ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-variant": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "tertiary-fixed": "#ffdcc5",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "surface-tint": "#494bd6",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#b55d00",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed": "#2c0051",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#fffbff",
+                    "outline": "#767586",
+                    "on-background": "#0b1c30",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#8127cf",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#301400",
+                    "background": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#f0dbff",
+                    "secondary-container": "#9c48ea",
+                    "surface-dim": "#cbdbf5",
+                    "on-surface-variant": "#464554",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#6063ee",
+                    "outline-variant": "#c7c4d7",
+                    "inverse-primary": "#c0c1ff",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "primary": "#4648d4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "margin-desktop": "40px",
+                    "sidebar-width": "280px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "label-sm": ["Geist"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .vedabot-glow {
+            box-shadow: 0 0 40px rgba(129, 39, 207, 0.15);
+            animation: pulse-glow 4s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 40px rgba(129, 39, 207, 0.15); }
+            50% { box-shadow: 0 0 60px rgba(129, 39, 207, 0.3); }
+        }
+        .terminal-readout {
+            font-family: 'Geist', monospace;
+            background: rgba(11, 28, 48, 0.03);
+        }
+        .aura-orb {
+            background: radial-gradient(circle, rgba(129, 39, 207, 0.4) 0%, rgba(129, 39, 207, 0) 70%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white/70 backdrop-blur-xl border-r border-white/50 flex flex-col py-stack-lg px-stack-md z-50">
+<a href="{{DATA:SCREEN:SCREEN_15}}" class="mb-stack-lg flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vedaleo LMS</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Luminous Intelligence</p>
+</div>
+</a>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_15}}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_9}}">
+<span class="material-symbols-outlined">live_tv</span>
+<span class="font-body-md">Live Classes</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_11}}">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-body-md">Whiteboard</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_18}}">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md">Materials</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md">Assignments</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Students</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_6}}">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-body-md">Recorded Classes</span>
+</a>
+<a class="relative flex items-center gap-3 py-3 px-4 rounded-xl text-primary font-bold before:content-[''] before:absolute before:left-0 before:w-1 before:h-6 before:bg-primary before:rounded-full before:shadow-[0_0_8px_rgba(73,75,214,0.6)]" href="{{DATA:SCREEN:SCREEN_16}}">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-body-md">Vedabot</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-white/50 pt-stack-md">
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_19}}">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300" href="{{DATA:SCREEN:SCREEN_7}}">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-20 bg-surface/80 backdrop-blur-md border-b border-white/50 flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-white/50 border border-outline-variant rounded-full focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all font-label-md text-label-md" placeholder="Search academic records, classes..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+</button>
+</div>
+<button class="px-6 py-2 bg-primary text-white font-label-md rounded-full hover:shadow-lg transition-all scale-98 active:scale-95">Go Live</button>
+<div class="flex items-center gap-3 pl-6 border-l border-white/50">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold">Dr. Elena Voss</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest">Senior Faculty</p>
+</div>
+<a href="{{DATA:SCREEN:SCREEN_2}}"><img alt="Teacher Profile Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional, close-up portrait of a woman with a confident expression in a high-end educational environment. The lighting is soft and flattering, emphasizing a bright, modern aesthetic with a clean background. The color palette is composed of soft whites and cool blues to align with a premium LMS interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzz0FE5BT1xQ88ex5DXBpQMyt21QhMUUQblphrMzHrzJyaOFHrfb2SPkRY422n8e4cC3qrpn6c8bqWoEX8TKpKWSN9xpNHhUrFWScfYJ0y5qqWVLX7tYk3oKhSoT9RxMcSWlvPj32F8b3tx36XTjq-K_kaeLKZLSuo7-8-O5yBsvmb0UOu2KhZpbVFzvigEk1alu243MJ2P89rdOJ-PZdaLTF8m1jnHr87pGbUzTJAGq506uJKJkl-fJiBFmX5huZb53VAlMPo2b8"></a>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] mt-20 p-margin-desktop h-[calc(100vh-80px)] overflow-hidden relative">
+<!-- Background Ambient Elements -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 aura-orb opacity-30 pointer-events-none"></div>
+<div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-container-max mx-auto h-full flex flex-col gap-stack-lg">
+<!-- Chat Interface Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Vedabot Support</h2>
+<p class="font-body-md text-on-surface-variant">Your AI-driven academic co-pilot is ready.</p>
+</div>
+<div class="flex gap-2">
+<div class="px-3 py-1 bg-green-100 text-green-700 rounded-full flex items-center gap-1.5">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+<span class="font-label-sm">System Latency: 42ms</span>
+</div>
+</div>
+</div>
+<!-- Chat Area Bento Grid -->
+<div class="flex-1 grid grid-cols-12 gap-gutter overflow-hidden pb-stack-lg">
+<!-- Chat History / Messages -->
+<div class="col-span-8 flex flex-col gap-stack-md h-full overflow-hidden">
+<div class="flex-1 glass-panel rounded-3xl p-stack-lg overflow-y-auto space-y-stack-lg vedabot-glow">
+<!-- AI Message -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-10 h-10 rounded-xl bg-secondary flex-shrink-0 flex items-center justify-center shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="space-y-2">
+<div class="glass-panel p-4 rounded-2xl rounded-tl-none border-secondary/20">
+<p class="text-body-md">Good morning, Dr. Voss. I've analyzed your recent lecture on 'Quantum Field Theory'. Would you like me to generate a summary or create a practice quiz for your students?</p>
+</div>
+<span class="font-label-sm text-on-surface-variant/60 ml-1">Vedabot • 09:12 AM</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4 max-w-[85%] ml-auto flex-row-reverse">
+<div class="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0 border-2 border-primary/20">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApOlWlPCcWYESREHETV3EJ3qj7vwpxJGzMGSoCtw2nZJcCSG3rMkE3sJQHzG7SuHjYB0BojuxerE0MG0sV5-FomnAfdwGO7cGDM2vL3GO5qxALKlPxSyafR0WY8n8uvacicUdLJXAuQV_ltds1fUClnVuce29mffbnP_npJ2oMRWTO_4w-0GBh-L4To3FKoiAo-pMRB2bQavPbs2-mniwuCsXRGxeJlttd81_3FxRSRnUi2wWN9RMq98F2G6UsbpNH2g_v-X5O4Ls">
+</div>
+<div class="space-y-2 text-right">
+<div class="bg-primary text-white p-4 rounded-2xl rounded-tr-none shadow-md">
+<p class="text-body-md">Generate a summary first, then show me the class engagement analytics from yesterday's session.</p>
+</div>
+<span class="font-label-sm text-on-surface-variant/60 mr-1">You • 09:14 AM</span>
+</div>
+</div>
+<!-- AI Processing State -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-10 h-10 rounded-xl bg-secondary flex-shrink-0 flex items-center justify-center shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="space-y-3 w-full">
+<div class="glass-panel p-4 rounded-2xl rounded-tl-none border-secondary/20">
+<div class="terminal-readout p-3 rounded-lg mb-3 border border-on-surface/5">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-secondary rounded-full animate-ping"></span>
+<p class="font-label-sm text-secondary">AI Thinking Process</p>
+</div>
+<p class="font-label-sm text-on-surface-variant opacity-70 leading-relaxed">
+                                            &gt; Fetching transcript_QFT_Lec04.txt...<br>
+                                            &gt; Extracting core concepts (Hamiltonians, Gauge Invariance)...<br>
+                                            &gt; Cross-referencing student attendance logs...
+                                        </p>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-secondary/40 rounded-full animate-bounce" style="animation-delay: 0s"></span>
+<span class="w-1.5 h-1.5 bg-secondary/40 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+<span class="w-1.5 h-1.5 bg-secondary/40 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input Area -->
+<div class="glass-panel rounded-2xl p-4 flex flex-col gap-3">
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-secondary-container/10 border border-secondary/20 text-secondary font-label-md hover:bg-secondary-container/20 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">summarize</span>
+                                Summarize Lecture
+                            </button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-secondary-container/10 border border-secondary/20 text-secondary font-label-md hover:bg-secondary-container/20 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+                                Generate Quiz from PDF
+                            </button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-secondary-container/10 border border-secondary/20 text-secondary font-label-md hover:bg-secondary-container/20 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+                                Class Analytics
+                            </button>
+</div>
+<div class="flex items-center gap-3 relative">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-body-md text-on-surface py-2" placeholder="Ask Vedabot anything about your courses..." type="text">
+<button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- AI Insights Sidebar -->
+<div class="col-span-4 flex flex-col gap-stack-md h-full overflow-hidden">
+<!-- Featured Insights -->
+<div class="glass-panel rounded-3xl p-stack-md flex flex-col gap-4 border-primary/10">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-label-md font-bold uppercase tracking-wider text-on-surface-variant">Live Insights</h3>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-white/50">
+<p class="font-label-sm text-primary mb-1">Critical Insight</p>
+<p class="font-body-md font-bold mb-2">Student Engagement Drop</p>
+<p class="font-label-md text-on-surface-variant">Engagement dipped by 14% during the 'String Theory' segment. Re-explanation recommended.</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-white/50">
+<p class="font-label-sm text-secondary mb-1">Resource Tip</p>
+<p class="font-body-md font-bold mb-2">Popular Materials</p>
+<p class="font-label-md text-on-surface-variant">The 'Visual Calculus' PDF has been accessed by 85% of students today.</p>
+</div>
+</div>
+</div>
+<!-- AI Visualizations -->
+<div class="flex-1 glass-panel rounded-3xl p-stack-md flex flex-col gap-4 border-secondary/10">
+<h3 class="font-headline-md text-label-md font-bold uppercase tracking-wider text-on-surface-variant">Avatar Focus</h3>
+<div class="flex-1 relative rounded-2xl overflow-hidden bg-on-background/5 flex items-center justify-center group">
+<img alt="Modern AI Avatar" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" data-alt="A highly detailed, futuristic digital humanoid avatar representing an advanced AI entity. The avatar is composed of translucent blue and violet light fibers, appearing both ethereal and intelligent. The background is a dark, minimalist digital void with soft, pulsing bokeh lights. The overall mood is technologically sophisticated and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ4oEOw-PO5ryqLs6c_6ZlYRr93aw8tCAzBA5d5K57RTz9q7wfW4O2ncLZqqdk9kIooFIpVTZ86eeUKq86w4p-Mc0QfSqhGzhMM4vmSU8KmXnZDCm0Su-t9rAK6pFgAD24B7N3DkpiVxpbxRmaCPhT-uLKrI40dATVT2T7AfbzcXq9Pc7dt4sEvr0Uwx5--7qxdHrGbSaI-ev30gz_PF1rorbIVNAIiJalAtsKg7oLHCj_1q6PQunqBgG-o78CtntN9mTT4NSCuPw">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<div class="flex items-center gap-2">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</span>
+<p class="font-label-md text-white">Vedabot v4.2 Active</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Vedabot Floating Presence (Suppressed on this specific page as it's the main interface, but here for context) -->
+<div class="fixed bottom-8 right-8 z-[100] hidden lg:block">
+<button class="w-16 h-16 rounded-full bg-secondary text-white shadow-2xl vedabot-glow flex items-center justify-center hover:scale-110 transition-transform cursor-pointer" onclick="toggleVedabot()">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+</div>
+<script>
+        // Simple micro-interaction for the chat input
+        const chatInput = document.querySelector('input[type="text"]');
+        chatInput.addEventListener('focus', () => {
+            chatInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        chatInput.addEventListener('blur', () => {
+            chatInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+
+        function toggleVedabot() {
+            // Contextual logic for toggling the sidebar or expanding the chat
+            console.log('Vedabot Focus Toggled');
+        }
+    </script>
+
+
+
+
+</body></html>

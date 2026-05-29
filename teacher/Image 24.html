@@ -1,0 +1,546 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Recorded Classes - Vedaleo LMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-primary-fixed": "#07006c",
+                        "tertiary": "#904900",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "surface-tint": "#494bd6",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b55d00",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed": "#2c0051",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#fffbff",
+                        "outline": "#767586",
+                        "on-background": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#8127cf",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#f0dbff",
+                        "secondary-container": "#9c48ea",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#464554",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "outline-variant": "#c7c4d7",
+                        "inverse-primary": "#c0c1ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "primary": "#4648d4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .aura-glow {
+            box-shadow: 0 0 30px rgba(129, 39, 207, 0.2);
+        }
+        .specular-edge {
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .vedabot-pulse {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(129, 39, 207, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(129, 39, 207, 0.6); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white/70 dark:bg-surface-container/30 backdrop-blur-xl border-r border-white/50 shadow-sm flex flex-col py-stack-lg px-stack-md z-50">
+<div class="mb-stack-lg px-4 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_15}}'">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vedaleo LMS</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Luminous Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto custom-scrollbar">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300 group" href="{{DATA:SCREEN:SCREEN_15}}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300 group" href="{{DATA:SCREEN:SCREEN_9}}">
+<span class="material-symbols-outlined">live_tv</span>
+<span class="font-body-md">Live Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300 group" href="{{DATA:SCREEN:SCREEN_11}}">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-body-md">Whiteboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300 group" href="{{DATA:SCREEN:SCREEN_18}}">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md">Materials</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300 group" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md">Assignments</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300 group" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Students</span>
+</a>
+<!-- Active Tab: Recorded Classes -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl relative text-primary font-bold before:content-[''] before:absolute before:left-0 before:w-1 before:h-6 before:bg-primary before:rounded-full before:shadow-[0_0_8px_rgba(73,75,214,0.6)] bg-primary-container/10" href="{{DATA:SCREEN:SCREEN_6}}">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">video_library</span>
+<span class="font-body-md">Recorded Classes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-300 group" href="{{DATA:SCREEN:SCREEN_16}}">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-body-md">Vedabot</span>
+</a>
+</nav>
+<div class="mt-auto pt-stack-lg border-t border-white/50">
+<button class="w-full mb-stack-md py-3 px-4 bg-primary text-on-primary font-bold rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/20" onclick="openModal()" id="start-new-class-btn">
+<span class="material-symbols-outlined">add</span>
+<span class="">Start New Class</span>
+</button>
+<div class="space-y-1">
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-primary transition-colors font-label-md" href="{{DATA:SCREEN:SCREEN_19}}">
+<span class="material-symbols-outlined">settings</span>
+<span class="">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-primary transition-colors font-label-md" href="{{DATA:SCREEN:SCREEN_7}}">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-20 bg-surface/80 backdrop-blur-md border-b border-white/50 flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2.5 pl-12 pr-4 focus:ring-2 focus:ring-primary/30 transition-all font-body-md text-on-surface" placeholder="Search lessons, instructors, or topics..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="flex items-center gap-2">
+<button class="p-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+</button>
+</div>
+<button class="px-6 py-2 bg-primary/10 text-primary font-bold rounded-full hover:bg-primary hover:text-on-primary transition-all active:scale-95 border border-primary/20">
+                Go Live
+            </button>
+<a href="{{DATA:SCREEN:SCREEN_2}}" class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 cursor-pointer hover:border-primary transition-colors"><img alt="Teacher Profile Avatar" data-alt="A professional studio portrait of a modern educator with a warm and intelligent expression. She is in a bright, airy office with minimalist wooden shelves and plants in the background. The lighting is soft and natural, emphasizing a high-end academic atmosphere with a clean, light-mode palette and gentle blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwsSVcXfB2ff7QmkgAKj804HM7rgHLF866pr4JhR1QbZZoaCM0NiFUYaTPd62u340-nMDxu4Hbrip-Ya_lnS1LAztMF3XAh_hvPsqEq3I7mKfZQDYA_OH9u1ZczZbNZRWvNrmS2RSHMvvVOqoYhEZX66qi1mkPvUdjSiOqHQD1slSG3YLRhQlPnTtelsCjvt0XvmfssRYJWehUw8XwYwsriOx1mqOj3VEg3GUtaedK3mreYM9mEBvDT1Og9IiAlvc_5T06yokBOWE" class=""></a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-20 p-margin-desktop min-h-screen">
+<!-- Gallery Header -->
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Recorded Classes</h2>
+<p class="text-on-surface-variant font-body-lg">Revisit your luminous learning journey.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="flex items-center gap-2 px-4 py-2 glass-panel rounded-lg text-label-md font-label-md hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span class="">Filter</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 glass-panel rounded-lg text-label-md font-label-md hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+<span class="">Latest First</span>
+</button>
+</div>
+</div>
+<!-- Featured Section (Bento Highlight) -->
+<div class="grid grid-cols-12 gap-gutter mb-stack-lg">
+<div class="col-span-8 group cursor-pointer">
+<div class="glass-panel rounded-3xl overflow-hidden aura-glow relative h-[400px]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An expansive digital workstation featuring multiple sleek monitors displaying complex data visualizations and abstract coding environments. The room is bathed in a calm, cool-toned ambient light with soft purple and blue glows. The visual style is premium and cinematic, evoking a sense of high-level technological mastery in a professional LMS environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASUtnGrWQt3ntTO4w3Qdx8A2wW0qDP1iQ5CISW3sGhsg4bZ8e6p6vmSl2_4OgdD5oI6EU33RO_N0IR-cFfcuO5rJMYUNFrscVcUDSDNqFhIeLqBlRAOlLmj57i2iYaopDmnbChEoEDOWzIcbRcqEfqRZxLHp7drww6dWO5VXio2MkVk5OpcqTAQb-8oAoSemo54cL9U5Em2jSuvIGD2zBzimhOw-ecGsTQmTgxNyu6Q7HId1Qzv-IMDiEI83KL24rbWAAMkhE6OdM">
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-on-background/20 to-transparent flex flex-col justify-end p-stack-lg">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-3 py-1 bg-primary text-on-primary rounded-full text-label-sm font-label-sm uppercase tracking-widest">Masterclass</span>
+<span class="text-white/80 text-label-md font-label-md">• 1h 45m</span>
+</div>
+<h3 class="font-headline-lg text-white mb-2">Advanced Systems Architecture &amp; Neural Networks</h3>
+<p class="text-white/70 font-body-md max-w-2xl mb-4">Deep dive into the structural foundations of distributed systems and how they integrate with modern LLMs.</p>
+<div class="flex items-center gap-4">
+<button class="px-8 py-3 bg-white text-primary font-bold rounded-xl flex items-center gap-2 hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+<span class="">Watch Again</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-gutter">
+<div class="flex-1 glass-panel rounded-3xl p-stack-md flex flex-col justify-center aura-glow">
+<div class="w-12 h-12 bg-secondary-fixed rounded-2xl flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<h4 class="font-headline-md text-on-background mb-1">Weekly Growth</h4>
+<p class="text-on-surface-variant font-body-md">You've completed 4.2 more hours of recordings compared to last week.</p>
+</div>
+<div class="flex-1 glass-panel rounded-3xl p-stack-md flex flex-col justify-center aura-glow">
+<div class="w-12 h-12 bg-primary-fixed rounded-2xl flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h4 class="font-headline-md text-on-background mb-1">Vedabot Insights</h4>
+<p class="text-on-surface-variant font-body-md">AI generated summaries are now available for 12 of your recent classes.</p>
+</div>
+</div>
+</div>
+<!-- Video Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-gutter">
+<!-- Video Card 1 -->
+<div class="group cursor-pointer">
+<div class="glass-panel rounded-2xl overflow-hidden mb-4 relative aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up of a high-tech computer server rack with blinking blue and green LEDs in a dark, sophisticated data center. The shallow depth of field creates a beautiful bokeh effect. The overall mood is futuristic, clean, and technologically advanced, fitting a high-end digital learning library." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmdYtIAvnW8aYT-Ic5cKO9KhuOAsdZja8krTU-mkQRa8WwamPu7U7eYRc7GkTk5yHOPr7UveZKiOHQN1wCo7hxG_zvPd4foTpkeSsTJbw8xT6lanif6j-49W5iO4L3Amj21pJ13ek1tS_-qw4dRdVcecdo8QNjvwLaI_uSbQ5vM2kmSR-YuaUfACd-oZcRNLse-wH1QtuVK90kenIgtzJhN0xuKuns5pqgeseA23MNYKcaK-rj4oQnxc8KF8sQRqzUfbsOwRFxkiM" style="transform: scale(1) translate(0px, 0px);">
+<div class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-white text-label-sm font-label-sm">
+                        54:12
+                    </div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-body-lg font-bold text-on-background group-hover:text-primary transition-colors line-clamp-1">UI/UX Glassmorphism Principles</h4>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="">Oct 12, 2023</span>
+<span class="">•</span>
+<span class="">Design Dept.</span>
+</div>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="group cursor-pointer">
+<div class="glass-panel rounded-2xl overflow-hidden mb-4 relative aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, high-contrast image of code being written on a dark terminal screen. Vibrant syntax highlighting in purples, blues, and teals pops against the deep background. The image evokes intelligence and focus, perfect for a modern minimalist LMS interface designed for deep learning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw7ZPQA9ykqB-qR0P5L2lMrPwbmg_Q8RIL2btHVeuOfsRqFOcSuHYgldcCf2CH5IboLq9NvDTW84WwYKSw80SUTJTb5lN8CnODspWkgfjSNJXbl8PwzcEo-fFwRE3lKvaAUhES-ds6YdgRXuqIt7xc11CjcCZCMAmLkcuM2KaP5qU8Ur6M3hRjcuILjybnngT_Hsyip1jfoEF8rKSjd84fjw7VLeGnNeJM0rPjw9A-BSk3gQ5zMuZKkogSSkzugAA7GZ72gXqKw7E" style="transform: scale(1) translate(0px, 0px);">
+<div class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-white text-label-sm font-label-sm">
+                        1:22:05
+                    </div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-body-lg font-bold text-on-background group-hover:text-primary transition-colors line-clamp-1">Functional React &amp; Hook Design</h4>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="">Oct 10, 2023</span>
+<span class="">•</span>
+<span class="">Engineering</span>
+</div>
+</div>
+</div>
+<!-- Video Card 3 -->
+<div class="group cursor-pointer">
+<div class="glass-panel rounded-2xl overflow-hidden mb-4 relative aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An abstract 3D visualization of a neural network with glowing nodes and shimmering connections. The scene is set in a vast, ethereal digital space with soft atmospheric lighting in shades of electric blue and white. The aesthetic is futuristic and premium, representing advanced learning technologies." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7HSlX_GtTqx7aemn-DzcCiu8Dsptwu4_4WSKYk69yMqALFj_tTiI_e89YcvBVOXZDYptZBe4h5kC4gsZTrot8PRahlemeWfLNoI-KVY6Q5s-h1UOffOPqBOOHsMgc8hMEHvDi6agSY2qzkIA573T7ubFE1QnjZMisqNeMRSZ4HeG6SoTWslARtfcuG9vMvU_LXHQC_-me-n38AAbLx9aWzI6nnPF5sgua1MH2Nhf0dOjxFZ8ZEal_kL9m4T-DKBQ_ZeD7MjQybks" style="transform: scale(1) translate(0px, 0px);">
+<div class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-white text-label-sm font-label-sm">
+                        45:30
+                    </div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-body-lg font-bold text-on-background group-hover:text-primary transition-colors line-clamp-1">AI Integration Strategies</h4>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="">Oct 08, 2023</span>
+<span class="">•</span>
+<span class="">Vedabot AI</span>
+</div>
+</div>
+</div>
+<!-- Video Card 4 -->
+<div class="group cursor-pointer">
+<div class="glass-panel rounded-2xl overflow-hidden mb-4 relative aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated data dashboard displayed on a glass tablet, showing vibrant charts and graphs in shades of blue and violet. The background is a minimalist, white-themed office with soft focus. The overall feel is professional, clear, and high-end, aligning with a luxury educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1EIM0wnxP-LbHWY5xrIdS6p8f-IY6v6jP6sXdgYJ4a2Z1R-oNWrOJa959j6Ts1_DcjheuAG4XhAeDj-zF3k6YArh6qjIFF7YPNW4Zm0NL4IECwU8jbd7CvO6B85pIC2HL8Y9Xy7ixg9OoHGf7W-_iTz9A88diHIpKEoo-4HI-n32vjAHEY-1kTCHDSNskxSnE_FkcN-7lCz5oyhpofcSFUacJbux0bQi9RnSeIZ8amU-6QeflAKHeeNNgdIoqkhsvO5mKcz44qFM" style="transform: scale(1) translate(0px, 0px);">
+<div class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-white text-label-sm font-label-sm">
+                        1:08:12
+                    </div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-body-lg font-bold text-on-background group-hover:text-primary transition-colors line-clamp-1">Market Data Analysis &amp; Predictions</h4>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="">Oct 05, 2023</span>
+<span class="">•</span>
+<span class="">Business Strategy</span>
+</div>
+</div>
+</div>
+<!-- Video Card 5 -->
+<div class="group cursor-pointer">
+<div class="glass-panel rounded-2xl overflow-hidden mb-4 relative aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A top-down view of a minimalist white desk featuring a sleek laptop, a cup of coffee, and a small green plant. The scene is brightly lit with natural light, creating a serene and productive atmosphere. The light-mode palette of pristine whites and soft grays is clean and mentally calming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlP64HtbzOVwuAtFoEVAF5K9-azJ1HKwpmnspSW4qddynUGRZq1utWqcLL4vpnJ5RTWeq8ep7IJpHuq8YiiULTNE7Dt0xaCA6bnP2vnfnda7fHWfVMbM03vVb9rJ2CPZ4d4lKNB8fmhjTB8rgOXgvDmNS9zKLZdlsvTcvI1dJoafewOge_W3VrdjEJmPuWiGwV4ZA9LYpi5Eujj6PmV0PTZR7x-6LP5WbFA_3GaN7xJpFQuzMUT5xt7pi5xxDmdzitmfu8Dmq6Lks">
+<div class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-white text-label-sm font-label-sm">
+                        38:45
+                    </div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-body-lg font-bold text-on-background group-hover:text-primary transition-colors line-clamp-1">Professional Portfolio Building</h4>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="">Oct 02, 2023</span>
+<span class="">•</span>
+<span class="">Career Development</span>
+</div>
+</div>
+</div>
+<!-- Video Card 6 -->
+<div class="group cursor-pointer">
+<div class="glass-panel rounded-2xl overflow-hidden mb-4 relative aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A moody, high-tech interior of a modern coding workspace at dusk. Soft purple and blue light from computer screens illuminates sleek surfaces. The atmosphere is quiet and intensely focused, utilizing a sophisticated color palette of deep navy and vibrant accent glows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwxEe1URWamgRufj6sm_z9FA829XaY0Quxmcz__qUFVeEQ65D6_tOS6vFqd0konblZOdMTPk4B-XKIdtRrRESEq0_OM-w8hzPJAdSs9f6JxYLAgHNcTwQynZmSvDG5WrT8f0fv4Hilu_N8un6EvcxvtrxEqArsG811o6cnrxyLH2eNXcoCUR2HZbnTJSykBPgQDxc8__XucBnSMq5ZXD8pd-G87v1ICAzytReYQj-1_pMwO7mKPVCzXNXAf4rg1V9UDQdAsTp0Gmo">
+<div class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-white text-label-sm font-label-sm">
+                        1:58:20
+                    </div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-body-lg font-bold text-on-background group-hover:text-primary transition-colors line-clamp-1">Cybersecurity Fundamentals</h4>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="">Sep 28, 2023</span>
+<span class="">•</span>
+<span class="">Security Lab</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Vedabot Floating Assistant -->
+<div class="fixed bottom-10 right-10 z-50" id="vedabot">
+<div class="vedabot-pulse w-16 h-16 bg-white glass-panel rounded-full flex items-center justify-center cursor-pointer aura-glow hover:scale-110 transition-all duration-500">
+<span class="material-symbols-outlined text-secondary text-[32px]" style="font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span>
+</div>
+<!-- Expanded Panel (Hidden by default) -->
+<div class="absolute bottom-20 right-0 w-80 glass-panel rounded-3xl p-6 aura-glow opacity-0 translate-y-4 pointer-events-none transition-all duration-500" id="vedabot-panel">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
+<h5 class="font-headline-md text-on-background text-[18px]">Vedabot Assistant</h5>
+</div>
+<div class="font-label-sm text-on-surface-variant mb-4 bg-surface-container-low p-3 rounded-xl">
+<p class="font-mono text-[10px] opacity-60 mb-1">// ANALYZING VIDEO LIBRARY</p>
+<p class="">Hello! I noticed you have 3 unstarted recordings from last week. Would you like a summary of the "Neural Networks" session?</p>
+</div>
+<button class="w-full py-2 bg-secondary text-white rounded-xl font-bold hover:opacity-90 transition-opacity">Summarize Now</button>
+</div>
+</div>
+<script>
+        // Vedabot Interaction
+        const vedabot = document.getElementById('vedabot');
+        const panel = document.getElementById('vedabot-panel');
+        let isOpen = false;
+
+        vedabot.addEventListener('click', () => {
+            isOpen = !isOpen;
+            if (isOpen) {
+                panel.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                panel.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                panel.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                panel.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+
+        // Atmospheric parallax effect for video cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                const img = card.querySelector('img');
+                if(img) img.style.transform = `scale(1.05) translate(${(x - centerX)/30}px, ${(y - centerY)/30}px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                const img = card.querySelector('img');
+                if(img) img.style.transform = `scale(1) translate(0px, 0px)`;
+            });
+        });
+    </script>
+
+
+<div id="new-class-modal" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white/80 backdrop-blur-2xl rounded-3xl p-8 max-w-lg w-full shadow-2xl border border-white/50 transform scale-95 transition-transform duration-300">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-headline-md text-on-background">Start New Class</h3>
+            <button onclick="closeModal()" class="p-2 hover:bg-black/5 rounded-full transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form class="space-y-4" onsubmit="event.preventDefault(); closeModal();">
+            <div>
+                <label class="block font-label-md text-on-surface-variant mb-1.5">Class Name</label>
+                <input type="text" placeholder="e.g. Advanced AI Architecture" class="w-full bg-white/50 border-outline-variant rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+            </div>
+            <div>
+                <label class="block font-label-md text-on-surface-variant mb-1.5">Subject</label>
+                <select class="w-full bg-white/50 border-outline-variant rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+                    <option>Design Dept.</option>
+                    <option>Engineering</option>
+                    <option>Vedabot AI</option>
+                    <option>Business Strategy</option>
+                    <option>Security Lab</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-label-md text-on-surface-variant mb-1.5">Date</label>
+                    <input type="date" class="w-full bg-white/50 border-outline-variant rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block font-label-md text-on-surface-variant mb-1.5">Time</label>
+                    <input type="time" class="w-full bg-white/50 border-outline-variant rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+                </div>
+            </div>
+            <div class="flex gap-3 mt-8">
+                <button type="button" onclick="closeModal()" class="flex-1 py-3 px-4 border border-outline-variant text-on-surface-variant font-bold rounded-xl hover:bg-black/5 transition-colors">Cancel</button>
+                <button type="submit" class="flex-1 py-3 px-4 bg-primary text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all">Create Class</button>
+            </div>
+        </form>
+    </div>
+</div><script>
+    function openModal() {
+        const modal = document.getElementById('new-class-modal');
+        const card = modal.querySelector('div');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100');
+        card.classList.remove('scale-95');
+        card.classList.add('scale-100');
+    }
+    function closeModal() {
+        const modal = document.getElementById('new-class-modal');
+        const card = modal.querySelector('div');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('opacity-100');
+        card.classList.add('scale-95');
+        card.classList.remove('scale-100');
+    }
+    window.onclick = function(event) {
+        const modal = document.getElementById('new-class-modal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+
+
+</body></html>
