@@ -1,0 +1,185 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+
+export default function TeacherLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    router.push("/login");
+  };
+
+  const navItems = [
+    { name: "Dashboard", href: "/teacher", icon: "dashboard" },
+    { name: "Interactive Whiteboard", href: "/teacher/whiteboard", icon: "gesture" },
+    { name: "Live Class Scheduler", href: "/teacher/schedule-class", icon: "schedule" },
+    { name: "AI Diagnostics", href: "/teacher/ai-diagnostics", icon: "troubleshoot" },
+    { name: "Classes Calendar", href: "/teacher/calendar", icon: "calendar_month" },
+    { name: "Assignments & Quizzes", href: "/teacher/assignments", icon: "assignment" },
+    { name: "Study Materials", href: "/teacher/study-materials", icon: "menu_book" },
+    { name: "Student Enrollment", href: "/teacher/enrollment", icon: "person_add" },
+    { name: "Recorded Classes", href: "/teacher/recorded-classes", icon: "video_library" },
+    { name: "Support Center", href: "/teacher/support", icon: "contact_support" },
+    { name: "Settings", href: "/teacher/settings", icon: "settings" },
+  ];
+
+  return (
+    <div className="teacher-theme min-h-screen bg-background text-on-surface">
+      {/* Sidebar Component - Desktop */}
+      <aside className="fixed left-8 top-8 bottom-8 w-[280px] rounded-[2rem] bg-white border border-outline-variant/30 shadow-[40px_0_40px_rgba(70,72,212,0.02)] flex flex-col py-10 z-50 hidden lg:flex">
+        <div className="px-8 py-4 mb-6">
+          <h1 className="text-3xl font-extrabold text-primary tracking-tight font-headline">
+            Vedaleo
+          </h1>
+          <p className="text-xs font-semibold uppercase tracking-wider text-secondary mt-1">
+            Teacher Console
+          </p>
+        </div>
+
+        {/* Navigation list */}
+        <nav className="flex-grow overflow-y-auto px-4 space-y-1.5 scrollbar-thin">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`flex items-center gap-4 px-5 py-3 rounded-2xl transition-all duration-200 text-sm font-semibold ${
+                  isActive
+                    ? "text-primary font-bold bg-primary/10 border-l-4 border-primary"
+                    : "text-on-surface-variant hover:bg-surface-container hover:text-primary"
+                }`}
+              >
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                >
+                  {item.icon}
+                </span>
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Profile / Logout Footer */}
+        <div className="px-6 mt-6 pt-4 border-t border-outline-variant/20 space-y-4">
+          <div className="flex items-center gap-3">
+            <img
+              alt="Dr. Elena Vance"
+              className="w-10 h-10 rounded-full border-2 border-primary/20 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeDVDIm94g-wOUcyZ7qzAKI3O5cRrFQrsViZfC37Wx2Mz7XM6eI94ipWyzcLu5RHDFmj0rQU2jIHgkVGoMzwdlANIDaSuWYw80hM_Cmz7FGFddiLpBScoAS94xvPMYOL0O7NhUKUdp3-fCW7S9np4NxNM5i1MDZqUMZkIcTn2wvwVFl_Awck-32OOsZtsUmeg-ZBeMaKsJ5lpO6VjBmR2ATUGhAb-JnkTPypKLl8iGSN7Kw95pIJnm1wSnUKz9YjXtpkjJ_pkOKQ"
+            />
+            <div className="overflow-hidden">
+              <h4 className="font-bold text-sm text-on-surface truncate">Dr. Elena Vance</h4>
+              <p className="text-[11px] text-on-surface-variant/70 font-medium truncate">
+                Senior Instructor
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={handleLogout}
+            className="w-full py-3 rounded-2xl bg-error/5 hover:bg-error/10 text-error font-bold transition-all text-xs flex items-center justify-center gap-2"
+          >
+            <span className="material-symbols-outlined text-[16px]">logout</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Container */}
+      <div className="lg:ml-[320px] min-h-screen flex flex-col pb-24 lg:pb-8">
+        {/* Top Header */}
+        <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl h-24 flex justify-between items-center px-6 md:px-12 w-full border-b border-outline-variant/20">
+          {/* Logo visible on Mobile/Tablet */}
+          <div className="flex items-center gap-3 lg:hidden">
+            <span className="text-2xl font-extrabold text-primary tracking-tight">
+              Vedaleo
+            </span>
+          </div>
+
+          {/* Search bar - hidden on mobile */}
+          <div className="hidden sm:flex items-center bg-surface-container/50 px-4 py-2.5 rounded-full w-96 border border-outline-variant/10 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+            <span className="material-symbols-outlined text-on-surface-variant mr-3">search</span>
+            <input
+              className="bg-transparent border-none outline-none focus:ring-0 w-full text-sm font-semibold text-on-surface"
+              placeholder="Search classrooms, students..."
+              type="text"
+            />
+          </div>
+
+          {/* Teacher quick information indicators */}
+          <div className="flex items-center gap-4 md:gap-6 ml-auto">
+            {/* Term indicator */}
+            <div className="self-center px-4 py-2 bg-primary-fixed/20 text-primary text-xs font-bold rounded-xl border border-primary/10">
+              Active Term: Fall 2026
+            </div>
+
+            {/* Notification triggers */}
+            <button className="relative text-on-surface-variant hover:text-primary transition-colors p-2.5 rounded-full hover:bg-surface-container">
+              <span className="material-symbols-outlined text-[24px]">notifications</span>
+              <span className="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+            </button>
+
+            {/* Profile trigger */}
+            <div
+              onClick={() => router.push("/teacher/profile")}
+              className="w-11 h-11 rounded-full overflow-hidden border-2 border-primary/15 shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all"
+            >
+              <img
+                alt="Elena Vance"
+                className="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeDVDIm94g-wOUcyZ7qzAKI3O5cRrFQrsViZfC37Wx2Mz7XM6eI94ipWyzcLu5RHDFmj0rQU2jIHgkVGoMzwdlANIDaSuWYw80hM_Cmz7FGFddiLpBScoAS94xvPMYOL0O7NhUKUdp3-fCW7S9np4NxNM5i1MDZqUMZkIcTn2wvwVFl_Awck-32OOsZtsUmeg-ZBeMaKsJ5lpO6VjBmR2ATUGhAb-JnkTPypKLl8iGSN7Kw95pIJnm1wSnUKz9YjXtpkjJ_pkOKQ"
+              />
+            </div>
+          </div>
+        </header>
+
+        {/* Page Content */}
+        <main className="px-6 md:px-12 py-8 w-full flex-grow">
+          {children}
+        </main>
+      </div>
+
+      {/* Mobile Navigation Dock */}
+      <nav className="fixed bottom-0 left-0 right-0 h-20 bg-white/95 backdrop-blur-2xl border-t border-outline-variant/30 flex justify-around items-center px-6 lg:hidden z-50 shadow-lg">
+        {navItems.slice(0, 4).map((item) => {
+          const isActive = pathname === item.href;
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={`flex flex-col items-center gap-1 text-xs font-bold transition-all ${
+                isActive ? "text-primary scale-105" : "text-on-surface-variant/60"
+              }`}
+            >
+              <span
+                className="material-symbols-outlined text-[26px]"
+                style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
+              >
+                {item.icon}
+              </span>
+              <span className="text-[10px]">{item.name.split(" ")[0]}</span>
+            </Link>
+          );
+        })}
+        <button
+          onClick={handleLogout}
+          className="flex flex-col items-center gap-1 text-xs font-bold text-error/60"
+        >
+          <span className="material-symbols-outlined text-[26px]">logout</span>
+          <span className="text-[10px]">Logout</span>
+        </button>
+      </nav>
+    </div>
+  );
+}
