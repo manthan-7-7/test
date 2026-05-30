@@ -98,7 +98,7 @@ export default function StudentSubjects() {
               {/* Virtual diffraction pattern screen */}
               <div className="h-80 bg-slate-950 flex flex-col items-center justify-center p-8 relative">
                 {/* Wave interference pattern background drawing */}
-                <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#4648d4_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#008be5_1px,transparent_1px)] [background-size:16px_16px]"></div>
                 
                 {/* Visualizing standard double slit diffraction curves */}
                 <svg className="w-full max-w-lg h-32 relative z-10" viewBox="0 0 500 100">

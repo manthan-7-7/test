@@ -5,7 +5,7 @@ import React, { useRef, useState, useEffect } from "react";
 export default function TeacherWhiteboard() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
-  const [brushColor, setBrushColor] = useState("#4648d4");
+  const [brushColor, setBrushColor] = useState("#008be5");
   const [brushSize, setBrushSize] = useState(5);
   const [tool, setTool] = useState("draw"); // draw, erase
 
@@ -159,7 +159,7 @@ export default function TeacherWhiteboard() {
             <div className="space-y-4">
               <span className="text-xs font-bold text-on-surface-variant block">Color Palette</span>
               <div className="grid grid-cols-5 gap-3">
-                {["#4648d4", "#8127cf", "#10b981", "#ba1a1a", "#ef4444", "#f59e0b", "#3b82f6", "#14b8a6", "#ec4899", "#000000"].map((color) => (
+                {["#008be5", "#0d233a", "#10b981", "#ba1a1a", "#ef4444", "#f59e0b", "#3b82f6", "#14b8a6", "#ec4899", "#000000"].map((color) => (
                   <button
                     key={color}
                     onClick={() => {
