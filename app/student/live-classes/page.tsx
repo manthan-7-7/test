@@ -146,7 +146,7 @@ export default function StudentLiveClasses() {
       {/* Classes Bento Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
         {filteredClasses.length > 0 ? (
-          filteredClasses.map((cls) => {
+          filteredClasses.map((cls, idx) => {
             const isLive = cls.status === "Live Now" || cls.id === "default-1" || cls.date === new Date().toISOString().split("T")[0];
             return (
               <article
@@ -203,8 +203,8 @@ export default function StudentLiveClasses() {
                   </div>
                   {isLive ? (
                     <button
-                      onClick={() => router.push("/student/subjects")}
-                      className="w-12 h-12 bg-primary text-on-primary rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center"
+                      onClick={() => router.push(`/student/classroom?classId=${cls.id || idx}`)}
+                      className="w-12 h-12 bg-primary text-on-primary rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center animate-pulse"
                     >
                       <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
                     </button>

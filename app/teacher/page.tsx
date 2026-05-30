@@ -168,7 +168,7 @@ export default function TeacherDashboard() {
                     </div>
                     
                     <div className="flex items-center gap-4">
-                      <span className="text-[11px] font-bold text-on-surface-variant bg-slate-50 px-2.5 py-1 rounded-md border border-slate-100">
+                      <span className="text-[11px] font-bold text-on-surface-variant bg-slate-50 px-2.5 py-1 rounded-md border border-slate-100 font-semibold">
                         {cls.students}
                       </span>
                       <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${
@@ -176,6 +176,13 @@ export default function TeacherDashboard() {
                       }`}>
                         {cls.status}
                       </span>
+                      <button
+                        onClick={() => router.push(`/teacher/classroom?classId=${idx}`)}
+                        className="px-4 py-2 bg-primary hover:bg-primary/95 text-on-primary text-xs font-bold rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-1.5"
+                      >
+                        <span className="material-symbols-outlined text-[15px]">sensors</span>
+                        <span>Start Class</span>
+                      </button>
                     </div>
                   </div>
                 ))
