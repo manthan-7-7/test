@@ -111,7 +111,7 @@ export default function StudentLearningPath() {
               <div className="relative w-40 h-40 mx-auto flex items-center justify-center">
                 <svg className="w-full h-full transform -rotate-90">
                   <circle className="text-surface-container" cx="80" cy="80" fill="transparent" r="68" stroke="currentColor" strokeWidth="8"></circle>
-                  <circle className="text-primary" cx="80" cy="80" fill="transparent" r="68" stroke="currentColor" stroke-dasharray="427" stroke-dashoffset="234" stroke-linecap="round" strokeWidth="8"></circle>
+                  <circle className="text-primary" cx="80" cy="80" fill="transparent" r="68" stroke="currentColor" strokeDasharray="427" strokeDashoffset="234" strokeLinecap="round" strokeWidth="8"></circle>
                 </svg>
                 <div className="absolute flex flex-col items-center justify-center">
                   <span className="font-headline text-3xl font-extrabold text-on-surface">45%</span>
