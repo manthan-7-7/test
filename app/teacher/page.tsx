@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function TeacherDashboard() {
@@ -12,11 +12,77 @@ export default function TeacherDashboard() {
     { title: "Active Classes", count: "6", tag: "Term 1 Syllabi Complete", icon: "menu_book", color: "text-tertiary bg-tertiary-container/20" }
   ];
 
-  const recentClasses = [
-    { title: "Quantum Physics Labs", time: "10:00 AM - 11:30 AM", room: "Room VED-X42", students: "42 Joined", status: "Active Now" },
-    { title: "Introduction to Lattice Cryptography", time: "01:00 PM - 02:30 PM", room: "Room VED-L18", students: "38 Enrolled", status: "Upcoming" },
-    { title: "Advanced Neural Architectures", time: "03:45 PM - 05:15 PM", room: "Room VED-N99", students: "52 Enrolled", status: "Upcoming" }
-  ];
+  const [recentClasses, setRecentClasses] = useState<any[]>([]);
+
+  useEffect(() => {
+    const loadClasses = () => {
+      const stored = localStorage.getItem("scheduledClasses");
+      if (stored) {
+        const classesList = JSON.parse(stored);
+        const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
+        const formatted = userClasses.map((cls: any) => {
+          const isLive = cls.status === "Live Now" || cls.date === new Date().toISOString().split("T")[0];
+          return {
+            title: cls.title,
+            time: `${cls.startTime} - ${cls.endTime}`,
+            room: `Room VED-${cls.cohort.includes("STEM A") ? "X42" : cls.cohort.includes("STEM B") ? "L18" : "N99"}`,
+            students: `${cls.attendingCount} Enrolled`,
+            status: isLive ? "Active Now" : "Upcoming"
+          };
+        });
+        setRecentClasses(formatted);
+      } else {
+        setRecentClasses([]);
+      }
+    };
+
+    loadClasses();
+
+    // Sync when storage is updated in another tab/window
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "scheduledClasses") {
+        const classesList = JSON.parse(e.newValue || "[]");
+        const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
+        const formatted = userClasses.map((cls: any) => {
+          const isLive = cls.status === "Live Now" || cls.date === new Date().toISOString().split("T")[0];
+          return {
+            title: cls.title,
+            time: `${cls.startTime} - ${cls.endTime}`,
+            room: `Room VED-${cls.cohort.includes("STEM A") ? "X42" : cls.cohort.includes("STEM B") ? "L18" : "N99"}`,
+            students: `${cls.attendingCount} Enrolled`,
+            status: isLive ? "Active Now" : "Upcoming"
+          };
+        });
+        setRecentClasses(formatted);
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+
+    // Sync when route shifts inside the same SPA session
+    const interval = setInterval(() => {
+      const stored = localStorage.getItem("scheduledClasses");
+      if (stored) {
+        const classesList = JSON.parse(stored);
+        const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
+        const formatted = userClasses.map((cls: any) => {
+          const isLive = cls.status === "Live Now" || cls.date === new Date().toISOString().split("T")[0];
+          return {
+            title: cls.title,
+            time: `${cls.startTime} - ${cls.endTime}`,
+            room: `Room VED-${cls.cohort.includes("STEM A") ? "X42" : cls.cohort.includes("STEM B") ? "L18" : "N99"}`,
+            students: `${cls.attendingCount} Enrolled`,
+            status: isLive ? "Active Now" : "Upcoming"
+          };
+        });
+        setRecentClasses(formatted);
+      }
+    }, 1500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <div className="space-y-12">
@@ -79,39 +145,51 @@ export default function TeacherDashboard() {
             </div>
             
             <div className="space-y-4">
-              {recentClasses.map((cls, idx) => (
-                <div
-                  key={idx}
-                  className="p-5 rounded-2xl border border-slate-100 flex flex-wrap items-center justify-between gap-4 bg-white shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                      cls.status === "Active Now" ? "bg-[#10b981]/10 text-[#047857]" : "bg-slate-100 text-slate-400"
-                    }`}>
-                      <span className="material-symbols-outlined text-[20px]">
-                        {cls.status === "Active Now" ? "sensors" : "calendar_today"}
+              {recentClasses.length > 0 ? (
+                recentClasses.map((cls, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl border border-slate-100 flex flex-wrap items-center justify-between gap-4 bg-white shadow-sm hover:shadow-md transition-shadow animate-fade-in"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                        cls.status === "Active Now" ? "bg-[#10b981]/10 text-[#047857]" : "bg-slate-100 text-slate-450"
+                      }`}>
+                        <span className="material-symbols-outlined text-[20px]">
+                          {cls.status === "Active Now" ? "sensors" : "calendar_today"}
+                        </span>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-sm text-on-surface">{cls.title}</h4>
+                        <p className="text-[11px] text-on-surface-variant font-medium mt-0.5 opacity-70">
+                          {cls.time} • {cls.room}
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-4">
+                      <span className="text-[11px] font-bold text-on-surface-variant bg-slate-50 px-2.5 py-1 rounded-md border border-slate-100">
+                        {cls.students}
+                      </span>
+                      <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${
+                        cls.status === "Active Now" ? "bg-[#10b981]/15 text-[#047857]" : "bg-slate-100 text-slate-400"
+                      }`}>
+                        {cls.status}
                       </span>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-on-surface">{cls.title}</h4>
-                      <p className="text-[11px] text-on-surface-variant font-medium mt-0.5 opacity-70">
-                        {cls.time} • {cls.room}
-                      </p>
-                    </div>
                   </div>
-                  
-                  <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-bold text-on-surface-variant bg-slate-50 px-2.5 py-1 rounded-md border border-slate-100">
-                      {cls.students}
-                    </span>
-                    <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${
-                      cls.status === "Active Now" ? "bg-[#10b981]/15 text-[#047857]" : "bg-slate-100 text-slate-450"
-                    }`}>
-                      {cls.status}
-                    </span>
+                ))
+              ) : (
+                <div className="p-8 rounded-2xl border border-dashed border-slate-200 flex flex-col items-center justify-center text-center bg-slate-50/20 min-h-[220px]">
+                  <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 shadow-inner mb-4">
+                    <span className="material-symbols-outlined text-[24px]">event_busy</span>
                   </div>
+                  <h4 className="font-bold text-sm text-on-surface mb-1">No Lectures Scheduled Today</h4>
+                  <p className="text-[11px] text-on-surface-variant font-semibold max-w-xs leading-relaxed opacity-75">
+                    You haven&apos;t scheduled any lectures for today. Click the button above to publish your first class!
+                  </p>
                 </div>
-              ))}
+              )}
             </div>
           </div>
         </div>

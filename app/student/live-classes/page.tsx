@@ -1,12 +1,91 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function StudentLiveClasses() {
   const router = useRouter();
   const [classCode, setClassCode] = useState("");
   const [activeTab, setActiveTab] = useState("Today");
+  const [classes, setClasses] = useState<any[]>([]);
+
+  useEffect(() => {
+    const loadClasses = () => {
+      let stored = localStorage.getItem("scheduledClasses");
+      if (!stored) {
+        const defaultClasses = [
+          {
+            id: "default-1",
+            title: "Quantum Physics: Beyond the Standard Model",
+            instructor: "Dr. Julian Thorne",
+            instructorTitle: "Research Fellow",
+            instructorAvatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuC5VOlMrltE34dkKpEHO8LXYsTn2xAmb2ZaRx7jD-1GRyrQNwdy-GkwMvXacuk8Vz0rnu3hmi3KAz_zsc6t-7zG-R2nAWsK0qACLCxe5P9rNKM65Aoew3o8Ap3L3A5BKnbxBgJKU0cCaLh_k9tWo8EMlVqEs4qvu3EVdY0xmjmuiOluFYv75U4ORHaHuWQWGeJuw3MVtIJMvTX8EVeU3JCDN2-agb8YhXL7hCytpM2Kh7nnyZR4JYwfCaD_P3tmrS08yqmm1JmTfsA",
+            date: new Date().toISOString().split("T")[0],
+            startTime: "10:00 AM",
+            endTime: "11:30 AM",
+            cohort: "Grade 12 - Quantum Advanced",
+            maxAttendance: 100,
+            attendingCount: 1240,
+            status: "Live Now"
+          },
+          {
+            id: "default-2",
+            title: "Neural Networks: Custom Architectures",
+            instructor: "Elena Rodriguez",
+            instructorTitle: "AI Engineering Lead",
+            instructorAvatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFDpxg26_J6xH4yEXnQ7N5KCunW6-3Gl06w7i7-fTaCOil87lGXANeHHbVZ8zCJCuC3o5K75_ePjskV2BuUe6tpd53JIBcbb7NfkXJb1on3xUnP_qODKCaRziwT3Ev3F-81AN8yhco41VMXUDQsBSR0AbkDayfxguhzf74rGT00U6M43FtOw5sf2bExBLUZyow8Uom-vmHbac3N0sPtY0F_u_nirR9HyrQKzZyUmvJnGgvfhHiYRpLob3RtJQjBu-AL760K-zA5_I",
+            date: new Date().toISOString().split("T")[0],
+            startTime: "02:30 PM",
+            endTime: "04:00 PM",
+            cohort: "Grade 11 - STEM B",
+            maxAttendance: 60,
+            attendingCount: 42,
+            status: "Upcoming"
+          },
+          {
+            id: "default-3",
+            title: "Behavioral Economics in Product Design",
+            instructor: "Markus Vogel",
+            instructorTitle: "Product Strategy Dir.",
+            instructorAvatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtonxokiUoaBiYqMfRZlVNqerYE0DCqt3h8YffP4UDB_V-6QAZPD61ghQ8GY9FLmLCnMXjQtEsqkI81MfK1zUmzuicaqgvIhT7pxOH8x8njBkswFju6maSxMxcaaWkUBbTboHtTin73reVvD70yrXZ8OvUsmV8K3Repo6icAPCdeqCuE7oZ4SZEebhwD5kWmy_UzPAu5t88flcIiThK3MUNVpLl6she8USFGyzl_EG8A6vuxHnYJEibuT9oBk3r4H8eClPFr4INYI",
+            date: new Date().toISOString().split("T")[0],
+            startTime: "05:45 PM",
+            endTime: "07:15 PM",
+            cohort: "Grade 11 - STEM A",
+            maxAttendance: 80,
+            attendingCount: 0,
+            status: "Upcoming"
+          }
+        ];
+        localStorage.setItem("scheduledClasses", JSON.stringify(defaultClasses));
+        stored = JSON.stringify(defaultClasses);
+      }
+      setClasses(JSON.parse(stored));
+    };
+
+    loadClasses();
+
+    // Sync when storage is updated in another tab/window
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "scheduledClasses") {
+        setClasses(JSON.parse(e.newValue || "[]"));
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+
+    // Sync when route shifts inside the same SPA session
+    const interval = setInterval(() => {
+      const stored = localStorage.getItem("scheduledClasses");
+      if (stored) {
+        setClasses(JSON.parse(stored));
+      }
+    }, 1500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(interval);
+    };
+  }, []);
 
   const handleConnect = () => {
     if (classCode.trim()) {
@@ -14,6 +93,17 @@ export default function StudentLiveClasses() {
       router.push("/student/subjects"); // Redirects to class details
     }
   };
+
+  // Filter classes based on selected activeTab and restrict exclusively to teacher-scheduled ones
+  const filteredClasses = classes.filter((cls) => {
+    if (!cls.isUserScheduled) return false;
+
+    if (activeTab === "Today") {
+      const todayStr = new Date().toISOString().split("T")[0];
+      return cls.date === todayStr;
+    }
+    return true; // "This Week" shows all scheduled sessions
+  });
 
   return (
     <div className="space-y-12">
@@ -55,125 +145,91 @@ export default function StudentLiveClasses() {
 
       {/* Classes Bento Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        {/* LIVE SESSION 1 */}
-        <article className="bg-white rounded-[2rem] p-8 flex flex-col relative group transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 border border-outline-variant/30 border-l-8 border-l-[#10b981] glow-primary">
-          <div className="flex justify-between items-start mb-8">
-            <div className="flex items-center gap-2.5 px-4 py-1.5 bg-[#ecfdf5] border border-[#10b981]/10 rounded-full text-[#047857] text-[11px] font-extrabold uppercase tracking-wider shrink-0">
-              <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
-              Live Now
+        {filteredClasses.length > 0 ? (
+          filteredClasses.map((cls) => {
+            const isLive = cls.status === "Live Now" || cls.id === "default-1" || cls.date === new Date().toISOString().split("T")[0];
+            return (
+              <article
+                key={cls.id}
+                className={`bg-white rounded-[2rem] p-8 flex flex-col relative group transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 border border-outline-variant/30 border-l-8 ${
+                  isLive ? "border-l-[#10b981] glow-primary" : "border-l-primary"
+                }`}
+              >
+                <div className="flex justify-between items-start mb-8">
+                  {isLive ? (
+                    <div className="flex items-center gap-2.5 px-4 py-1.5 bg-[#ecfdf5] border border-[#10b981]/10 rounded-full text-[#047857] text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+                      <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+                      Live Now
+                    </div>
+                  ) : (
+                    <div className="px-4 py-1.5 bg-surface-container-low border border-outline-variant/20 rounded-full text-on-surface-variant text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+                      Upcoming
+                    </div>
+                  )}
+                  
+                  {isLive ? (
+                    <div className="text-on-surface-variant text-[11px] font-bold flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg shrink-0">
+                      <span className="material-symbols-outlined text-[16px]">groups</span>
+                      <span>{cls.attendingCount >= 1000 ? `${(cls.attendingCount / 1000).toFixed(1)}k` : cls.attendingCount} attending</span>
+                    </div>
+                  ) : (
+                    <div className="text-primary text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
+                      <span className="material-symbols-outlined text-[16px]">schedule</span>
+                      <span>Starts at {cls.startTime}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex-1 mb-8">
+                  <h3 className="font-headline text-lg font-extrabold text-on-surface mb-4 group-hover:text-primary transition-colors leading-snug">
+                    {cls.title}
+                  </h3>
+                  <p className="text-on-surface-variant text-xs sm:text-sm leading-relaxed opacity-90 font-medium">
+                    Cohort Target: {cls.cohort} • Max Attendance Limit: {cls.maxAttendance} scholars. Connect and accelerate your tech &amp; engineering milestones.
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
+                  <div className="flex items-center gap-3">
+                    <img
+                      className="w-12 h-12 rounded-full object-cover border-2 border-primary/10 shadow-sm"
+                      src={cls.instructorAvatar}
+                      alt={cls.instructor}
+                    />
+                    <div>
+                      <p className="text-xs font-extrabold text-on-surface">{cls.instructor}</p>
+                      <p className="text-[10px] text-on-surface-variant/80 font-bold">{cls.instructorTitle}</p>
+                    </div>
+                  </div>
+                  {isLive ? (
+                    <button
+                      onClick={() => router.push("/student/subjects")}
+                      className="w-12 h-12 bg-primary text-on-primary rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+                    </button>
+                  ) : (
+                    <button className="px-5 py-2 bg-surface-container-low border border-outline-variant/20 text-on-surface font-extrabold rounded-xl hover:bg-primary/5 hover:text-primary transition-all text-xs">
+                      Notify Me
+                    </button>
+                  )}
+                </div>
+              </article>
+            );
+          })
+        ) : (
+          <div className="bg-white rounded-[2rem] p-8 flex flex-col items-center justify-center text-center border border-outline-variant/30 border-l-8 border-l-primary min-h-[320px] bg-gradient-to-br from-white to-slate-50/10">
+            <div className="w-14 h-14 rounded-full bg-slate-50 border border-outline-variant/20 flex items-center justify-center text-primary shadow-sm mb-6">
+              <span className="material-symbols-outlined text-[28px]">calendar_today</span>
             </div>
-            <div className="text-on-surface-variant text-[11px] font-bold flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg shrink-0">
-              <span className="material-symbols-outlined text-[16px]">groups</span>
-              <span>1.2k attending</span>
-            </div>
-          </div>
-          <div className="flex-1 mb-8">
-            <h3 className="font-headline text-lg font-extrabold text-on-surface mb-4 group-hover:text-primary transition-colors leading-snug">
-              Quantum Physics: Beyond the Standard Model
-            </h3>
-            <p className="text-on-surface-variant text-xs sm:text-sm leading-relaxed opacity-90 font-medium">
-              Deep dive into particle interactions and the mathematical foundations of string theory with real-time simulations.
+            <h4 className="font-headline text-base font-extrabold text-on-surface mb-2">No Live Classes Scheduled</h4>
+            <p className="text-on-surface-variant text-xs max-w-xs leading-relaxed opacity-75 font-semibold">
+              Your instructor hasn&apos;t scheduled any live classes for {activeTab.toLowerCase()}. Please check back later!
             </p>
           </div>
-          <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
-            <div className="flex items-center gap-3">
-              <img
-                className="w-12 h-12 rounded-full object-cover border-2 border-primary/10 shadow-sm"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5VOlMrltE34dkKpEHO8LXYsTn2xAmb2ZaRx7jD-1GRyrQNwdy-GkwMvXacuk8Vz0rnu3hmi3KAz_zsc6t-7zG-R2nAWsK0qACLCxe5P9rNKM65Aoew3o8Ap3L3A5BKnbxBgJKU0cCaLh_k9tWo8EMlVqEs4qvu3EVdY0xmjmuiOluFYv75U4ORHaHuWQWGeJuw3MVtIJMvTX8EVeU3JCDN2-agb8YhXL7hCytpM2Kh7nnyZR4JYwfCaD_P3tmrS08yqmm1JmTfsA"
-                alt="Dr. Julian Thorne"
-              />
-              <div>
-                <p className="text-xs font-extrabold text-on-surface">Dr. Julian Thorne</p>
-                <p className="text-[10px] text-on-surface-variant/80 font-bold">Research Fellow</p>
-              </div>
-            </div>
-            <button
-              onClick={() => router.push("/student/subjects")}
-              className="w-12 h-12 bg-primary text-on-primary rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center"
-            >
-              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
-            </button>
-          </div>
-        </article>
+        )}
 
-        {/* UPCOMING SESSION 1 */}
-        <article className="bg-white rounded-[2rem] p-8 flex flex-col relative group transition-all duration-500 hover:shadow-xl hover:-translate-y-1 border border-outline-variant/30">
-          <div className="flex justify-between items-start mb-8">
-            <div className="px-4 py-1.5 bg-surface-container-low border border-outline-variant/20 rounded-full text-on-surface-variant text-[11px] font-extrabold uppercase tracking-wider shrink-0">
-              Upcoming
-            </div>
-            <div className="text-primary text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
-              <span className="material-symbols-outlined text-[16px]">schedule</span>
-              <span>Starts in 42m</span>
-            </div>
-          </div>
-          <div className="flex-1 mb-8">
-            <h3 className="font-headline text-lg font-extrabold text-on-surface mb-4 leading-snug">
-              Neural Networks: Custom Architectures
-            </h3>
-            <p className="text-on-surface-variant text-xs sm:text-sm leading-relaxed opacity-90 font-medium">
-              Building advanced CNNs for real-world computer vision tasks using the latest frameworks and hardware acceleration.
-            </p>
-          </div>
-          <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
-            <div className="flex items-center gap-3">
-              <img
-                className="w-12 h-12 rounded-full object-cover border-2 border-primary/10"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFDpxg26_J6xH4yEXnQ7N5KCunW6-3Gl06w7i7-fTaCOil87lGXANeHHbVZ8zCJCuC3o5K75_ePjskV2BuUe6tpd53JIBcbb7NfkXJb1on3xUnP_qODKCaRziwT3Ev3F-81AN8yhco41VMXUDQsBSR0AbkDayfxguhzf74rGT00U6M43FtOw5sf2bExBLUZyow8Uom-vmHbac3N0sPtY0F_u_nirR9HyrQKzZyUmvJnGgvfhHiYRpLob3RtJQjBu-AL760K-zA5_I"
-                alt="Elena Rodriguez"
-              />
-              <div>
-                <p className="text-xs font-extrabold text-on-surface">Elena Rodriguez</p>
-                <p className="text-[10px] text-on-surface-variant/80 font-bold">AI Engineering Lead</p>
-              </div>
-            </div>
-            <div className="text-right">
-              <p className="text-[9px] text-on-surface-variant uppercase font-extrabold tracking-widest opacity-60">
-                Starts At
-              </p>
-              <p className="text-xs font-bold text-primary mt-0.5">02:30 PM</p>
-            </div>
-          </div>
-        </article>
-
-        {/* UPCOMING SESSION 2 */}
-        <article className="bg-white rounded-[2rem] p-8 flex flex-col relative group transition-all duration-500 hover:shadow-xl hover:-translate-y-1 border border-outline-variant/30">
-          <div className="flex justify-between items-start mb-8">
-            <div className="px-4 py-1.5 bg-surface-container-low border border-outline-variant/20 rounded-full text-on-surface-variant text-[11px] font-extrabold uppercase tracking-wider shrink-0">
-              Upcoming
-            </div>
-            <div className="text-on-surface-variant text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
-              <span className="material-symbols-outlined text-[16px]">calendar_today</span>
-              <span>05:45 PM Today</span>
-            </div>
-          </div>
-          <div className="flex-1 mb-8">
-            <h3 className="font-headline text-lg font-extrabold text-on-surface mb-4 leading-snug">
-              Behavioral Economics in Product Design
-            </h3>
-            <p className="text-on-surface-variant text-xs sm:text-sm leading-relaxed opacity-90 font-medium">
-              Understanding user psychology to build products that foster healthy habits and sustainable engagement.
-            </p>
-          </div>
-          <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
-            <div className="flex items-center gap-3">
-              <img
-                className="w-12 h-12 rounded-full object-cover border-2 border-primary/10"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtonxokiUoaBiYqMfRZlVNqerYE0DCqt3h8YffP4UDB_V-6QAZPD61ghQ8GY9FLmLCnMXjQtEsqkI81MfK1zUmzuicaqgvIhT7pxOH8x8njBkswFju6maSxMxcaaWkUBbTboHtTin73reVvD70yrXZ8OvUsmV8K3Repo6icAPCdeqCuE7oZ4SZEebhwD5kWmy_UzPAu5t88flcIiThK3MUNVpLl6she8USFGyzl_EG8A6vuxHnYJEibuT9oBk3r4H8eClPFr4INYI"
-                alt="Markus Vogel"
-              />
-              <div>
-                <p className="text-xs font-extrabold text-on-surface">Markus Vogel</p>
-                <p className="text-[10px] text-on-surface-variant/80 font-bold">Product Strategy Dir.</p>
-              </div>
-            </div>
-            <button className="px-5 py-2 bg-surface-container-low border border-outline-variant/20 text-on-surface font-extrabold rounded-xl hover:bg-primary/5 hover:text-primary transition-all text-xs">
-              Notify Me
-            </button>
-          </div>
-        </article>
-
-        {/* LIVE WORKSHOP (Large Card) */}
+        {/* LIVE WORKSHOP (Static large card for Premium bio-hacking masterclass) */}
         <article className="bg-white rounded-[2.5rem] p-8 sm:p-10 flex flex-col relative group transition-all duration-700 hover:shadow-2xl border border-outline-variant/30 border-l-8 border-l-secondary glow-primary xl:col-span-2 overflow-hidden bg-gradient-to-br from-white to-slate-50/20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div className="flex items-center gap-2.5 px-4 py-2 bg-secondary/10 border border-secondary/20 rounded-full text-secondary text-[11px] font-extrabold uppercase tracking-widest shrink-0 self-start">
@@ -266,7 +322,7 @@ export default function StudentLiveClasses() {
 
       {/* Floating daily quest tracker badge */}
       <div className="fixed bottom-24 right-8 z-40 hidden sm:block">
-        <div className="flex items-center gap-4 bg-white border border-primary/10 p-2.5 pr-8 rounded-full shadow-[0_20px_50px_-10px_rgba(70,72,212,0.25)] hover:scale-102 transition-all">
+        <div className="flex items-center gap-4 bg-white border border-primary/10 p-2.5 pr-8 rounded-full shadow-[0_20px_50px_-10px_rgba(0,139,229,0.25)] hover:scale-102 transition-all">
           <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-md">
             <span className="material-symbols-outlined text-[24px]">auto_awesome</span>
           </div>

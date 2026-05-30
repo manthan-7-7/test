@@ -8,12 +8,65 @@ export default function StudentDashboard() {
   
   // Timer countdown hook
   const [timeLeft, setTimeLeft] = useState(42 * 60 + 15);
+  const [liveClass, setLiveClass] = useState<any>(null);
   
   useEffect(() => {
     const interval = setInterval(() => {
       setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const loadLiveClass = () => {
+      const stored = localStorage.getItem("scheduledClasses");
+      if (stored) {
+        const classesList = JSON.parse(stored);
+        const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
+        if (userClasses.length > 0) {
+          setLiveClass(userClasses[0]);
+        } else {
+          setLiveClass(null);
+        }
+      } else {
+        setLiveClass(null);
+      }
+    };
+
+    loadLiveClass();
+
+    // Sync when storage is updated in another tab/window
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "scheduledClasses") {
+        const classesList = JSON.parse(e.newValue || "[]");
+        const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
+        if (userClasses.length > 0) {
+          setLiveClass(userClasses[0]);
+        } else {
+          setLiveClass(null);
+        }
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+
+    // Sync when route shifts inside the same SPA session
+    const interval = setInterval(() => {
+      const stored = localStorage.getItem("scheduledClasses");
+      if (stored) {
+        const classesList = JSON.parse(stored);
+        const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
+        if (userClasses.length > 0) {
+          setLiveClass(userClasses[0]);
+        } else {
+          setLiveClass(null);
+        }
+      }
+    }, 1500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(interval);
+    };
   }, []);
 
   const formatTime = (seconds: number) => {
@@ -28,73 +81,118 @@ export default function StudentDashboard() {
       <div className="grid grid-cols-12 gap-8">
         {/* Live Now Class Card */}
         <div className="col-span-12 xl:col-span-8">
-          <div className="active-light-card rounded-[2.5rem] overflow-hidden relative min-h-[420px] flex flex-col group bg-white border border-outline-variant/30 shadow-xl shadow-primary/5">
-            <div className="absolute inset-0 z-0">
-              <img
-                alt="Live Classroom Backdrop"
-                className="w-full h-full object-cover opacity-10 transition-transform duration-1000 group-hover:scale-110"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD56O_KppdmRO3lzksB6a8snIdUUJt3EMqSzXZClnCiARFvG8VgPhSRUWZfZlvJHI9kjk4qF_5FVGLm8ACijbhGmmupT-YwXNzpzXVsAFfpGxIV-b7wbYJBOuEWK1-ur2A5fsfpwmyVdAKMFxy7lzRpCaJWHGNShVEskhLhHIUsggDXXh-q-yn8w3cLciv7IhA_p1N0JbhcWc4tedFDvMKBqoGVsgIyg6ysDxK8pwEstQmT0A2CeQsfK6WKwVOcVcpDEieDBhAxD1k"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/70 to-transparent"></div>
-            </div>
-            <div className="relative z-10 p-8 sm:p-12 flex flex-col h-full justify-between flex-1">
-              <div>
-                <div className="flex flex-wrap items-center gap-4 mb-6">
-                  <span className="px-5 py-2 rounded-full bg-error/10 text-error text-[12px] font-bold flex items-center gap-2 animate-pulse tracking-wide shrink-0">
-                    <span className="w-2 h-2 bg-error rounded-full"></span>
-                    LIVE NOW
-                  </span>
-                  <span className="text-on-surface-variant font-semibold text-sm">
-                    • 1,402 Students watching
-                  </span>
-                </div>
-                <h2 className="font-headline text-[32px] sm:text-[40px] text-on-surface mb-6 leading-tight max-w-2xl font-extrabold">
-                  Advanced Cryptography &amp; Neural Encryption
-                </h2>
-                <p className="text-on-surface-variant max-w-xl text-sm sm:text-base opacity-80 leading-relaxed">
-                  Secure decentralized networks using high-order lattice-based algorithms and quantum-resistant protocols.
-                </p>
+          {liveClass ? (
+            <div className="active-light-card rounded-[2.5rem] overflow-hidden relative min-h-[420px] flex flex-col group bg-white border border-outline-variant/30 shadow-xl shadow-primary/5">
+              <div className="absolute inset-0 z-0">
+                <img
+                  alt="Live Classroom Backdrop"
+                  className="w-full h-full object-cover opacity-10 transition-transform duration-1000 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD56O_KppdmRO3lzksB6a8snIdUUJt3EMqSzXZClnCiARFvG8VgPhSRUWZfZlvJHI9kjk4qF_5FVGLm8ACijbhGmmupT-YwXNzpzXVsAFfpGxIV-b7wbYJBOuEWK1-ur2A5fsfpwmyVdAKMFxy7lzRpCaJWHGNShVEskhLhHIUsggDXXh-q-yn8w3cLciv7IhA_p1N0JbhcWc4tedFDvMKBqoGVsgIyg6ysDxK8pwEstQmT0A2CeQsfK6WKwVOcVcpDEieDBhAxD1k"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-white/70 to-transparent"></div>
               </div>
-              
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-12 pt-6 border-t border-slate-100">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-full border-2 border-primary/10 overflow-hidden shadow-md shrink-0">
-                    <img
-                      alt="Dr. Aria Sterling"
-                      className="w-full h-full object-cover"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeDVDIm94g-wOUcyZ7qzAKI3O5cRrFQrsViZfC37Wx2Mz7XM6eI94ipWyzcLu5RHDFmj0rQU2jIHgkVGoMzwdlANIDaSuWYw80hM_Cmz7FGFddiLpBScoAS94xvPMYOL0O7NhUKUdp3-fCW7S9np4NxNM5i1MDZqUMZkIcTn2wvwVFl_Awck-32OOsZtsUmeg-ZBeMaKsJ5lpO6VjBmR2ATUGhAb-JnkTPypKLl8iGSN7Kw95pIJnm1wSnUKz9YjXtpkjJ_pkOKQ"
-                    />
+              <div className="relative z-10 p-8 sm:p-12 flex flex-col h-full justify-between flex-1">
+                <div>
+                  <div className="flex flex-wrap items-center gap-4 mb-6">
+                    <span className="px-5 py-2 rounded-full bg-error/10 text-error text-[12px] font-bold flex items-center gap-2 animate-pulse tracking-wide shrink-0">
+                      <span className="w-2 h-2 bg-error rounded-full"></span>
+                      LIVE NOW
+                    </span>
+                    <span className="text-on-surface-variant font-semibold text-sm">
+                      • {liveClass.attendingCount >= 1000 ? `${(liveClass.attendingCount / 1000).toFixed(1)}k` : liveClass.attendingCount} Students watching
+                    </span>
                   </div>
-                  <div>
-                    <p className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest opacity-60">
-                      Instructor
-                    </p>
-                    <p className="font-headline text-sm font-bold text-on-surface mt-0.5">
-                      Dr. Aria Sterling
-                    </p>
-                  </div>
+                  <h2 className="font-headline text-[32px] sm:text-[40px] text-on-surface mb-6 leading-tight max-w-2xl font-extrabold leading-tight">
+                    {liveClass.title}
+                  </h2>
+                  <p className="text-on-surface-variant max-w-xl text-sm sm:text-base opacity-80 leading-relaxed font-semibold">
+                    Cohort: {liveClass.cohort} • Max Limit: {liveClass.maxAttendance || 60} scholars. Accelerate your academic curriculum milestone.
+                  </p>
                 </div>
                 
-                <div className="flex items-center gap-6 justify-between sm:justify-end">
-                  <div className="text-right">
-                    <p className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest opacity-60">
-                      Session Ends In
-                    </p>
-                    <p className="font-headline text-primary font-mono text-[28px] sm:text-[32px] font-bold">
-                      {formatTime(timeLeft)}
-                    </p>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-12 pt-6 border-t border-slate-100">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-full border-2 border-primary/10 overflow-hidden shadow-md shrink-0">
+                      <img
+                        alt={liveClass.instructor}
+                        className="w-full h-full object-cover"
+                        src={liveClass.instructorAvatar}
+                      />
+                    </div>
+                    <div>
+                      <p className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest opacity-60">
+                        Instructor
+                      </p>
+                      <p className="font-headline text-sm font-bold text-on-surface mt-0.5">
+                        {liveClass.instructor}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-6 justify-between sm:justify-end">
+                    <div className="text-right">
+                      <p className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest opacity-60">
+                        Session Ends In
+                      </p>
+                      <p className="font-headline text-primary font-mono text-[28px] sm:text-[32px] font-bold">
+                        {formatTime(timeLeft)}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => router.push("/student/live-classes")}
+                      className="bg-primary hover:bg-primary/95 text-on-primary px-8 py-4.5 rounded-2xl font-bold flex items-center gap-3 shadow-xl shadow-primary/20 squishy-button transition-all text-sm shrink-0"
+                    >
+                      <span>Join Class</span>
+                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-[2.5rem] overflow-hidden relative min-h-[420px] flex flex-col group bg-white border border-outline-variant/30 shadow-md p-10 sm:p-12 justify-between bg-gradient-to-br from-white to-slate-50/10 h-full">
+              <div className="absolute inset-0 z-0 opacity-5">
+                <img
+                  alt="Pattern Backdrop"
+                  className="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD56O_KppdmRO3lzksB6a8snIdUUJt3EMqSzXZClnCiARFvG8VgPhSRUWZfZlvJHI9kjk4qF_5FVGLm8ACijbhGmmupT-YwXNzpzXVsAFfpGxIV-b7wbYJBOuEWK1-ur2A5fsfpwmyVdAKMFxy7lzRpCaJWHGNShVEskhLhHIUsggDXXh-q-yn8w3cLciv7IhA_p1N0JbhcWc4tedFDvMKBqoGVsgIyg6ysDxK8pwEstQmT0A2CeQsfK6WKwVOcVcpDEieDBhAxD1k"
+                />
+              </div>
+              <div className="relative z-10 flex flex-col justify-between h-full flex-1">
+                <div>
+                  <div className="flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-[11px] font-extrabold uppercase tracking-wider shrink-0 self-start w-fit mb-6">
+                    <span className="material-symbols-outlined text-[14px]">notifications_active</span>
+                    <span>Classroom Update</span>
+                  </div>
+                  <h2 className="font-headline text-[32px] sm:text-[38px] text-on-surface mb-4 leading-tight max-w-2xl font-extrabold">
+                    All caught up! No active live classes right now
+                  </h2>
+                  <p className="text-on-surface-variant max-w-xl text-sm sm:text-base opacity-80 leading-relaxed font-semibold">
+                    Your teacher hasn&apos;t scheduled any live sessions at the moment. Keep working on your modules in the active learning path to boost your weekly XP!
+                  </p>
+                </div>
+                
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-12 pt-6 border-t border-slate-100">
+                  <div className="flex items-center gap-4 cursor-pointer hover:opacity-90" onClick={() => router.push("/student/learning-path")}>
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 shadow-sm">
+                      <span className="material-symbols-outlined text-[24px]">route</span>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Active Path</p>
+                      <p className="font-headline text-xs font-bold text-on-surface mt-0.5">Resume Web3 Architecture</p>
+                    </div>
                   </div>
                   <button
-                    onClick={() => router.push("/student/live-classes")}
-                    className="bg-primary hover:bg-primary/95 text-on-primary px-8 py-4.5 rounded-2xl font-bold flex items-center gap-3 shadow-xl shadow-primary/20 squishy-button transition-all text-sm shrink-0"
+                    onClick={() => router.push("/student/subjects")}
+                    className="bg-primary hover:bg-primary/95 text-on-primary px-8 py-4 rounded-2xl font-bold flex items-center gap-3 shadow-xl shadow-primary/20 squishy-button transition-all text-xs self-start sm:self-auto shrink-0"
                   >
-                    <span>Join Class</span>
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    <span>Explore Subjects</span>
+                    <span className="material-symbols-outlined text-[16px]">menu_book</span>
                   </button>
                 </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* XP Progress Card */}

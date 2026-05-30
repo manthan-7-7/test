@@ -1,13 +1,66 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 export default function TeacherCalendar() {
-  const events = [
-    { title: "Quantum Physics Labs", time: "10:00 AM", type: "Lecture", cohort: "STEM A" },
-    { title: "Double-Slit Diffraction Quiz", time: "02:00 PM", type: "Exam", cohort: "STEM B" },
-    { title: "Neural Networks Seminar", time: "04:30 PM", type: "Workshop", cohort: "Grade 12" }
-  ];
+  const [events, setEvents] = useState<any[]>([]);
+
+  useEffect(() => {
+    const loadEvents = () => {
+      const stored = localStorage.getItem("scheduledClasses");
+      if (stored) {
+        const classesList = JSON.parse(stored);
+        const mappedEvents = classesList.map((cls: any) => ({
+          title: cls.title,
+          time: cls.startTime,
+          type: "Lecture",
+          cohort: cls.cohort.replace("Grade 11 - ", "").replace("Grade 12 - ", "")
+        }));
+        setEvents(mappedEvents);
+      } else {
+        setEvents([
+          { title: "Quantum Physics Labs", time: "10:00 AM", type: "Lecture", cohort: "STEM A" },
+          { title: "Double-Slit Diffraction Quiz", time: "02:00 PM", type: "Exam", cohort: "STEM B" },
+          { title: "Neural Networks Seminar", time: "04:30 PM", type: "Workshop", cohort: "Grade 12" }
+        ]);
+      }
+    };
+
+    loadEvents();
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "scheduledClasses") {
+        const classesList = JSON.parse(e.newValue || "[]");
+        const mappedEvents = classesList.map((cls: any) => ({
+          title: cls.title,
+          time: cls.startTime,
+          type: "Lecture",
+          cohort: cls.cohort.replace("Grade 11 - ", "").replace("Grade 12 - ", "")
+        }));
+        setEvents(mappedEvents);
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+
+    const interval = setInterval(() => {
+      const stored = localStorage.getItem("scheduledClasses");
+      if (stored) {
+        const classesList = JSON.parse(stored);
+        const mappedEvents = classesList.map((cls: any) => ({
+          title: cls.title,
+          time: cls.startTime,
+          type: "Lecture",
+          cohort: cls.cohort.replace("Grade 11 - ", "").replace("Grade 12 - ", "")
+        }));
+        setEvents(mappedEvents);
+      }
+    }, 1500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <div className="space-y-12">
