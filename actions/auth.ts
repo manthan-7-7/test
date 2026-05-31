@@ -145,6 +145,11 @@ export async function registerStudent(
 
     return {
       success: true,
+      user: {
+        email,
+        name: full_name,
+        role: "student",
+      },
     };
   } catch (error) {
     return {
@@ -184,8 +189,20 @@ export async function loginStudent(
     };
   }
 
+  // Fetch student profile to get full name
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name, role")
+    .eq("email", email)
+    .maybeSingle();
+
   return {
     success: true,
+    user: {
+      email,
+      name: profile?.full_name || "Student",
+      role: profile?.role || "student",
+    },
   };
 }
 
@@ -277,5 +294,30 @@ export async function loginTeacher(
 
   return {
     success: true,
+    user: {
+      email: data.email,
+      name: data.full_name,
+      role: "teacher",
+    },
   };
+}
+
+// ============================
+// GET ALL TEACHERS
+// ============================
+
+export async function getTeachers() {
+  try {
+    const { data, error } = await supabase
+      .from("teachers")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      return { error: error.message };
+    }
+    return { data };
+  } catch (err: any) {
+    return { error: err.message || "Failed to fetch teachers" };
+  }
 }

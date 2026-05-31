@@ -354,6 +354,7 @@ export default function LoginPage() {
                   if (result?.error) {
                     setError(result.error);
                   } else {
+                    localStorage.setItem("user", JSON.stringify(result.user));
                     setSuccess("Login successful! Redirecting...");
                     window.location.href = "/student";
                   }
@@ -415,6 +416,7 @@ export default function LoginPage() {
               if (result?.error) {
                 setError(result.error);
               } else {
+                localStorage.setItem("user", JSON.stringify(result.user));
                 setSuccess("Teacher login successful! Redirecting...");
                 window.location.href = "/teacher";
               }
@@ -470,6 +472,14 @@ export default function LoginPage() {
                 return;
               }
 
+              localStorage.setItem(
+                "user",
+                JSON.stringify({
+                  role: "admin",
+                  email: "admin@vedaleo.edu",
+                  name: "Progyadipta",
+                })
+              );
               setSuccess("Admin login successful! Redirecting...");
               window.location.href = "/admin";
             }}

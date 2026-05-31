@@ -487,7 +487,7 @@ textarea {
 
 /* Daily quest bento helper and dialog lists */
 .dark div.bg-surface-container,
-.dark div.border-slate-100 {
+.dark div.border-slate-100:not(.bg-white) {
   background-color: rgba(30, 41, 59, 0.5) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
 }

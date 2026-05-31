@@ -12,11 +12,43 @@ export default function StudentLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [studentInfo, setStudentInfo] = React.useState({ name: "Alex Mercer", email: "" });
+  const [authorized, setAuthorized] = React.useState(false);
+
+  React.useEffect(() => {
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+      router.push("/login");
+      return;
+    }
+    try {
+      const user = JSON.parse(userStr);
+      if (user.role !== "student") {
+        router.push("/login");
+      } else {
+        setStudentInfo({
+          name: user.name || "Student",
+          email: user.email || ""
+        });
+        setAuthorized(true);
+      }
+    } catch (e) {
+      router.push("/login");
+    }
+  }, [router]);
 
   const handleLogout = () => {
     localStorage.removeItem("user");
     router.push("/login");
   };
+
+  if (!authorized) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-blue"></div>
+      </div>
+    );
+  }
 
   const navItems = [
     { name: "Dashboard", href: "/student/dashboard", icon: "dashboard" },
@@ -60,7 +92,7 @@ export default function StudentLayout({
               />
             </div>
             <div>
-              <p className="font-label-md text-[14px] text-on-surface">Alex Mercer</p>
+              <p className="font-label-md text-[14px] text-on-surface">{studentInfo.name}</p>
               <p className="text-[12px] text-on-surface-variant font-medium">Lvl 42 • Top 2%</p>
             </div>
           </div>

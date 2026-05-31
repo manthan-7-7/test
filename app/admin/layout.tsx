@@ -12,11 +12,38 @@ export default function AdminLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [authorized, setAuthorized] = React.useState(false);
+
+  React.useEffect(() => {
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+      router.push("/login");
+      return;
+    }
+    try {
+      const user = JSON.parse(userStr);
+      if (user.role !== "admin") {
+        router.push("/login");
+      } else {
+        setAuthorized(true);
+      }
+    } catch (e) {
+      router.push("/login");
+    }
+  }, [router]);
 
   const handleLogout = () => {
     localStorage.removeItem("user");
     router.push("/login");
   };
+
+  if (!authorized) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-blue"></div>
+      </div>
+    );
+  }
 
   const navItems = [
     { name: "Executive Overview", href: "/admin", icon: "dashboard" },

@@ -12,11 +12,43 @@ export default function TeacherLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [teacherInfo, setTeacherInfo] = React.useState({ name: "Dr. Elena Vance", email: "" });
+  const [authorized, setAuthorized] = React.useState(false);
+
+  React.useEffect(() => {
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+      router.push("/login");
+      return;
+    }
+    try {
+      const user = JSON.parse(userStr);
+      if (user.role !== "teacher") {
+        router.push("/login");
+      } else {
+        setTeacherInfo({
+          name: user.name || "Teacher",
+          email: user.email || ""
+        });
+        setAuthorized(true);
+      }
+    } catch (e) {
+      router.push("/login");
+    }
+  }, [router]);
 
   const handleLogout = () => {
     localStorage.removeItem("user");
     router.push("/login");
   };
+
+  if (!authorized) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
+      </div>
+    );
+  }
 
   const navItems = [
     { name: "Dashboard", href: "/teacher", icon: "dashboard" },
@@ -88,9 +120,9 @@ export default function TeacherLayout({
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeDVDIm94g-wOUcyZ7qzAKI3O5cRrFQrsViZfC37Wx2Mz7XM6eI94ipWyzcLu5RHDFmj0rQU2jIHgkVGoMzwdlANIDaSuWYw80hM_Cmz7FGFddiLpBScoAS94xvPMYOL0O7NhUKUdp3-fCW7S9np4NxNM5i1MDZqUMZkIcTn2wvwVFl_Awck-32OOsZtsUmeg-ZBeMaKsJ5lpO6VjBmR2ATUGhAb-JnkTPypKLl8iGSN7Kw95pIJnm1wSnUKz9YjXtpkjJ_pkOKQ"
             />
             <div className="overflow-hidden">
-              <h4 className="font-bold text-sm text-on-surface truncate">Dr. Elena Vance</h4>
+              <h4 className="font-bold text-sm text-on-surface truncate">{teacherInfo.name}</h4>
               <p className="text-[11px] text-on-surface-variant/70 font-medium truncate">
-                Senior Instructor
+                Instructor
               </p>
             </div>
           </div>
