@@ -52,7 +52,7 @@ export default function StudentSubjects() {
               <p className="text-lg font-bold text-primary mt-0.5">94.8%</p>
             </div>
             <div className="px-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-center min-w-[100px]">
-              <p className="text-[10px] text-on-surface-variant uppercase font-extrabold opacity-60">XP Multiplier</p>
+              <p className="text-[10px] text-on-surface-variant uppercase font-extrabold opacity-60">VedaXP Multiplier</p>
               <p className="text-lg font-bold text-secondary mt-0.5">2.5x</p>
             </div>
           </div>

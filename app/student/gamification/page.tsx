@@ -6,11 +6,11 @@ export default function StudentGamification() {
   const [claimed, setClaimed] = useState(false);
 
   const achievements = [
-    { title: "Top Performer", icon: "emoji_events", desc: "Rank in the top 5% of active classrooms", exp: "+500 XP", unlocked: true },
-    { title: "Elite Streak", icon: "local_fire_department", desc: "Maintain a 14-day consistency streak", exp: "+1,000 XP", unlocked: true },
-    { title: "Code Warrior", icon: "code", desc: "Complete 10 hands-on code labs successfully", exp: "+800 XP", unlocked: true },
-    { title: "Quantum Sage", icon: "auto_awesome", desc: "Achieve 100% accuracy in quantum physics quiz", exp: "+1,200 XP", unlocked: false },
-    { title: "Logic Master", icon: "psychology", desc: "Solve 5 consecutive algorithms under 10 minutes", exp: "+750 XP", unlocked: false }
+    { title: "Top Performer", icon: "emoji_events", desc: "Rank in the top 5% of active classrooms", exp: "+500 VedaXP", unlocked: true },
+    { title: "Elite Streak", icon: "local_fire_department", desc: "Maintain a 14-day consistency streak", exp: "+1,000 VedaXP", unlocked: true },
+    { title: "Code Warrior", icon: "code", desc: "Complete 10 hands-on code labs successfully", exp: "+800 VedaXP", unlocked: true },
+    { title: "Quantum Sage", icon: "auto_awesome", desc: "Achieve 100% accuracy in quantum physics quiz", exp: "+1,200 VedaXP", unlocked: false },
+    { title: "Logic Master", icon: "psychology", desc: "Solve 5 consecutive algorithms under 10 minutes", exp: "+750 VedaXP", unlocked: false }
   ];
 
   return (
@@ -45,7 +45,7 @@ export default function StudentGamification() {
         <div className="col-span-12 lg:col-span-4 space-y-8">
           <div className="light-card rounded-[2.5rem] bg-white border border-outline-variant/20 p-8 shadow-md flex flex-col justify-between min-h-[180px]">
             <div>
-              <p className="text-[10px] text-on-surface-variant uppercase font-extrabold tracking-widest opacity-60">Total XP points</p>
+              <p className="text-[10px] text-on-surface-variant uppercase font-extrabold tracking-widest opacity-60">Total VedaXP</p>
               <h3 className="text-4xl sm:text-5xl font-extrabold text-primary mt-2 font-mono">12,450</h3>
             </div>
             <div className="mt-4 flex justify-between items-center text-xs font-bold text-on-surface-variant">
@@ -78,7 +78,7 @@ export default function StudentGamification() {
                 <h3 className="font-headline text-xl sm:text-2xl font-extrabold text-on-surface">Double Slit Logic Challenge</h3>
               </div>
               <span className="px-4 py-1.5 rounded-full bg-secondary/15 text-secondary text-[11px] font-extrabold uppercase tracking-wide">
-                150 XP Reward
+                150 VedaXP Reward
               </span>
             </div>
 
@@ -111,7 +111,7 @@ export default function StudentGamification() {
                       : "bg-primary hover:bg-primary/95 text-on-primary shadow-lg shadow-primary/10"
                   }`}
                 >
-                  {claimed ? "Reward Claimed" : "Claim XP Reward"}
+                  {claimed ? "Reward Claimed" : "Claim VedaXP Reward"}
                 </button>
               </div>
             </div>

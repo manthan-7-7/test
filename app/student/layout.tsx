@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function StudentLayout({
   children,
@@ -31,14 +32,23 @@ export default function StudentLayout({
       {/* Sidebar Component - Desktop */}
       <aside className="fixed left-8 top-8 bottom-8 w-[300px] rounded-[2rem] bg-white border border-surface-container-high shadow-2xl shadow-primary/5 flex flex-col py-10 z-50 hidden xl:flex">
         <div className="px-10 py-4 mb-8 flex flex-col gap-6">
-          <div>
-            <h1 className="text-3xl font-extrabold text-primary tracking-tight brand-glow">
-              Vedaleo
-            </h1>
-            <p className="text-xs text-on-surface-variant/60 font-semibold uppercase tracking-wider mt-1">
-              Elite Scholar Portal
-            </p>
-          </div>
+          <Link href="/student/dashboard" className="flex items-center gap-3.5 group cursor-pointer text-decoration-none">
+            <div className="p-2 bg-white rounded-2xl shadow-md border border-slate-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+              <img
+                src="/logo.jpg"
+                alt="Vedaleo Logo"
+                className="w-10 h-10 object-contain rounded-xl"
+              />
+            </div>
+            <div>
+              <h1 className="text-2xl font-extrabold text-primary tracking-tight brand-glow leading-none group-hover:text-primary/80 transition-colors">
+                Vedaleo
+              </h1>
+              <p className="text-[9px] text-on-surface-variant/60 font-bold uppercase tracking-wider mt-1.5">
+                Scholar Portal
+              </p>
+            </div>
+          </Link>
 
           {/* Mini profile widget */}
           <div className="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/20">
@@ -116,11 +126,19 @@ export default function StudentLayout({
         {/* Top Header */}
         <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl h-24 flex justify-between items-center px-6 md:px-12 max-w-[1540px] mx-auto w-full border-b border-surface-container-high/40">
           {/* Logo visible on Mobile/Tablet */}
-          <div className="flex items-center gap-3 xl:hidden">
-            <span className="text-2xl font-extrabold text-primary brand-glow">
+          {/* Logo visible on Mobile/Tablet */}
+          <Link href="/student/dashboard" className="flex items-center gap-3 xl:hidden cursor-pointer group text-decoration-none">
+            <div className="p-1 bg-white rounded-xl shadow border border-slate-100 flex items-center justify-center shrink-0">
+              <img
+                src="/logo.jpg"
+                alt="Vedaleo Logo"
+                className="w-8 h-8 object-contain rounded-lg"
+              />
+            </div>
+            <span className="text-xl font-extrabold text-primary brand-glow">
               Vedaleo
             </span>
-          </div>
+          </Link>
 
           {/* Search Bar - hidden on small mobile */}
           <div className="hidden sm:flex items-center gap-8 w-full max-w-lg">
@@ -154,6 +172,8 @@ export default function StudentLayout({
               <span className="material-symbols-outlined text-[24px]">notifications</span>
               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
             </button>
+ 
+            <ThemeToggle />
 
             {/* Profile Pic */}
             <div

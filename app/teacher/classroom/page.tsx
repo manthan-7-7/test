@@ -25,10 +25,17 @@ function TeacherClassroomContent() {
     const stored = localStorage.getItem("scheduledClasses");
     if (stored) {
       const classesList = JSON.parse(stored);
-      const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
-      const idx = parseInt(classId);
-      if (!isNaN(idx) && userClasses[idx]) {
-        setClassTitle(userClasses[idx].title);
+      const foundClass = classesList.find((cls: any) => cls.id === classId);
+      if (foundClass) {
+        setClassTitle(foundClass.title);
+      } else {
+        const userClasses = classesList.filter((cls: any) => cls.isUserScheduled);
+        const idx = parseInt(classId);
+        if (!isNaN(idx) && userClasses[idx]) {
+          setClassTitle(userClasses[idx].title);
+        } else if (!isNaN(idx) && classesList[idx]) {
+          setClassTitle(classesList[idx].title);
+        }
       }
     }
 

@@ -168,7 +168,7 @@ export default function StudentDashboard() {
                     All caught up! No active live classes right now
                   </h2>
                   <p className="text-on-surface-variant max-w-xl text-sm sm:text-base opacity-80 leading-relaxed font-semibold">
-                    Your teacher hasn&apos;t scheduled any live sessions at the moment. Keep working on your modules in the active learning path to boost your weekly XP!
+                    Your teacher hasn't scheduled any live sessions at the moment. Keep working on your modules in the active learning path to boost your weekly VedaXP!
                   </p>
                 </div>
                 
@@ -195,11 +195,11 @@ export default function StudentDashboard() {
           )}
         </div>
 
-        {/* XP Progress Card */}
+        {/* VedaXP Progress Card */}
         <div className="col-span-12 xl:col-span-4">
           <div className="light-card rounded-[2.5rem] p-8 sm:p-10 h-full flex flex-col justify-between bg-white border border-outline-variant/20 shadow-lg shadow-slate-100/50">
             <div className="flex items-center justify-between mb-8">
-              <h3 className="font-headline text-[18px] font-bold text-on-surface">XP Mastery</h3>
+              <h3 className="font-headline text-[18px] font-bold text-on-surface">VedaXP Mastery</h3>
               <span className="px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-[11px] font-extrabold uppercase tracking-wide">
                 +450 Today
               </span>
@@ -242,7 +242,7 @@ export default function StudentDashboard() {
             <div className="mt-8 space-y-3">
               <div className="flex justify-between text-xs font-bold">
                 <span className="text-on-surface-variant">Weekly Goal</span>
-                <span className="text-primary">12,400 / 15,000 XP</span>
+                <span className="text-primary">12,400 / 15,000 VedaXP</span>
               </div>
               <div className="h-2.5 w-full bg-surface-container rounded-full overflow-hidden">
                 <div className="h-full bg-primary rounded-full w-[82%]"></div>
@@ -392,9 +392,9 @@ export default function StudentDashboard() {
                   </span>
                 </div>
                 <p className="font-bold text-on-surface text-sm">Sarah J.</p>
-                <p className="text-secondary font-mono font-bold text-xs mt-0.5">42.8k XP</p>
+                <p className="text-secondary font-mono font-bold text-xs mt-0.5">42.8k VedaXP</p>
               </div>
-
+ 
               {/* Leader Rank 2 - Current User */}
               <div className="p-6 rounded-[2rem] bg-primary/[0.02] border-2 border-primary/20 flex flex-col items-center text-center shadow-lg relative z-10">
                 <div className="relative mb-4">
@@ -408,9 +408,9 @@ export default function StudentDashboard() {
                   </span>
                 </div>
                 <p className="font-bold text-on-surface text-sm">You</p>
-                <p className="text-primary font-mono font-bold text-xs mt-0.5">41.2k XP</p>
+                <p className="text-primary font-mono font-bold text-xs mt-0.5">41.2k VedaXP</p>
               </div>
-
+ 
               {/* Leader Rank 3 */}
               <div className="p-6 rounded-[2rem] bg-surface-container-low border border-outline-variant/10 flex flex-col items-center text-center transition-all hover:bg-white hover:shadow-xl hover:shadow-black/5">
                 <div className="relative mb-4">
@@ -424,7 +424,7 @@ export default function StudentDashboard() {
                   </span>
                 </div>
                 <p className="font-bold text-on-surface text-sm">Mike T.</p>
-                <p className="text-on-surface-variant font-mono font-bold text-xs mt-0.5">39.5k XP</p>
+                <p className="text-on-surface-variant font-mono font-bold text-xs mt-0.5">39.5k VedaXP</p>
               </div>
             </div>
           </div>
@@ -447,7 +447,7 @@ export default function StudentDashboard() {
                 Neural Link Calibration
               </h4>
               <p className="text-on-surface-variant text-[13px] leading-relaxed opacity-70">
-                Complete a 15-minute focused lab session without leaving the active window for extra XP rewards.
+                Complete a 15-minute focused lab session without leaving the active window for extra VedaXP rewards.
               </p>
             </div>
             

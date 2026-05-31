@@ -363,3 +363,171 @@ textarea {
 .teacher-theme .aura-glow {
   box-shadow: 0 0 40px 10px rgba(0, 139, 229, 0.15);
 }
+
+/* ========================================================== */
+/* DARK MODE OVERRIDES & SYSTEM-WIDE SUPPORT */
+/* ========================================================== */
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Global Dark theme overrides */
+.dark,
+.dark .admin-theme,
+.dark .student-theme,
+.dark .teacher-theme {
+  --background: #090d16;
+  --on-background: #f8fafc;
+  
+  --surface: #0f172a;
+  --on-surface: #f8fafc;
+  --surface-dim: #090d16;
+  --surface-bright: #1e293b;
+  --surface-variant: #1e293b;
+  --on-surface-variant: #94a3b8;
+  
+  --surface-container-lowest: #090d16;
+  --surface-container-low: #0f172a;
+  --surface-container: #1e293b;
+  --surface-container-high: #334155;
+  --surface-container-highest: #475569;
+  
+  --outline: #334155;
+  --outline-variant: #1e293b;
+  
+  --secondary-container: #1e293b;
+  --on-secondary-container: #bae6fd;
+}
+
+/* Background Gradients under Dark Mode */
+.dark.admin-theme,
+.dark .admin-theme {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(0, 139, 229, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(0, 139, 229, 0.12) 0px, transparent 50%);
+  background-color: #090d16;
+}
+
+.dark.student-theme,
+.dark .student-theme {
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(0, 139, 229, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(0, 139, 229, 0.08) 0%, transparent 40%);
+  background-color: #090d16;
+}
+
+.dark.teacher-theme,
+.dark .teacher-theme {
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(0, 139, 229, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(0, 139, 229, 0.1) 0%, transparent 40%);
+  background-color: #090d16;
+}
+
+/* Sidebar and Header component overrides in Dark Mode */
+.dark aside,
+.dark header,
+.dark nav {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+}
+
+.dark aside h1,
+.dark aside p,
+.dark header span,
+.dark header p {
+  color: #f8fafc !important;
+}
+
+/* Card & Bento Grid specific dark mode custom styling */
+.dark .glass-card,
+.dark .light-card,
+.dark .active-light-card {
+  background-color: rgba(15, 23, 42, 0.75) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 40px 40px rgba(0, 0, 0, 0.25) !important;
+}
+
+.dark .glass-card:hover,
+.dark .light-card:hover {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .active-light-card {
+  border-color: rgba(0, 139, 229, 0.4) !important;
+  box-shadow: 0 40px 40px rgba(0, 139, 229, 0.06) !important;
+}
+
+/* Forms, textareas, calendars and standard inputs */
+.dark input, 
+.dark select, 
+.dark textarea {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f8fafc !important;
+}
+
+.dark input:focus, 
+.dark select:focus, 
+.dark textarea:focus {
+  border-color: #008be5 !important;
+  background-color: #0f172a !important;
+}
+
+/* Mini profile details widget */
+.dark div.bg-surface-container-low,
+.dark div.bg-slate-50 {
+  background-color: rgba(30, 41, 59, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Daily quest bento helper and dialog lists */
+.dark div.bg-surface-container,
+.dark div.border-slate-100 {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark div.bg-white {
+  background-color: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.dark p.text-slate-500,
+.dark p.text-on-surface-variant {
+  color: #94a3b8 !important;
+}
+
+.dark span.text-slate-500,
+.dark span.text-on-surface-variant {
+  color: #94a3b8 !important;
+}
+
+.dark h3.text-on-surface,
+.dark h2.text-on-surface,
+.dark h1.text-on-surface,
+.dark span.text-on-surface {
+  color: #f8fafc !important;
+}
+
+.dark h4.text-on-surface,
+.dark p.text-on-surface {
+  color: #f8fafc !important;
+}
+
+.dark button.bg-white,
+.dark a.bg-white {
+  background-color: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+}
+
+/* Theme Switching Smooth Transition animation */
+.admin-theme, .student-theme, .teacher-theme,
+.admin-theme *, .student-theme *, .teacher-theme * {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}

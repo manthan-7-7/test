@@ -21,9 +21,14 @@ function StudentClassroomContent() {
     const stored = localStorage.getItem("scheduledClasses");
     if (stored) {
       const classesList = JSON.parse(stored);
-      const idx = parseInt(classId);
-      if (!isNaN(idx) && classesList[idx]) {
-        setClassTitle(classesList[idx].title);
+      const foundClass = classesList.find((cls: any) => cls.id === classId);
+      if (foundClass) {
+        setClassTitle(foundClass.title);
+      } else {
+        const idx = parseInt(classId);
+        if (!isNaN(idx) && classesList[idx]) {
+          setClassTitle(classesList[idx].title);
+        }
       }
     }
   }, [classId]);

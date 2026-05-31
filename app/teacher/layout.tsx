@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function TeacherLayout({
   children,
@@ -19,7 +20,6 @@ export default function TeacherLayout({
 
   const navItems = [
     { name: "Dashboard", href: "/teacher", icon: "dashboard" },
-    { name: "Interactive Whiteboard", href: "/teacher/whiteboard", icon: "gesture" },
     { name: "Live Class Scheduler", href: "/teacher/schedule-class", icon: "schedule" },
     { name: "AI Diagnostics", href: "/teacher/ai-diagnostics", icon: "troubleshoot" },
     { name: "Classes Calendar", href: "/teacher/calendar", icon: "calendar_month" },
@@ -35,14 +35,23 @@ export default function TeacherLayout({
     <div className="teacher-theme min-h-screen bg-background text-on-surface">
       {/* Sidebar Component - Desktop */}
       <aside className="fixed left-8 top-8 bottom-8 w-[280px] rounded-[2rem] bg-white border border-outline-variant/30 shadow-[40px_0_40px_rgba(70,72,212,0.02)] flex flex-col py-10 z-50 hidden lg:flex">
-        <div className="px-8 py-4 mb-6">
-          <h1 className="text-3xl font-extrabold text-primary tracking-tight font-headline">
-            Vedaleo
-          </h1>
-          <p className="text-xs font-semibold uppercase tracking-wider text-secondary mt-1">
-            Teacher Console
-          </p>
-        </div>
+        <Link href="/teacher" className="px-8 py-4 mb-6 flex items-center gap-3.5 group cursor-pointer text-decoration-none">
+          <div className="p-2 bg-white rounded-2xl shadow-md border border-slate-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+            <img
+              src="/logo.jpg"
+              alt="Vedaleo Logo"
+              className="w-9 h-9 object-contain rounded-xl"
+            />
+          </div>
+          <div>
+            <h1 className="text-2xl font-extrabold text-primary tracking-tight font-headline leading-none group-hover:text-primary/80 transition-colors">
+              Vedaleo
+            </h1>
+            <p className="text-[9px] font-bold uppercase tracking-wider text-secondary mt-1.5">
+              Teacher Console
+            </p>
+          </div>
+        </Link>
 
         {/* Navigation list */}
         <nav className="flex-grow overflow-y-auto px-4 space-y-1.5 scrollbar-thin">
@@ -101,11 +110,18 @@ export default function TeacherLayout({
         {/* Top Header */}
         <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl h-24 flex justify-between items-center px-6 md:px-12 w-full border-b border-outline-variant/20">
           {/* Logo visible on Mobile/Tablet */}
-          <div className="flex items-center gap-3 lg:hidden">
-            <span className="text-2xl font-extrabold text-primary tracking-tight">
+          <Link href="/teacher" className="flex items-center gap-3 lg:hidden cursor-pointer group text-decoration-none">
+            <div className="p-1 bg-white rounded-xl shadow border border-slate-100 flex items-center justify-center shrink-0">
+              <img
+                src="/logo.jpg"
+                alt="Vedaleo Logo"
+                className="w-8 h-8 object-contain rounded-lg"
+              />
+            </div>
+            <span className="text-xl font-extrabold text-primary tracking-tight">
               Vedaleo
             </span>
-          </div>
+          </Link>
 
           {/* Search bar - hidden on mobile */}
           <div className="hidden sm:flex items-center bg-surface-container/50 px-4 py-2.5 rounded-full w-96 border border-outline-variant/10 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
@@ -129,6 +145,8 @@ export default function TeacherLayout({
               <span className="material-symbols-outlined text-[24px]">notifications</span>
               <span className="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
             </button>
+ 
+            <ThemeToggle />
 
             {/* Profile trigger */}
             <div

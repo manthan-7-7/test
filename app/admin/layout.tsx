@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function AdminLayout({
   children,
@@ -34,14 +35,23 @@ export default function AdminLayout({
     <div className="admin-theme min-h-screen bg-background text-on-surface">
       {/* Sidebar Component - Desktop */}
       <aside className="h-screen w-64 fixed left-0 top-0 border-r border-white/40 shadow-[40px_0_40px_rgba(77,68,227,0.04)] bg-white/70 backdrop-blur-xl z-50 flex flex-col py-8 hidden lg:flex">
-        <div className="px-6 mb-10">
-          <h1 className="font-headline text-2xl font-bold text-primary leading-none">
-            Vedaleo LMS
-          </h1>
-          <p className="font-label-md text-xs text-on-surface-variant opacity-70 mt-1">
-            Admin Console
-          </p>
-        </div>
+        <Link href="/admin" className="flex items-center gap-3 px-6 mb-10 group cursor-pointer text-decoration-none">
+          <div className="p-1.5 bg-white rounded-xl shadow-md border border-slate-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+            <img
+              src="/logo.jpg"
+              alt="Vedaleo Logo"
+              className="w-8 h-8 object-contain rounded-md"
+            />
+          </div>
+          <div>
+            <h1 className="font-headline text-xl font-bold text-primary leading-none group-hover:text-primary/80 transition-colors">
+              Vedaleo
+            </h1>
+            <p className="font-label-md text-[10px] text-on-surface-variant opacity-70 mt-1 uppercase font-semibold tracking-wider">
+              Admin Console
+            </p>
+          </div>
+        </Link>
 
         {/* Dynamic Sidebar Links */}
         <nav className="flex-1 space-y-1 overflow-y-auto scrollbar-none px-2">
@@ -86,11 +96,18 @@ export default function AdminLayout({
         {/* Top Header */}
         <header className="sticky top-0 z-40 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.02)] h-20 flex justify-between items-center px-6 md:px-8">
           {/* Logo visible on Mobile/Tablet */}
-          <div className="flex items-center gap-3 lg:hidden">
-            <span className="text-xl font-bold text-primary font-headline">
+          <Link href="/admin" className="flex items-center gap-2.5 lg:hidden cursor-pointer group text-decoration-none">
+            <div className="p-1 bg-white rounded-lg shadow border border-slate-100 flex items-center justify-center shrink-0">
+              <img
+                src="/logo.jpg"
+                alt="Vedaleo Logo"
+                className="w-6 h-6 object-contain rounded"
+              />
+            </div>
+            <span className="text-lg font-bold text-primary font-headline">
               Vedaleo Admin
             </span>
-          </div>
+          </Link>
 
           {/* Search bar */}
           <div className="hidden sm:flex items-center bg-surface-container/50 px-4 py-2 rounded-full w-96 border border-outline-variant/10 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
@@ -109,9 +126,7 @@ export default function AdminLayout({
             <button className="p-2 hover:bg-surface-container-highest/50 rounded-full transition-all text-on-surface-variant">
               <span className="material-symbols-outlined text-[20px]">notifications</span>
             </button>
-            <button className="p-2 hover:bg-surface-container-highest/50 rounded-full transition-all text-on-surface-variant">
-              <span className="material-symbols-outlined text-[20px]">dark_mode</span>
-            </button>
+            <ThemeToggle />
 
             <div className="h-8 w-px bg-outline-variant/30 mx-2 hidden sm:block"></div>
 

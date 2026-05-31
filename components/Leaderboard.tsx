@@ -6,9 +6,9 @@ export default function Leaderboard() {
       </h2>
 
       <div className="space-y-4">
-        <div>🥇 Sarah - 42000 XP</div>
-        <div>🥈 Alex - 39000 XP</div>
-        <div>🥉 David - 37000 XP</div>
+        <div>🥇 Sarah - 42000 VedaXP</div>
+        <div>🥈 Alex - 39000 VedaXP</div>
+        <div>🥉 David - 37000 VedaXP</div>
       </div>
     </div>
   );

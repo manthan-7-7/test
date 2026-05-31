@@ -2,7 +2,7 @@ export default function XPCard() {
   return (
     <div className="bg-white rounded-3xl p-6 border shadow-sm">
       <h2 className="font-bold text-xl">
-        XP Mastery
+        VedaXP Mastery
       </h2>
 
       <div className="mt-6 text-center">
