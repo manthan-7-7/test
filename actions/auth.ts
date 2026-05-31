@@ -321,3 +321,24 @@ export async function getTeachers() {
     return { error: err.message || "Failed to fetch teachers" };
   }
 }
+
+// ============================
+// GET ALL STUDENTS
+// ============================
+
+export async function getStudents() {
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("role", "student")
+      .order("full_name", { ascending: true });
+
+    if (error) {
+      return { error: error.message };
+    }
+    return { data };
+  } catch (err: any) {
+    return { error: err.message || "Failed to fetch students" };
+  }
+}

@@ -7,9 +7,9 @@ export default function TeacherDashboard() {
   const router = useRouter();
 
   const statistics = [
-    { title: "Total Undergraduates", count: "56", tag: "All Portals Active", icon: "groups", color: "text-primary bg-primary/10" },
-    { title: "Assignments Issued", count: "14", tag: "4 Pending Evaluation", icon: "assignment", color: "text-secondary bg-secondary/10" },
-    { title: "Active Classes", count: "6", tag: "Term 1 Syllabi Complete", icon: "menu_book", color: "text-tertiary bg-tertiary-container/20" }
+    { title: "Total Undergraduates", count: "56", tag: "All Portals Active", icon: "groups", color: "text-primary bg-primary/10", tagColor: "bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/30" },
+    { title: "Assignments Issued", count: "14", tag: "4 Pending Evaluation", icon: "assignment", color: "text-secondary bg-secondary/10", tagColor: "bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/30" },
+    { title: "Active Classes", count: "6", tag: "Term 1 Syllabi Complete", icon: "menu_book", color: "text-tertiary bg-tertiary-container/20", tagColor: "bg-sky-50 text-sky-700 border-sky-100 dark:bg-sky-950/20 dark:text-sky-400 dark:border-sky-900/30" }
   ];
 
   const [recentClasses, setRecentClasses] = useState<any[]>([]);
@@ -214,7 +214,7 @@ export default function TeacherDashboard() {
               <p className="text-3xl font-extrabold text-on-surface mt-1 font-mono">
                 {stat.count}
               </p>
-              <span className="text-[10px] font-bold text-on-surface-variant/80 bg-slate-50 px-2.5 py-1 rounded-md mt-2 inline-block border border-slate-100 dark:bg-slate-800 dark:border-slate-700">
+              <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md mt-2 inline-block border ${stat.tagColor}`}>
                 {stat.tag}
               </span>
             </div>
@@ -260,11 +260,13 @@ export default function TeacherDashboard() {
                     </div>
                     
                     <div className="flex items-center gap-4">
-                      <span className="text-[11px] font-bold text-on-surface-variant bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1 rounded-md border border-slate-100 dark:border-slate-800">
+                      <span className="text-[11px] font-bold text-primary bg-primary/5 px-2.5 py-1 rounded-md border border-primary/10 dark:bg-primary-fixed/10 dark:text-primary-fixed-dim dark:border-primary-fixed/20">
                         {cls.students}
                       </span>
                       <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${
-                        cls.status === "Active Now" ? "bg-[#10b981]/15 text-[#047857]" : "bg-slate-100 dark:bg-slate-800 text-slate-400"
+                        cls.status === "Active Now" 
+                          ? "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400" 
+                          : "bg-slate-100 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400"
                       }`}>
                         {cls.status}
                       </span>
