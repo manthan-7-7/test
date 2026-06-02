@@ -47,6 +47,7 @@ export default function AdminLayout({
 
   const navItems = [
     { name: "Executive Overview", href: "/admin", icon: "dashboard" },
+    { name: "Course Management", href: "/admin/courses", icon: "menu_book" },
     { name: "Teacher Management", href: "/admin/teacher-management", icon: "person_celebrate" },
     { name: "Student Data", href: "/admin/student-management", icon: "group" },
     { name: "Teacher Performance", href: "/admin/teacher-performance", icon: "analytics" },

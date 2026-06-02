@@ -56,6 +56,7 @@ export default function StudentLayout({
     { name: "Live Classes", href: "/student/live-classes", icon: "video_camera_front" },
     { name: "Gamified Zone", href: "/student/gamification", icon: "sports_esports" },
     { name: "Learning Path", href: "/student/learning-path", icon: "route" },
+    { name: "Support Center", href: "/student/support", icon: "contact_support" },
     { name: "Settings", href: "/student/settings", icon: "settings" },
   ];
 
