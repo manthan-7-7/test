@@ -53,6 +53,7 @@ export default function TeacherLayout({
   const navItems = [
     { name: "Dashboard", href: "/teacher", icon: "dashboard" },
     { name: "Live Class Scheduler", href: "/teacher/schedule-class", icon: "schedule" },
+    { name: "Meeting & Whiteboard", href: "/teacher/meeting", icon: "co_present" },
     { name: "AI Diagnostics", href: "/teacher/ai-diagnostics", icon: "troubleshoot" },
     { name: "Classes Calendar", href: "/teacher/calendar", icon: "calendar_month" },
     { name: "Assignments & Quizzes", href: "/teacher/assignments", icon: "assignment" },
@@ -62,6 +63,16 @@ export default function TeacherLayout({
     { name: "Support Center", href: "/teacher/support", icon: "contact_support" },
     { name: "Settings", href: "/teacher/settings", icon: "settings" },
   ];
+
+  const isRoomPage = pathname.includes("/meeting/room");
+
+  if (isRoomPage && authorized) {
+    return (
+      <div className="teacher-theme min-h-screen bg-background text-on-surface">
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="teacher-theme min-h-screen bg-background text-on-surface">
