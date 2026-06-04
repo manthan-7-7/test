@@ -202,7 +202,7 @@ export default function StudentCourses() {
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  router.push("/student/gamification");
+                  router.push("/student/dashboard#gamification");
                 }}
                 className="bg-white text-primary px-8 py-3.5 rounded-full font-bold text-xs hover:scale-105 active:scale-95 shadow-lg shadow-black/10 transition-all duration-300 cursor-pointer"
               >

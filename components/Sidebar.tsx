@@ -7,7 +7,6 @@ import { useRouter, usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   BookOpen,
-  Trophy,
   Video,
   LogOut,
   HelpCircle,
@@ -37,11 +36,6 @@ export default function Sidebar() {
       name: "Live Classes",
       icon: Video,
       href: "/student/live-classes",
-    },
-    {
-      name: "Gamification",
-      icon: Trophy,
-      href: "/student/gamification",
     },
   ];
 

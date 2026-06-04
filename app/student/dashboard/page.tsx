@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import StudentGamificationSection from "@/components/StudentGamificationSection";
 
 export default function StudentDashboard() {
   const router = useRouter();
@@ -69,10 +70,38 @@ export default function StudentDashboard() {
     };
   }, []);
 
+  useEffect(() => {
+    const scrollToGamification = () => {
+      if (window.location.hash !== "#gamification") {
+        return;
+      }
+
+      window.requestAnimationFrame(() => {
+        document.getElementById("gamification")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    };
+
+    scrollToGamification();
+    window.addEventListener("hashchange", scrollToGamification);
+
+    return () => window.removeEventListener("hashchange", scrollToGamification);
+  }, []);
+
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${mins}:${secs.toString().padStart(2, "0")}`;
+  };
+
+  const openGamificationHub = () => {
+    window.history.replaceState(null, "", "/student/dashboard#gamification");
+    document.getElementById("gamification")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -371,10 +400,10 @@ export default function StudentDashboard() {
                 <span>Leaderboard Standings</span>
               </h3>
               <button
-                onClick={() => router.push("/student/gamification")}
+                onClick={openGamificationHub}
                 className="text-primary font-bold text-xs hover:underline px-4 py-2 bg-primary/5 rounded-full transition-colors self-start"
               >
-                View Global Ranks
+                Open Rewards Hub
               </button>
             </div>
             
@@ -464,110 +493,7 @@ export default function StudentDashboard() {
         </div>
       </div>
 
-      {/* Recommended Content Catalog */}
-      <section className="space-y-8 pt-4">
-        <div className="flex items-center justify-between">
-          <h3 className="font-headline text-2xl text-on-surface font-extrabold tracking-tight">
-            Recommended for You
-          </h3>
-          <button
-            onClick={() => router.push("/student/courses")}
-            className="text-primary font-bold text-xs hover:underline px-5 py-2.5 bg-primary/5 rounded-full transition-all"
-          >
-            Explore Library
-          </button>
-        </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
-          {/* Module Card 1 */}
-          <div
-            onClick={() => router.push("/student/subjects")}
-            className="light-card rounded-[2rem] overflow-hidden cursor-pointer group flex flex-col bg-white border border-slate-100"
-          >
-            <div className="h-44 overflow-hidden relative">
-              <img
-                alt="Neural networks"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMheEhr2lkYnKUr3h9wYaKy1jSrwW1VeaK2Hpzx0Eowq0op1MxlZwsD7ivNXhLzXEjcXqbAT-tNhWK7D1RMBgyavW5Uk-ybibpuwqqmDkmvOLqjvLzqda6dTNn4rTrbsicav4ic0whBTjLBJbPAe7-vvBP8MycJo2-lcXyctRntgT2jwSDo-owhgCBTNMMITBr9xecxnzbwwiMqlQnpBULXhu5L1ALaM7-jZHP5MXCiHCUYgrHNmk_bNqAghbafYLHg3YtD5w_bCQ"
-              />
-            </div>
-            <div className="p-6 space-y-2 flex-grow flex flex-col justify-between">
-              <p className="text-[10px] font-bold text-secondary uppercase tracking-widest opacity-70">
-                Data Science
-              </p>
-              <h5 className="font-headline text-sm font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
-                Visualizing Global Neural Networks
-              </h5>
-            </div>
-          </div>
-
-          {/* Module Card 2 */}
-          <div
-            onClick={() => router.push("/student/subjects")}
-            className="light-card rounded-[2rem] overflow-hidden cursor-pointer group flex flex-col bg-white border border-slate-100"
-          >
-            <div className="h-44 overflow-hidden relative">
-              <img
-                alt="Nuclear basics"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVSMSuohYBAMy2AR7ASH7PHXfCcJHYqX3GsROxzbAY2cLTRJzhNYoYVAnLbZeCA4pcRWpAbO6Qa_sb-erKKPpwxv0km626kkHHMDTiaOYkQOgAEXAdBZ2Huvu-zIsDjfKOjbxUJqyUOWTpe4EkF3ccl8pZsvnsK1MBBnfQvHop5WwgHenDZNm0uQt4j__nsIdIfwxfOwr39lMa7iqNKGgIA2WJpIKaktHDwlZemYxlteTrGhrBS7XiUh7GZXRqoGvDA1IcEYiXdrM"
-              />
-            </div>
-            <div className="p-6 space-y-2 flex-grow flex flex-col justify-between">
-              <p className="text-[10px] font-bold text-primary uppercase tracking-widest opacity-70">
-                Engineering
-              </p>
-              <h5 className="font-headline text-sm font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
-                Fusion Reactor Core Basics
-              </h5>
-            </div>
-          </div>
-
-          {/* Module Card 3 */}
-          <div
-            onClick={() => router.push("/student/subjects")}
-            className="light-card rounded-[2rem] overflow-hidden cursor-pointer group flex flex-col bg-white border border-slate-100"
-          >
-            <div className="h-44 overflow-hidden relative">
-              <img
-                alt="Algorithmic trades"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5pR59Y5MciJ2PsgHDvSxVFU8k4_6ieOD1pBLkwOQrv4F6grdjagr7M1_qIW4pvPpfHifQ6ExElzueLwRpTzczZyd1rD2-KbO0h5UtpGgt-COy_Huw0vQF4QXLB-jTg15qlxqBlUjR2rBY-GGXBnrft5EVO7FJs89ndxKCftASwGe1kSyVuoOjnFgzTILt6wFDfBDmIevVPQ5MWo6lx1nCXnnU6rsAbVCQvr0yAS0b6_yTBHOnHvwn1fcTrSx85g4gjLe2dzqb4zE"
-              />
-            </div>
-            <div className="p-6 space-y-2 flex-grow flex flex-col justify-between">
-              <p className="text-[10px] font-bold text-secondary uppercase tracking-widest opacity-70">
-                Economics
-              </p>
-              <h5 className="font-headline text-sm font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
-                Algorithmic Trade Models
-              </h5>
-            </div>
-          </div>
-
-          {/* Module Card 4 */}
-          <div
-            onClick={() => router.push("/student/subjects")}
-            className="light-card rounded-[2rem] overflow-hidden cursor-pointer group flex flex-col bg-white border border-slate-100"
-          >
-            <div className="h-44 overflow-hidden relative">
-              <img
-                alt="RISC-V architectures"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhi-RKNHkOhzStMKz5tTEQ0Q0_PUafRbIP5wc6WaE1ON3zI3J5Tr2OSVH0P77BmIv7rG-Vej1c7LOZR3XFKTz7WhozBKnGgW5elgqyAYq3bHQfIgPvmL2AFBQX3tDxafCsXZQCtGZYq3LqOdOcaykXVRiCQhHA27Pfga3GacevjVp_TFsynSjYR8fGMX31JLgyQu8OHuXdolW-StPHQy9vzMbRZLotIIiQd53y8-proyR9mnZt6tku16f-QDO2f0Dbn5g2ZriMx8s"
-              />
-            </div>
-            <div className="p-6 space-y-2 flex-grow flex flex-col justify-between">
-              <p className="text-[10px] font-bold text-primary uppercase tracking-widest opacity-70">
-                Hardware
-              </p>
-              <h5 className="font-headline text-sm font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
-                RISC-V Architecture Deep Dive
-              </h5>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StudentGamificationSection sectionId="gamification" />
     </div>
   );
 }
