@@ -9,6 +9,7 @@ export default function StudentCourses() {
   const [activeCategory, setActiveCategory] = useState("All Courses");
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
 
   const categories = ["All Courses", "Development", "Design", "AI & Data", "Business"];
 
@@ -31,6 +32,50 @@ export default function StudentCourses() {
   const filteredCourses = activeCategory === "All Courses"
     ? courses
     : courses.filter(c => c.category === activeCategory);
+
+  const handleEnroll = (courseId: string, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    
+    const updatedCourses = courses.map((c) => {
+      if (c.id === courseId) {
+        return {
+          ...c,
+          type: "progress" as const,
+          progress: 0
+        };
+      }
+      return c;
+    });
+    
+    setCourses(updatedCourses);
+    localStorage.setItem("vedaleo_courses_v2", JSON.stringify(updatedCourses));
+    setSelectedCourse(null);
+  };
+
+  const handleContinue = (courseId: string, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    router.push(`/student/classroom?classId=${courseId}`);
+  };
+
+  // Get current syllabus and overview for selected modal course
+  const selectedCourseDetails = selectedCourse
+    ? {
+        overview: selectedCourse.overviewText || selectedCourse.description,
+        syllabus: selectedCourse.syllabusModules || [
+          {
+            title: "Module 1: Fundamentals",
+            duration: "Week 1",
+            topics: ["Introduction to " + selectedCourse.title, "Core concepts and principles", "Best practices"],
+            project: "Course Kickoff Challenge"
+          },
+          {
+            title: "Module 2: Advanced Topics",
+            duration: "Week 2",
+            topics: ["Advanced execution", "Scaling and optimization", "Real-world cases"]
+          }
+        ]
+      }
+    : null;
 
   return (
     <div className="space-y-12">
@@ -87,7 +132,7 @@ export default function StudentCourses() {
           {filteredCourses.map((course) => (
             <div
               key={course.id}
-              onClick={() => router.push("/student/subjects")}
+              onClick={() => setSelectedCourse(course)}
               className="glass-card glass-card-hover rounded-[2rem] overflow-hidden flex flex-col transition-all duration-500 group bg-white cursor-pointer"
             >
               <div className="relative h-56 w-full overflow-hidden">
@@ -134,7 +179,10 @@ export default function StudentCourses() {
                       <div className="h-2 w-full bg-surface-container-high rounded-full overflow-hidden mb-2">
                         <div className="h-full bg-gradient-to-r from-primary to-primary-container rounded-full" style={{ width: `${course.progress}%` }}></div>
                       </div>
-                      <button className="w-full bg-white hover:bg-primary text-primary hover:text-on-primary border border-primary/20 py-3.5 rounded-2xl font-bold text-xs transition-all duration-300">
+                      <button 
+                        onClick={(e) => handleContinue(course.id, e)}
+                        className="w-full bg-white hover:bg-primary text-primary hover:text-on-primary border border-primary/20 py-3.5 rounded-2xl font-bold text-xs transition-all duration-300 cursor-pointer"
+                      >
                         Continue Learning
                       </button>
                     </div>
@@ -172,7 +220,13 @@ export default function StudentCourses() {
                           </div>
                         )}
                       </div>
-                      <button className="w-full bg-primary hover:bg-primary/95 text-on-primary py-3.5 rounded-2xl font-bold text-xs shadow-md shadow-primary/10 transition-all duration-300">
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedCourse(course);
+                        }}
+                        className="w-full bg-primary hover:bg-primary/95 text-on-primary py-3.5 rounded-2xl font-bold text-xs shadow-md shadow-primary/10 transition-all duration-300 cursor-pointer"
+                      >
                         Enroll Now
                       </button>
                     </div>
@@ -212,6 +266,163 @@ export default function StudentCourses() {
           </div>
         </div>
       )}
+
+      {/* Course Details Modal */}
+      {selectedCourse && selectedCourseDetails && (
+        <div 
+          onClick={() => setSelectedCourse(null)}
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white w-full max-w-3xl rounded-[2.5rem] shadow-2xl overflow-hidden relative border border-slate-100 flex flex-col max-h-[90vh] my-8 animate-in fade-in duration-300"
+          >
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedCourse(null)}
+              className="absolute top-6 right-6 text-slate-400 hover:text-primary transition-colors cursor-pointer w-10 h-10 rounded-full hover:bg-slate-50 flex items-center justify-center z-10"
+            >
+              <span className="material-symbols-outlined text-[24px]">close</span>
+            </button>
+
+            {/* Header Content */}
+            <div className="p-8 pb-4 pr-16">
+              <div className="flex items-center gap-3 mb-2">
+                <span 
+                  className="material-symbols-outlined text-primary text-[32px]" 
+                  style={{ fontVariationSettings: "'FILL' 1" }}
+                >
+                  {selectedCourse.badgeIcon}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 font-headline leading-tight">
+                  {selectedCourse.title}
+                </h2>
+              </div>
+              
+              {/* Badges/Meta Row */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4">
+                {selectedCourse.duration && (
+                  <div className="flex items-center gap-1.5 text-slate-500 text-xs font-bold">
+                    <span className="material-symbols-outlined text-[18px]">schedule</span>
+                    <span>{selectedCourse.duration}</span>
+                  </div>
+                )}
+                
+                {selectedCourse.level && (
+                  <div className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border ${
+                    selectedCourse.level === "Beginner" 
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-100" 
+                      : selectedCourse.level === "Intermediate" 
+                        ? "bg-amber-50 text-amber-700 border-amber-100" 
+                        : "bg-rose-50 text-rose-700 border-rose-100"
+                  }`}>
+                    <span className="material-symbols-outlined text-[16px] text-current">bolt</span>
+                    <span>{selectedCourse.level}</span>
+                  </div>
+                )}
+
+                {selectedCourse.lessons && (
+                  <div className="flex items-center gap-1.5 text-slate-500 text-xs font-bold">
+                    <span className="material-symbols-outlined text-[18px]">groups</span>
+                    <span>{selectedCourse.lessons}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Modal Body (Scrollable) */}
+            <div className="p-8 pt-4 overflow-y-auto space-y-6 flex-grow">
+              {/* Subject Overview */}
+              <div>
+                <h3 className="border-l-4 border-primary pl-3 text-xs font-extrabold text-slate-800 tracking-wider uppercase mb-3">
+                  Subject Overview
+                </h3>
+                <p className="text-slate-600 text-xs sm:text-sm font-semibold leading-relaxed">
+                  {selectedCourseDetails.overview}
+                </p>
+              </div>
+
+              {/* Syllabus Section */}
+              <div>
+                <h3 className="border-l-4 border-primary pl-3 text-xs font-extrabold text-slate-800 tracking-wider uppercase mb-4">
+                  Sample Customizable Syllabus
+                </h3>
+                
+                <div className="space-y-4">
+                  {selectedCourseDetails.syllabus.map((module, mIdx) => (
+                    <div 
+                      key={mIdx}
+                      className="bg-slate-50/50 border border-slate-100/80 rounded-2xl p-5 relative"
+                    >
+                      <div className="flex justify-between items-center mb-3">
+                        <h4 className="text-sm font-extrabold text-slate-800 font-headline">
+                          {module.title}
+                        </h4>
+                        <span className="px-2.5 py-1 bg-slate-100 text-slate-500 rounded-md text-[10px] font-extrabold uppercase tracking-wide">
+                          {module.duration}
+                        </span>
+                      </div>
+                      
+                      <ul className="space-y-2 mt-3 pl-1">
+                        {module.topics.map((topic, tIdx) => (
+                          <li key={tIdx} className="flex items-start gap-2.5 text-slate-600 text-xs font-semibold leading-relaxed">
+                            <span className="text-primary mt-1.5 text-[8px] shrink-0">•</span>
+                            <span>{topic}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {module.project && (
+                        <div className="mt-4 bg-[#f0f7ff] border border-blue-100/70 rounded-xl p-3.5 flex items-center gap-3">
+                          <span 
+                            className="material-symbols-outlined text-primary text-[20px] shrink-0" 
+                            style={{ fontVariationSettings: "'FILL' 1" }}
+                          >
+                            task_alt
+                          </span>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-[10px] font-extrabold text-primary uppercase tracking-wide">Practical Project</p>
+                            <p className="text-xs font-bold text-slate-700 mt-0.5 truncate">{module.project}</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Sticky Modal Footer */}
+            <div className="p-6 px-8 border-t border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-4 shrink-0">
+              <div className="text-center sm:text-left">
+                <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest">
+                  Flexible Timings
+                </span>
+                <p className="text-sm font-extrabold text-slate-800 mt-0.5">
+                  1:1 Live Sessions
+                </p>
+              </div>
+              
+              {selectedCourse.type === "progress" ? (
+                <button
+                  onClick={(e) => handleContinue(selectedCourse.id, e)}
+                  className="w-full sm:w-auto bg-primary hover:bg-primary/95 text-on-primary px-8 py-3.5 rounded-2xl font-bold text-xs shadow-md shadow-primary/10 transition-all duration-300 cursor-pointer"
+                >
+                  Continue Learning
+                </button>
+              ) : (
+                <button
+                  onClick={(e) => handleEnroll(selectedCourse.id, e)}
+                  className="w-full sm:w-auto bg-primary hover:bg-primary/95 text-on-primary px-8 py-3.5 rounded-2xl font-bold text-xs shadow-md shadow-primary/10 transition-all duration-300 cursor-pointer"
+                >
+                  Enroll Now
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+

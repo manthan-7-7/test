@@ -145,162 +145,107 @@ export default function StudentLiveClasses() {
 
       {/* Classes Bento Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        {filteredClasses.length > 0 ? (
-          filteredClasses.map((cls, idx) => {
-            const isLive = cls.status === "Live Now" || cls.id === "default-1" || cls.date === new Date().toISOString().split("T")[0];
-            return (
-              <article
-                key={cls.id}
-                className={`bg-white rounded-[2rem] p-8 flex flex-col relative group transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 border border-outline-variant/30 border-l-8 ${
-                  isLive ? "border-l-[#10b981] glow-primary" : "border-l-primary"
-                }`}
-              >
-                <div className="flex justify-between items-start mb-8">
-                  {isLive ? (
-                    <div className="flex items-center gap-2.5 px-4 py-1.5 bg-[#ecfdf5] border border-[#10b981]/10 rounded-full text-[#047857] text-[11px] font-extrabold uppercase tracking-wider shrink-0">
-                      <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
-                      Live Now
+        {/* Left Side: Classes List or Empty State */}
+        <div className="xl:col-span-2">
+          {filteredClasses.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {filteredClasses.map((cls, idx) => {
+                const isLive = cls.status === "Live Now" || cls.id === "default-1" || cls.date === new Date().toISOString().split("T")[0];
+                return (
+                  <article
+                    key={cls.id}
+                    className={`bg-white rounded-[2rem] p-8 flex flex-col relative group transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 border border-outline-variant/30 border-l-8 ${
+                      isLive ? "border-l-[#10b981] glow-primary" : "border-l-primary"
+                    }`}
+                  >
+                    <div className="flex justify-between items-start mb-8">
+                      {isLive ? (
+                        <div className="flex items-center gap-2.5 px-4 py-1.5 bg-[#ecfdf5] border border-[#10b981]/10 rounded-full text-[#047857] text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+                          <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+                          Live Now
+                        </div>
+                      ) : (
+                        <div className="px-4 py-1.5 bg-surface-container-low border border-outline-variant/20 rounded-full text-on-surface-variant text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+                          Upcoming
+                        </div>
+                      )}
+                      
+                      {isLive ? (
+                        <div className="text-on-surface-variant text-[11px] font-bold flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg shrink-0">
+                          <span className="material-symbols-outlined text-[16px]">groups</span>
+                          <span>{cls.attendingCount >= 1000 ? `${(cls.attendingCount / 1000).toFixed(1)}k` : cls.attendingCount} attending</span>
+                        </div>
+                      ) : (
+                        <div className="text-primary text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
+                          <span className="material-symbols-outlined text-[16px]">schedule</span>
+                          <span>Starts at {cls.startTime}</span>
+                        </div>
+                      )}
                     </div>
-                  ) : (
-                    <div className="px-4 py-1.5 bg-surface-container-low border border-outline-variant/20 rounded-full text-on-surface-variant text-[11px] font-extrabold uppercase tracking-wider shrink-0">
-                      Upcoming
-                    </div>
-                  )}
-                  
-                  {isLive ? (
-                    <div className="text-on-surface-variant text-[11px] font-bold flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg shrink-0">
-                      <span className="material-symbols-outlined text-[16px]">groups</span>
-                      <span>{cls.attendingCount >= 1000 ? `${(cls.attendingCount / 1000).toFixed(1)}k` : cls.attendingCount} attending</span>
-                    </div>
-                  ) : (
-                    <div className="text-primary text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
-                      <span className="material-symbols-outlined text-[16px]">schedule</span>
-                      <span>Starts at {cls.startTime}</span>
-                    </div>
-                  )}
-                </div>
 
-                <div className="flex-1 mb-8">
-                  <h3 className="font-headline text-lg font-extrabold text-on-surface mb-4 group-hover:text-primary transition-colors leading-snug">
-                    {cls.title}
-                  </h3>
-                  <p className="text-on-surface-variant text-xs sm:text-sm leading-relaxed opacity-90 font-medium">
-                    Cohort Target: {cls.cohort} • Max Attendance Limit: {cls.maxAttendance} scholars. Connect and accelerate your tech &amp; engineering milestones.
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
-                  <div className="flex items-center gap-3">
-                    <img
-                      className="w-12 h-12 rounded-full object-cover border-2 border-primary/10 shadow-sm"
-                      src={cls.instructorAvatar}
-                      alt={cls.instructor}
-                    />
-                    <div>
-                      <p className="text-xs font-extrabold text-on-surface">{cls.instructor}</p>
-                      <p className="text-[10px] text-on-surface-variant/80 font-bold">{cls.instructorTitle}</p>
+                    <div className="flex-1 mb-8">
+                      <h3 className="font-headline text-lg font-extrabold text-on-surface mb-4 group-hover:text-primary transition-colors leading-snug">
+                        {cls.title}
+                      </h3>
+                      <p className="text-on-surface-variant text-xs sm:text-sm leading-relaxed opacity-90 font-medium">
+                        Cohort Target: {cls.cohort} • Max Attendance Limit: {cls.maxAttendance} scholars. Connect and accelerate your tech &amp; engineering milestones.
+                      </p>
                     </div>
-                  </div>
-                  {isLive ? (
-                    <button
-                      onClick={() => router.push(`/student/classroom?classId=${cls.id || idx}`)}
-                      className="w-12 h-12 bg-primary text-on-primary rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center animate-pulse"
-                    >
-                      <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
-                    </button>
-                  ) : (
-                    <button className="px-5 py-2 bg-surface-container-low border border-outline-variant/20 text-on-surface font-extrabold rounded-xl hover:bg-primary/5 hover:text-primary transition-all text-xs">
-                      Notify Me
-                    </button>
-                  )}
-                </div>
-              </article>
-            );
-          })
-        ) : (
-          <div className="bg-white rounded-[2rem] p-8 flex flex-col items-center justify-center text-center border border-outline-variant/30 border-l-8 border-l-primary min-h-[320px] bg-gradient-to-br from-white to-slate-50/10">
-            <div className="w-14 h-14 rounded-full bg-slate-50 border border-outline-variant/20 flex items-center justify-center text-primary shadow-sm mb-6">
-              <span className="material-symbols-outlined text-[28px]">calendar_today</span>
-            </div>
-            <h4 className="font-headline text-base font-extrabold text-on-surface mb-2">No Live Classes Scheduled</h4>
-            <p className="text-on-surface-variant text-xs max-w-xs leading-relaxed opacity-75 font-semibold">
-              Your instructor hasn&apos;t scheduled any live classes for {activeTab.toLowerCase()}. Please check back later!
-            </p>
-          </div>
-        )}
 
-        {/* LIVE WORKSHOP (Static large card for Premium bio-hacking masterclass) */}
-        <article className="bg-white rounded-[2.5rem] p-8 sm:p-10 flex flex-col relative group transition-all duration-700 hover:shadow-2xl border border-outline-variant/30 border-l-8 border-l-secondary glow-primary xl:col-span-2 overflow-hidden bg-gradient-to-br from-white to-slate-50/20">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div className="flex items-center gap-2.5 px-4 py-2 bg-secondary/10 border border-secondary/20 rounded-full text-secondary text-[11px] font-extrabold uppercase tracking-widest shrink-0 self-start">
-              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-              Live Workshop
+                    <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
+                      <div className="flex items-center gap-3">
+                        <img
+                          className="w-12 h-12 rounded-full object-cover border-2 border-primary/10 shadow-sm"
+                          src={cls.instructorAvatar}
+                          alt={cls.instructor}
+                        />
+                        <div>
+                          <p className="text-xs font-extrabold text-on-surface">{cls.instructor}</p>
+                          <p className="text-[10px] text-on-surface-variant/80 font-bold">{cls.instructorTitle}</p>
+                        </div>
+                      </div>
+                      {isLive ? (
+                        <button
+                          onClick={() => router.push(`/student/classroom?classId=${cls.id || idx}`)}
+                          className="w-12 h-12 bg-primary text-on-primary rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center animate-pulse"
+                        >
+                          <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+                        </button>
+                      ) : (
+                        <button className="px-5 py-2 bg-surface-container-low border border-outline-variant/20 text-on-surface font-extrabold rounded-xl hover:bg-primary/5 hover:text-primary transition-all text-xs">
+                          Notify Me
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-            <div className="text-on-surface-variant text-[11px] font-semibold flex items-center gap-6 sm:gap-8 self-end sm:self-auto">
-              <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] opacity-75">groups</span>
-                <span>342 active</span>
-              </span>
-              <span className="flex items-center gap-1.5 text-secondary font-bold">
-                <span className="material-symbols-outlined text-[18px]">verified</span>
-                <span>Premium Event</span>
-              </span>
-            </div>
-          </div>
-          
-          <div className="flex flex-col lg:flex-row gap-8 items-center flex-1">
-            <div className="flex-1 space-y-6">
-              <h3 className="font-headline text-2xl sm:text-[34px] text-on-surface font-extrabold group-hover:text-primary transition-colors leading-tight">
-                Masterclass: Advanced Bio-hacking for Performance
-              </h3>
-              <p className="text-on-surface-variant text-xs sm:text-sm leading-relaxed opacity-95">
-                Exploring the intersection of nutrition, sleep science, and wearable tech to optimize your learning cycles and mental focus.
-              </p>
-              <div className="flex gap-4 flex-wrap pt-2">
-                <button
-                  onClick={() => router.push("/student/subjects")}
-                  className="px-8 py-4 bg-primary text-on-primary font-extrabold rounded-2xl shadow-xl shadow-primary/20 hover:scale-102 active:scale-98 transition-all flex items-center gap-3 text-xs"
-                >
-                  <span>Join Session</span>
-                  <span className="material-symbols-outlined text-[16px]">bolt</span>
-                </button>
-                <button className="px-6 py-4 border border-outline-variant/30 text-on-surface font-bold rounded-2xl hover:bg-surface-container-low transition-all text-xs bg-white">
-                  Workshop Docs
-                </button>
+          ) : (
+            <div className="bg-white rounded-[2rem] p-8 flex flex-col items-center justify-center text-center border border-outline-variant/30 border-l-8 border-l-primary min-h-[320px] bg-gradient-to-br from-white to-slate-50/10 h-full">
+              <div className="w-14 h-14 rounded-full bg-slate-50 border border-outline-variant/20 flex items-center justify-center text-primary shadow-sm mb-6">
+                <span className="material-symbols-outlined text-[28px]">calendar_today</span>
               </div>
+              <h4 className="font-headline text-base font-extrabold text-on-surface mb-2">No Live Classes Scheduled</h4>
+              <p className="text-on-surface-variant text-xs max-w-xs leading-relaxed opacity-75 font-semibold">
+                Your instructor hasn&apos;t scheduled any live classes for {activeTab.toLowerCase()}. Please check back later!
+              </p>
             </div>
-            
-            <div className="hidden lg:block w-56 h-56 rounded-3xl overflow-hidden relative border-4 border-white shadow-xl shrink-0 group-hover:scale-105 transition-transform duration-700">
-              <img
-                className="w-full h-full object-cover"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA60_XmCk9x4JGlTUKWiSA90i-yP2r-g3xrzrXQTDl2TTPWO2NKi0CKCXQWSpRATeURWmdXL8riaLmdQct9Id3RjKOEsz3qyghL8covZOdGjYSWbDGGu760tUvgJejtPks5QYMVF2LAuGOuYSCmlcaO3YaJI3i7owzoqbr2v0HAdtWvwIWIvZq8uKtcTVd-K26-dUBkaB0aGLcsISP6bYjLjWc-jsjtXArH8cf6fpTCHAxkHHfBqQ-IaFLk1zfMR0ZEeECKazvOHU"
-                alt="Bio-hacking Workshop"
-              />
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-4 mt-8 pt-6 border-t border-slate-50">
-            <div className="flex -space-x-3.5 shrink-0">
-              <img className="w-8 h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe5zZDTt4JKrh6GjF5sF_dv5bNZ5RAL7MUhCBC5uy_CV_aSJnj5gwk4EpQsBWzqEm7LgVDJDH91cec2UNkkqkho9XxZ43j8XACGLkA-4zmpYTr5FaBMzmql0h9iuvRTcjemJItzMP6yO_mP1YaB92K9xIwiLH5GEyeiagXeM71qJYK9CgmX6T0prM0iZA25jSSZ2RQ-BgES5j-rLLa8wm1-xzgwvXoSjgdniL9ffG5CjFGLtv5-vydGrwDkICsDWnhEfDA8IsNw6I" alt="Cohort Student 1" />
-              <img className="w-8 h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2b5bhnRmnNVn6TnBSTzE8g4Y88KDx8ChIUC7tZrzVxWLoiYRvig1G4OPdbqFAYcR-WbikPk4bjOA02OMMhJ48o4AwfaFpmt-0TM9E5itKpp3wVPI5XP3Cn1qdRKdZAOr24yEVH9gVOrpVTd_Rq0tkPC7C_8cBz13ydDIZECCdbt7zZjriPCcPY43FneMQu2rqRPmnhIU7dAqeWoM0cSQizeRo7eImmxXu3B1VBM0gz5jJU8xfWio28u0jEt1KAip7bc_PWaYlLa0" alt="Cohort Student 2" />
-              <div className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant shadow-sm">+339</div>
-            </div>
-            <p className="text-xs text-on-surface-variant/80 font-medium leading-tight">
-              Top-tier students from your cohort are participating right now.
-            </p>
-          </div>
-        </article>
+          )}
+        </div>
 
         {/* QUICK JOIN PANEL */}
-        <article className="bg-surface-container-low rounded-[2.5rem] p-8 sm:p-10 border border-outline-variant/30 flex flex-col items-center justify-center text-center space-y-6 shadow-sm bg-white">
-          <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center text-secondary border border-outline-variant/20 shadow-md">
-            <span className="material-symbols-outlined text-[32px]">add_link</span>
-          </div>
-          <div className="space-y-1.5">
-            <h3 className="font-headline text-base font-extrabold text-on-surface">Enter Class Code</h3>
-            <p className="text-on-surface-variant text-[12px] leading-relaxed opacity-80 px-2 font-medium">
-              Have a private invite? Enter your 6-digit session code to connect instantly.
-            </p>
+        <article className="bg-surface-container-low rounded-[2.5rem] p-8 sm:p-10 border border-outline-variant/30 flex flex-col items-center justify-center text-center space-y-6 shadow-sm bg-white h-full justify-between">
+          <div className="flex flex-col items-center space-y-6">
+            <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center text-secondary border border-outline-variant/20 shadow-md">
+              <span className="material-symbols-outlined text-[32px]">add_link</span>
+            </div>
+            <div className="space-y-1.5">
+              <h3 className="font-headline text-base font-extrabold text-on-surface">Enter Class Code</h3>
+              <p className="text-on-surface-variant text-[12px] leading-relaxed opacity-80 px-2 font-medium">
+                Have a private invite? Enter your 6-digit session code to connect instantly.
+              </p>
+            </div>
           </div>
           <div className="w-full max-w-xs space-y-4 pt-2">
             <input

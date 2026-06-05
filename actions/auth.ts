@@ -57,7 +57,7 @@ export async function registerStudent(
     } = await supabase
       .from("profiles")
       .select("email")
-      .eq("email", email)
+      .ilike("email", email)
       .maybeSingle();
 
     if (existingEmail) {
@@ -193,7 +193,7 @@ export async function loginStudent(
   const { data: profile } = await supabase
     .from("profiles")
     .select("full_name, role")
-    .eq("email", email)
+    .ilike("email", email)
     .maybeSingle();
 
   return {
@@ -232,7 +232,7 @@ export async function createTeacher(
   } = await supabase
     .from("teachers")
     .select("*")
-    .eq("email", email)
+    .ilike("email", email)
     .maybeSingle();
 
   if (teacherExists) {
@@ -281,7 +281,7 @@ export async function loginTeacher(
   const { data } = await supabase
     .from("teachers")
     .select("*")
-    .eq("email", email)
+    .ilike("email", email)
     .eq("password", password)
     .maybeSingle();
 

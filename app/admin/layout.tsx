@@ -50,6 +50,7 @@ export default function AdminLayout({
     { name: "Course Management", href: "/admin/courses", icon: "menu_book" },
     { name: "Teacher Management", href: "/admin/teacher-management", icon: "person_celebrate" },
     { name: "Student Data", href: "/admin/student-management", icon: "group" },
+    { name: "Quiz History", href: "/admin/quiz-history", icon: "history" },
     { name: "Teacher Performance", href: "/admin/teacher-performance", icon: "analytics" },
     { name: "Feedback", href: "/admin/feedback", icon: "rate_review" },
     { name: "Payments", href: "/admin/payments", icon: "payments" },

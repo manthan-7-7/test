@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getCourses, addCourse, deleteCourse, Course } from "@/lib/coursesService";
+import { getCourses, addCourse, deleteCourse, resetCoursesToDefault, Course } from "@/lib/coursesService";
 
 export default function AdminCourseManagement() {
   const [courses, setCourses] = useState<Course[]>([]);
@@ -19,6 +19,22 @@ export default function AdminCourseManagement() {
   const [lessons, setLessons] = useState("1:1 Live Session");
   const [badgeIcon, setBadgeIcon] = useState("verified");
   const [description, setDescription] = useState("");
+
+  // Syllabus & Overview details form states
+  const [showSyllabusDetails, setShowSyllabusDetails] = useState(false);
+  const [overviewText, setOverviewText] = useState("");
+  
+  // Module 1
+  const [mod1Title, setMod1Title] = useState("");
+  const [mod1Duration, setMod1Duration] = useState("Week 1");
+  const [mod1Topics, setMod1Topics] = useState("");
+  const [mod1Project, setMod1Project] = useState("");
+  
+  // Module 2
+  const [mod2Title, setMod2Title] = useState("");
+  const [mod2Duration, setMod2Duration] = useState("Week 2");
+  const [mod2Topics, setMod2Topics] = useState("");
+  const [mod2Project, setMod2Project] = useState("");
   
   // Image handling: either upload file or enter URL
   const [imageType, setImageType] = useState<"url" | "upload">("url");
@@ -103,7 +119,7 @@ export default function AdminCourseManagement() {
 
   const handleResetDefaults = () => {
     if (confirm("Are you sure you want to reset courses back to the 8 default courses? All custom changes will be overwritten in local view.")) {
-      localStorage.removeItem("vedaleo_courses");
+      resetCoursesToDefault();
       setSuccess("Reset courses to defaults successfully!");
       loadCoursesData();
       setTimeout(() => setSuccess(""), 4000);
@@ -139,6 +155,35 @@ export default function AdminCourseManagement() {
       return;
     }
 
+    const parseTopics = (text: string): string[] => {
+      if (!text.trim()) return [];
+      return text
+        .split(/[\n,]/)
+        .map(t => t.trim())
+        .filter(t => t.length > 0);
+    };
+
+    const mod1TopicsArr = parseTopics(mod1Topics);
+    const mod2TopicsArr = parseTopics(mod2Topics);
+
+    const syllabusModules: any[] = [];
+    if (mod1Title.trim() || mod1TopicsArr.length > 0) {
+      syllabusModules.push({
+        title: mod1Title.trim() || "Module 1",
+        duration: mod1Duration.trim() || "Week 1",
+        topics: mod1TopicsArr.length > 0 ? mod1TopicsArr : ["Introduction to Course Concepts"],
+        project: mod1Project.trim() || undefined
+      });
+    }
+    if (mod2Title.trim() || mod2TopicsArr.length > 0) {
+      syllabusModules.push({
+        title: mod2Title.trim() || "Module 2",
+        duration: mod2Duration.trim() || "Week 2",
+        topics: mod2TopicsArr.length > 0 ? mod2TopicsArr : ["Advanced Course Applications"],
+        project: mod2Project.trim() || undefined
+      });
+    }
+
     try {
       const added = await addCourse({
         title,
@@ -151,7 +196,9 @@ export default function AdminCourseManagement() {
         badgeIcon,
         description,
         type: "enroll",
-        rating: "4.9 (10+)"
+        rating: "4.9 (10+)",
+        overviewText: overviewText.trim() || undefined,
+        syllabusModules: syllabusModules.length > 0 ? syllabusModules : undefined
       });
 
       setSuccess(`"${added.title}" has been successfully added to Vedaleo catalog!`);
@@ -165,6 +212,16 @@ export default function AdminCourseManagement() {
       setDescription("");
       setDuration("Custom Pace");
       setLessons("1:1 Live Session");
+      setOverviewText("");
+      setMod1Title("");
+      setMod1Duration("Week 1");
+      setMod1Topics("");
+      setMod1Project("");
+      setMod2Title("");
+      setMod2Duration("Week 2");
+      setMod2Topics("");
+      setMod2Project("");
+      setShowSyllabusDetails(false);
 
       // Reload list
       loadCoursesData();
@@ -404,6 +461,134 @@ export default function AdminCourseManagement() {
                   className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary focus:ring-1 focus:ring-primary/20 rounded-2xl p-4 text-xs font-semibold bg-white outline-none transition-all resize-none"
                   required
                 />
+              </div>
+
+              {/* Expandable Syllabus Section */}
+              <div className="border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/50">
+                <button
+                  type="button"
+                  onClick={() => setShowSyllabusDetails(!showSyllabusDetails)}
+                  className="w-full flex justify-between items-center p-4 text-xs font-bold text-slate-700 bg-slate-100/50 hover:bg-slate-100 transition-all cursor-pointer border-none outline-none"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+                    <span>Course Syllabus Details (Optional)</span>
+                  </span>
+                  <span className="material-symbols-outlined text-[18px] transition-transform duration-300" style={{ transform: showSyllabusDetails ? "rotate(180deg)" : "rotate(0deg)" }}>
+                    keyboard_arrow_down
+                  </span>
+                </button>
+
+                {showSyllabusDetails && (
+                  <div className="p-5 space-y-4 border-t border-slate-150/50 bg-white animate-fade-in">
+                    {/* Syllabus Overview */}
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Detailed Subject Overview</label>
+                      <textarea
+                        value={overviewText}
+                        onChange={(e) => setOverviewText(e.target.value)}
+                        placeholder="Detailed overview for the course details modal... (Falls back to Course Description if empty)"
+                        rows={3}
+                        className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary focus:ring-1 focus:ring-primary/20 rounded-2xl p-4 text-xs font-semibold bg-white outline-none transition-all resize-none"
+                      />
+                    </div>
+
+                    {/* Module 1 */}
+                    <div className="border-t border-slate-100 pt-4 space-y-3">
+                      <h4 className="text-xs font-extrabold text-primary uppercase tracking-wide">Module 1 Specifications</h4>
+                      
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 1 Title</label>
+                          <input
+                            value={mod1Title}
+                            onChange={(e) => setMod1Title(e.target.value)}
+                            placeholder="e.g. Module 1: Introduction"
+                            className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 1 Duration</label>
+                          <input
+                            value={mod1Duration}
+                            onChange={(e) => setMod1Duration(e.target.value)}
+                            placeholder="e.g. Week 1"
+                            className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 1 Topics (Comma or newline separated)</label>
+                        <textarea
+                          value={mod1Topics}
+                          onChange={(e) => setMod1Topics(e.target.value)}
+                          placeholder="Zero-Shot vs Few-Shot Learning&#10;Role Prompting & Context Setting&#10;Avoiding Hallucinations"
+                          rows={3}
+                          className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all resize-none"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 1 Practical Project</label>
+                        <input
+                          value={mod1Project}
+                          onChange={(e) => setMod1Project(e.target.value)}
+                          placeholder="e.g. Create a Personalized AI Study Buddy"
+                          className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Module 2 */}
+                    <div className="border-t border-slate-100 pt-4 space-y-3">
+                      <h4 className="text-xs font-extrabold text-primary uppercase tracking-wide">Module 2 Specifications</h4>
+                      
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 2 Title</label>
+                          <input
+                            value={mod2Title}
+                            onChange={(e) => setMod2Title(e.target.value)}
+                            placeholder="e.g. Module 2: Advanced Topics"
+                            className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 2 Duration</label>
+                          <input
+                            value={mod2Duration}
+                            onChange={(e) => setMod2Duration(e.target.value)}
+                            placeholder="e.g. Week 2"
+                            className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 2 Topics (Comma or newline separated)</label>
+                        <textarea
+                          value={mod2Topics}
+                          onChange={(e) => setMod2Topics(e.target.value)}
+                          placeholder="Chain-of-Thought (CoT) Reasoning&#10;ReAct Framework&#10;Iterative Refinement Techniques"
+                          rows={3}
+                          className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all resize-none"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Module 2 Practical Project (Optional)</label>
+                        <input
+                          value={mod2Project}
+                          onChange={(e) => setMod2Project(e.target.value)}
+                          placeholder="e.g. Build an Autonomous Agent"
+                          className="w-full border border-slate-200 hover:border-slate-350 focus:border-primary rounded-xl p-3 text-xs font-semibold bg-white outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+
+                  </div>
+                )}
               </div>
 
               {error && (

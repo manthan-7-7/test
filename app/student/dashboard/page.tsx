@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import StudentGamificationSection from "@/components/StudentGamificationSection";
+import { supabase } from "@/lib/supabase";
 
 export default function StudentDashboard() {
   const router = useRouter();
@@ -10,6 +11,93 @@ export default function StudentDashboard() {
   // Timer countdown hook
   const [timeLeft, setTimeLeft] = useState(42 * 60 + 15);
   const [liveClass, setLiveClass] = useState<any>(null);
+
+  // Daily Quiz state
+  const [user, setUser] = useState<any>(null);
+  const [studentProfileId, setStudentProfileId] = useState<string | null>(null);
+  const [todayQuiz, setTodayQuiz] = useState<any>(null);
+  const [questionsCount, setQuestionsCount] = useState<number>(0);
+  const [attempt, setAttempt] = useState<any>(null);
+  const [loadingQuiz, setLoadingQuiz] = useState<boolean>(true);
+
+  useEffect(() => {
+    const userStr = localStorage.getItem("user");
+    if (userStr) {
+      try {
+        setUser(JSON.parse(userStr));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!user?.email) return;
+    if (user.role !== "student") return;
+
+    const loadQuizData = async () => {
+      setLoadingQuiz(true);
+      try {
+        // 1. Get profile ID
+        const { data: profile, error: pError } = await supabase
+          .from("profiles")
+          .select("id")
+          .ilike("email", user.email)
+          .maybeSingle();
+
+        if (pError || !profile) {
+          console.warn("Profile not found for", user.email);
+          setLoadingQuiz(false);
+          return;
+        }
+
+        const studentId = profile.id;
+        setStudentProfileId(studentId);
+
+        // 2. Get today's quiz (supports ?date=YYYY-MM-DD query parameter for easy testing)
+        const dateParam = new URLSearchParams(window.location.search).get("date");
+        const todayStr = dateParam || new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+        const { data: quiz, error: qError } = await supabase
+          .from("daily_quizzes")
+          .select("*")
+          .eq("quiz_date", todayStr)
+          .maybeSingle();
+
+        if (qError || !quiz) {
+          setTodayQuiz(null);
+          setAttempt(null);
+          setLoadingQuiz(false);
+          return;
+        }
+
+        setTodayQuiz(quiz);
+
+        // 3. Get questions count
+        const { count, error: countError } = await supabase
+          .from("student_quiz_questions")
+          .select("*", { count: "exact", head: true })
+          .eq("quiz_id", quiz.id);
+
+        setQuestionsCount(count || 0);
+
+        // 4. Get attempts
+        const { data: attemptData, error: aError } = await supabase
+          .from("student_quiz_attempts")
+          .select("*")
+          .eq("student_id", studentId)
+          .eq("quiz_id", quiz.id)
+          .maybeSingle();
+
+        setAttempt(attemptData || null);
+      } catch (err) {
+        console.error("Failed to load quiz data:", err);
+      } finally {
+        setLoadingQuiz(false);
+      }
+    };
+
+    loadQuizData();
+  }, [user]);
   
   useEffect(() => {
     const interval = setInterval(() => {
@@ -201,21 +289,12 @@ export default function StudentDashboard() {
                   </p>
                 </div>
                 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-12 pt-6 border-t border-slate-100">
-                  <div className="flex items-center gap-4 cursor-pointer hover:opacity-90" onClick={() => router.push("/student/learning-path")}>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 shadow-sm">
-                      <span className="material-symbols-outlined text-[24px]">route</span>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Active Path</p>
-                      <p className="font-headline text-xs font-bold text-on-surface mt-0.5">Resume Web3 Architecture</p>
-                    </div>
-                  </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-6 mt-12 pt-6 border-t border-slate-100">
                   <button
-                    onClick={() => router.push("/student/subjects")}
+                    onClick={() => router.push("/student/courses")}
                     className="bg-primary hover:bg-primary/95 text-on-primary px-8 py-4 rounded-2xl font-bold flex items-center gap-3 shadow-xl shadow-primary/20 squishy-button transition-all text-xs self-start sm:self-auto shrink-0"
                   >
-                    <span>Explore Subjects</span>
+                    <span>Explore Courses</span>
                     <span className="material-symbols-outlined text-[16px]">menu_book</span>
                   </button>
                 </div>
@@ -284,7 +363,7 @@ export default function StudentDashboard() {
       {/* Attendance & Secondary Metrics */}
       <div className="grid grid-cols-12 gap-8">
         {/* Attendance Widget */}
-        <div className="col-span-12 md:col-span-6 xl:col-span-4">
+        <div className="col-span-12 md:col-span-6">
           <div className="light-card rounded-[2.5rem] p-8 bg-white flex items-center gap-8 border border-outline-variant/20 shadow-md">
             <div className="relative w-28 h-28 shrink-0">
               <svg className="w-full h-full transform -rotate-90">
@@ -340,7 +419,7 @@ export default function StudentDashboard() {
         </div>
 
         {/* Streak Badge */}
-        <div className="col-span-12 md:col-span-6 xl:col-span-4">
+        <div className="col-span-12 md:col-span-6">
           <div className="light-card rounded-[2.5rem] p-8 flex items-center gap-6 bg-secondary/[0.02] border border-secondary/15 shadow-md">
             <div className="w-16 h-16 rounded-2.5xl bg-secondary/10 flex items-center justify-center shrink-0">
               <span
@@ -358,30 +437,126 @@ export default function StudentDashboard() {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Active Path */}
-        <div className="col-span-12 xl:col-span-4">
-          <div className="light-card rounded-[2.5rem] p-8 flex flex-col justify-between border border-outline-variant/20 shadow-md bg-white">
-            <h3 className="font-headline text-sm font-bold flex items-center gap-2 mb-4">
-              <span className="material-symbols-outlined text-primary text-[20px]">route</span>
-              <span>Active Path</span>
-            </h3>
-            <div
-              onClick={() => router.push("/student/learning-path")}
-              className="p-4.5 rounded-2xl bg-surface-container-low border border-outline-variant/20 flex items-center gap-4 cursor-pointer hover:bg-surface-container transition-all"
-            >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-primary text-[24px]">code</span>
+      {/* Daily Brain Boost Section */}
+      <div className="grid grid-cols-12 gap-8">
+        <div className="col-span-12">
+          <div className="light-card rounded-[2.5rem] p-8 sm:p-10 border border-outline-variant/20 bg-white shadow-lg relative overflow-hidden transition-all duration-300">
+            {/* Background design elements */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-bl-[200px] pointer-events-none z-0"></div>
+            
+            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="flex items-start sm:items-center gap-6 flex-1">
+                {/* Icon Container */}
+                <div className="w-16 h-16 rounded-2.5xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 shadow-inner">
+                  <span className="material-symbols-outlined text-primary text-[36px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    psychology
+                  </span>
+                </div>
+                
+                {/* Details */}
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-[10px] font-extrabold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full border border-primary/25">
+                      Daily Brain Boost
+                    </span>
+                    {attempt ? (
+                      <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100 text-[10px] font-extrabold uppercase flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                        Completed
+                      </span>
+                    ) : (
+                      <span className="px-3 py-1 rounded-full bg-slate-50 text-slate-500 border border-slate-100 text-[10px] font-extrabold uppercase flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-pulse"></span>
+                        Not Attempted
+                      </span>
+                    )}
+                  </div>
+                  
+                  {loadingQuiz ? (
+                    <div className="h-6 w-48 bg-slate-100 animate-pulse rounded"></div>
+                  ) : todayQuiz ? (
+                    <h3 className="font-headline text-[22px] sm:text-[24px] font-extrabold text-on-surface leading-tight">
+                      {todayQuiz.title}
+                    </h3>
+                  ) : (
+                    <h3 className="font-headline text-[22px] sm:text-[24px] font-extrabold text-on-surface/50 leading-tight">
+                      No quiz scheduled for today
+                    </h3>
+                  )}
+
+                  {/* Metadata */}
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-bold text-on-surface-variant/80">
+                    {loadingQuiz ? (
+                      <div className="h-4 w-32 bg-slate-100 animate-pulse rounded"></div>
+                    ) : todayQuiz ? (
+                      <>
+                        <div className="flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-[18px] text-on-surface-variant/60">calendar_today</span>
+                          <span>
+                            {new Date(todayQuiz.quiz_date + "T00:00:00").toLocaleDateString("en-US", {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-[18px] text-on-surface-variant/60">quiz</span>
+                          <span>{questionsCount} Questions</span>
+                        </div>
+                        {attempt && (
+                          <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-50/50 px-2 py-0.5 rounded-lg border border-emerald-100">
+                            <span className="material-symbols-outlined text-[18px] text-emerald-600">emoji_events</span>
+                            <span>Score: {attempt.score} / {questionsCount}</span>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <div className="text-on-surface-variant font-medium text-xs">
+                        Check back tomorrow for the next challenge!
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
-              <div className="flex-grow min-w-0">
-                <p className="text-sm font-bold text-on-surface truncate">Web3 Architecture</p>
-                <p className="text-[11px] text-on-surface-variant font-semibold mt-0.5 opacity-75">
-                  Step 4 of 12 • 45% Complete
-                </p>
+
+              {/* Action Button */}
+              <div className="w-full md:w-auto shrink-0 mt-4 md:mt-0">
+                {loadingQuiz ? (
+                  <div className="h-12 w-32 bg-slate-100 animate-pulse rounded-2xl"></div>
+                ) : todayQuiz ? (
+                  attempt ? (
+                    <button
+                      disabled
+                      className="w-full md:w-auto bg-slate-100 text-slate-400 border border-slate-200 px-8 py-4 rounded-2xl font-bold flex items-center justify-center gap-3 text-sm cursor-not-allowed opacity-80"
+                    >
+                      <span>Quiz Completed</span>
+                      <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        const dateParam = new URLSearchParams(window.location.search).get("date");
+                        router.push(dateParam ? `/student/quiz?date=${dateParam}` : "/student/quiz");
+                      }}
+                      className="w-full md:w-auto bg-primary hover:bg-primary/95 text-on-primary px-8 py-4.5 rounded-2xl font-bold flex items-center justify-center gap-3 shadow-xl shadow-primary/20 squishy-button transition-all text-sm"
+                    >
+                      <span>Start Quiz</span>
+                      <span className="material-symbols-outlined text-[18px]">play_arrow</span>
+                    </button>
+                  )
+                ) : (
+                  <button
+                    disabled
+                    className="w-full md:w-auto bg-slate-50 text-slate-400 border border-slate-150 px-8 py-4 rounded-2xl font-bold flex items-center justify-center gap-3 text-sm cursor-not-allowed opacity-50"
+                  >
+                    <span>Unavailable</span>
+                    <span className="material-symbols-outlined text-[18px]">lock</span>
+                  </button>
+                )}
               </div>
-              <span className="material-symbols-outlined text-on-surface-variant/40 shrink-0">
-                chevron_right
-              </span>
             </div>
           </div>
         </div>
@@ -390,7 +565,7 @@ export default function StudentDashboard() {
       {/* Bento Grid Bottom */}
       <div className="grid grid-cols-12 gap-8">
         {/* Leaderboard standings */}
-        <div className="col-span-12 xl:col-span-8">
+        <div className="col-span-12">
           <div className="light-card rounded-[2.5rem] p-8 sm:p-10 border border-outline-variant/20 bg-white shadow-lg">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
               <h3 className="font-headline text-[20px] font-bold flex items-center gap-2">
@@ -454,39 +629,6 @@ export default function StudentDashboard() {
                 </div>
                 <p className="font-bold text-on-surface text-sm">Mike T.</p>
                 <p className="text-on-surface-variant font-mono font-bold text-xs mt-0.5">39.5k VedaXP</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bonus Task Card */}
-        <div className="col-span-12 xl:col-span-4">
-          <div className="active-light-card rounded-[2.5rem] p-8 sm:p-10 border border-primary/10 bg-primary/[0.01] h-full flex flex-col justify-between">
-            <div className="flex items-center justify-between mb-8">
-              <div className="p-3 bg-primary/10 rounded-2xl">
-                <span className="material-symbols-outlined text-primary text-[24px]">assignment</span>
-              </div>
-              <span className="text-[10px] text-primary font-extrabold tracking-widest uppercase">
-                Bonus Task
-              </span>
-            </div>
-            
-            <div className="flex-grow space-y-2">
-              <h4 className="font-headline text-[18px] font-bold text-on-surface">
-                Neural Link Calibration
-              </h4>
-              <p className="text-on-surface-variant text-[13px] leading-relaxed opacity-70">
-                Complete a 15-minute focused lab session without leaving the active window for extra VedaXP rewards.
-              </p>
-            </div>
-            
-            <div className="mt-8">
-              <div className="flex justify-between text-xs font-bold mb-2">
-                <span className="text-on-surface-variant">Progression</span>
-                <span className="text-primary">0 / 15m</span>
-              </div>
-              <div className="h-2.5 w-full bg-surface-container rounded-full overflow-hidden">
-                <div className="h-full bg-primary w-0"></div>
               </div>
             </div>
           </div>
