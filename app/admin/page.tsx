@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createTeacher } from "@/actions/auth";
 import Sidebar from "@/components/Sidebar";
 import { Users, GraduationCap, BookOpen, Activity, UserPlus } from "lucide-react";
+export const dynamic = "force-dynamic";
 
 export default function AdminDashboard() {
   const [error, setError] = useState("");
